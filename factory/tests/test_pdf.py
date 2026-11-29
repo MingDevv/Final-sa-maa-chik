@@ -29,3 +29,26 @@ def test_to_images_converts_heic_for_agy(tmp_path):
     out = pdf.readable_copies([tmp_path / "1.heic", tmp_path / "2.jpg"], tmp_path / "img")
     assert [p.suffix for p in out] == [".jpg", ".jpg"]
     assert all(p.exists() for p in out)
+
+
+def _rotated_jpeg(path):
+    """JPEG ที่เก็บพิกเซลแนวนอน 300x200 แต่ EXIF บอกให้หมุน 90° (แบบที่มือถือถ่ายแนวตั้ง)"""
+    im = Image.new("RGB", (300, 200), "white")
+    exif = im.getexif()
+    exif[0x0112] = 6  # Orientation: rotate 90 CW
+    im.save(path, format="JPEG", exif=exif.tobytes())
+
+
+def test_merge_respects_exif_rotation(tmp_path):
+    _rotated_jpeg(tmp_path / "1.jpg")
+    out = tmp_path / "sheet.pdf"
+    pdf.merge_to_pdf([tmp_path / "1.jpg"], out)
+    box = PdfReader(str(out)).pages[0].mediabox
+    assert float(box.height) > float(box.width)
+
+
+def test_readable_copies_respect_exif_rotation(tmp_path):
+    _rotated_jpeg(tmp_path / "1.jpg")
+    [copy] = pdf.readable_copies([tmp_path / "1.jpg"], tmp_path / "img")
+    with Image.open(copy) as im:
+        assert im.size == (200, 300)

@@ -16,10 +16,10 @@ const skipBecause = (ctx: TestContext, reason: string) => {
   ctx.skip();
 };
 
-const makeJob = async () => {
+const makeJob = async (chapter = "บททดสอบ") => {
   n += 1;
   const { jobId } = await startJob(db, {
-    folderKey: `${CODE}-${n}`, folderName: `x-${n}`, subjectCode: CODE, chapter: "บททดสอบ", sheetTitle: `แผ่น ${n}`,
+    folderKey: `${CODE}-${n}`, folderName: `x-${n}`, subjectCode: CODE, chapter, sheetTitle: `แผ่น ${n}`,
   });
   const draft: DraftPayload = {
     jobId,
@@ -104,6 +104,25 @@ describe("factoryService (ต้องมี DB)", () => {
     expect(sheet.cheatsheetStatus).toBe("ARCHIVED");
     expect((await db.questionSet.findUniqueOrThrow({ where: { id: questionSetId } })).status).toBe("ARCHIVED");
     expect((await db.factoryRequest.findFirstOrThrow({ where: { jobId } })).kind).toBe("DISCARD");
+  });
+
+  it("new chapter topic stays hidden until the first part is approved", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await makeJob("บทใหม่ยังไม่อนุมัติ");
+    const job = await db.factoryJob.findUniqueOrThrow({ where: { id: jobId }, include: { topic: true } });
+    expect(job.topic?.status).toBe("DRAFT");
+    await factoryService.approvePart(jobId, "cheatsheet");
+    expect((await db.topic.findUniqueOrThrow({ where: { id: job.topicId! } })).status).toBe("PUBLISHED");
+  });
+
+  it("discarded job can no longer be approved or rejected", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await makeJob();
+    await factoryService.discard(jobId);
+    await expect(factoryService.approvePart(jobId, "guide")).rejects.toBeInstanceOf(FactoryStateError);
+    await expect(factoryService.rejectPart(jobId, "guide")).rejects.toBeInstanceOf(FactoryStateError);
+    const sheet = await db.sheetGuide.findUniqueOrThrow({ where: { jobId } });
+    expect(sheet.guideStatus).toBe("ARCHIVED");
   });
 
   it("heartbeat offline after 10 minutes", async (ctx) => {

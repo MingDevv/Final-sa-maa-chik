@@ -21,6 +21,8 @@ import { isAdminViewer } from "@/server/factory/viewer";
 
 export const dynamic = "force-dynamic";
 
+const PART_TH = { guide: "สรุป", cheatsheet: "ชีท 1 หน้า", questions: "ข้อสอบ", answerKey: "เฉลย" } as const;
+
 export default async function SubjectPage({
   params,
 }: {
@@ -137,7 +139,7 @@ export default async function SubjectPage({
                     <CardTitle className="text-sm font-medium">{s.title}</CardTitle>
                   </CardHeader>
                   <CardContent className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                    สรุป · ชีท 1 หน้า · ข้อสอบ · เฉลย
+                    {s.parts.map((p) => PART_TH[p]).join(" · ")}
                     {s.hasDraft && <Badge variant="outline">มีร่าง</Badge>}
                   </CardContent>
                 </Card>

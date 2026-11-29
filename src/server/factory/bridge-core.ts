@@ -105,7 +105,8 @@ export const startJob = async (
     orderBy: { createdAt: "asc" },
   });
   if (!topic) {
-    topic = await db.topic.create({ data: { subjectId: subject.id, title: { th: input.chapter }, status: "PUBLISHED" } });
+    // DRAFT จนกว่าหมิงจะอนุมัติส่วนแรก (factoryService.approvePart เปิดให้)
+    topic = await db.topic.create({ data: { subjectId: subject.id, title: { th: input.chapter }, status: "DRAFT" } });
   }
   const job = await db.factoryJob.create({
     data: {
@@ -151,8 +152,11 @@ export const updateJob = async (
 export const pushDraft = async (db: Db, draft: DraftPayload): Promise<{ sheetId: string; questionSetId: string }> => {
   const job = await db.factoryJob.findUniqueOrThrow({ where: { id: draft.jobId }, include: { sheet: true } });
   return db.$transaction(async (tx) => {
-    const sheet = job.sheet;
+    // ล็อกแถวแล้วอ่านสถานะใหม่ในทรานแซกชัน: ถ้าหมิงเพิ่งกดอนุมัติระหว่างที่ Mac กำลังส่งร่าง ส่วนที่อนุมัติแล้วต้องไม่ถูกทับ
+    if (job.sheet) await tx.$queryRaw`SELECT id FROM sheet_guides WHERE id = ${job.sheet.id} FOR UPDATE`;
+    const sheet = job.sheet ? await tx.sheetGuide.findUnique({ where: { id: job.sheet.id } }) : null;
     let setId = sheet?.questionSetId ?? null;
+    if (setId) await tx.$queryRaw`SELECT id FROM question_sets WHERE id = ${setId} FOR UPDATE`;
     const set = setId ? await tx.questionSet.findUnique({ where: { id: setId } }) : null;
     if (!set) {
       const created = await tx.questionSet.create({

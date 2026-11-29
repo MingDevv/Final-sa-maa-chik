@@ -7,15 +7,20 @@ from typing import List
 
 import img2pdf
 import pillow_heif
-from PIL import Image
+from PIL import Image, ImageOps
 from pypdf import PdfReader, PdfWriter
 
 pillow_heif.register_heif_opener()
 
 
+def _upright_rgb(im: Image.Image) -> Image.Image:
+    """หมุนตาม EXIF (รูปมือถือที่ถ่ายแนวตั้งเก็บพิกเซลแนวนอน) แล้วแปลงเป็น RGB"""
+    return ImageOps.exif_transpose(im).convert("RGB")
+
+
 def _image_to_pdf_bytes(path: Path) -> bytes:
     with Image.open(path) as im:
-        rgb = im.convert("RGB")
+        rgb = _upright_rgb(im)
         buf = io.BytesIO()
         rgb.save(buf, format="JPEG", quality=90)
     return img2pdf.convert(buf.getvalue())
@@ -48,6 +53,6 @@ def readable_copies(files: List[Path], out_dir: Path) -> List[Path]:
         else:
             target = out_dir / f"{i:02d}.jpg"
             with Image.open(f) as im:
-                im.convert("RGB").save(target, format="JPEG", quality=90)
+                _upright_rgb(im).save(target, format="JPEG", quality=90)
         result.append(target)
     return result

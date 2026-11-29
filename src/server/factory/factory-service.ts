@@ -115,6 +115,7 @@ export const factoryService = {
 
   async approvePart(jobId: string, part: FactoryPart) {
     const job = await loadJob(jobId);
+    if (job.status === "DISCARDED") throw new FactoryStateError("งานนี้ถูกทิ้งไปแล้ว");
     if (!job.sheet) throw new FactoryStateError("ยังไม่มีร่างให้อนุมัติ");
     if (part === "questions") {
       if (!job.sheet.questionSetId) throw new FactoryStateError("ยังไม่มีชุดข้อสอบ");
@@ -122,6 +123,8 @@ export const factoryService = {
     } else {
       await db.sheetGuide.update({ where: { id: job.sheet.id }, data: { [SHEET_FIELD[part]]: "PUBLISHED" } });
     }
+    // หัวข้อบทที่โรงงานสร้างใหม่ซ่อนไว้จนกว่าจะมีส่วนแรกที่อนุมัติ (ไม่ให้คนเห็นหัวข้อว่างในตัวกรอง)
+    if (job.topicId) await db.topic.updateMany({ where: { id: job.topicId, status: "DRAFT" }, data: { status: "PUBLISHED" } });
     const after = partStatuses(await loadJob(jobId));
     if (FACTORY_PARTS.every((p) => after[p] === "PUBLISHED")) {
       await db.factoryJob.update({ where: { id: jobId }, data: { status: "PUBLISHED" } });
@@ -130,6 +133,7 @@ export const factoryService = {
 
   async rejectPart(jobId: string, part: FactoryPart, note?: string) {
     const job = await loadJob(jobId);
+    if (job.status === "DISCARDED") throw new FactoryStateError("งานนี้ถูกทิ้งไปแล้ว");
     if (partStatuses(job)[part] === "PUBLISHED") throw new FactoryStateError("ส่วนนี้อนุมัติไปแล้ว");
     await db.$transaction([
       db.factoryRequest.create({ data: { kind: "REJECT_PART", jobId, part, note: note?.trim() || null } }),

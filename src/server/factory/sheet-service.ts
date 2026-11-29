@@ -73,6 +73,16 @@ export const sheetService = {
         id: s.id,
         title: s.title,
         topicTitle: s.topic?.title ?? null,
+        parts: (
+          [
+            ["guide", s.guideStatus],
+            ["cheatsheet", s.cheatsheetStatus],
+            ["questions", s.questionSet?.status ?? null],
+            ["answerKey", s.answerKeyStatus],
+          ] as [FactoryPart, ContentStatus | null][]
+        )
+          .filter(([, st]) => visible(st, isAdmin))
+          .map(([p]) => p),
         hasDraft: isAdmin && [s.guideStatus, s.cheatsheetStatus, s.answerKeyStatus, s.questionSet?.status].some(isDraft),
       }));
   },
