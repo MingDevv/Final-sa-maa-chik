@@ -210,6 +210,7 @@ enum RevealMode {
 }
 
 model Question {
+  errorReports ErrorReport[]
   id          String   @id @default(cuid())
   setId       String
   type        QuestionType
@@ -521,6 +522,7 @@ model SheetGuide {
   subject     Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
   topic       Topic?       @relation(fields: [topicId], references: [id], onDelete: SetNull)
   questionSet QuestionSet? @relation(fields: [questionSetId], references: [id], onDelete: SetNull)
+  reports     ErrorReport[]
 
   @@index([subjectId])
   @@map("sheet_guides")
@@ -530,6 +532,8 @@ enum FactoryRequestKind {
   RETRY
   DISCARD
   REJECT_PART
+  ADD_RULE
+  REMOVE_RULE
   @@map("factory_request_kind")
 }
 
@@ -543,7 +547,7 @@ enum FactoryRequestStatus {
 model FactoryRequest {
   id          String               @id @default(cuid())
   kind        FactoryRequestKind
-  jobId       String
+  jobId       String?
   part        String?
   note        String?
   useBigModel Boolean              @default(false)
@@ -551,7 +555,7 @@ model FactoryRequest {
   createdAt   DateTime             @default(now())
   handledAt   DateTime?
 
-  job FactoryJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  job FactoryJob? @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
   @@index([status])
   @@map("factory_requests")
@@ -563,6 +567,49 @@ model FactoryHeartbeat {
   lastSeen     DateTime
   quota        Json?
   currentJobId String?
+  rules        Json?
 
   @@map("factory_heartbeat")
+}
+
+enum ErrorTarget {
+  QUESTION
+  GUIDE
+  CHEATSHEET
+  ANSWER_KEY
+  @@map("error_target")
+}
+
+enum ErrorReportStatus {
+  OPEN
+  CHECKING
+  PROPOSED
+  FIXED
+  REJECTED
+  @@map("error_report_status")
+}
+
+// แอดมินแจ้งว่าของที่โรงงานผลิตอาจผิด
+model ErrorReport {
+  id          String            @id @default(cuid())
+  target      ErrorTarget
+  sheetId     String
+  questionId  String?
+  exerciseId  String?
+  quote       String?
+  message     String
+  note        String?
+  status      ErrorReportStatus @default(OPEN)
+  proposal    Json?
+  checkErrors Json?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  resolvedAt  DateTime?
+
+  sheet    SheetGuide @relation(fields: [sheetId], references: [id], onDelete: Cascade)
+  question Question?  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([sheetId])
+  @@map("error_reports")
 }
