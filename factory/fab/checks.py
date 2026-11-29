@@ -153,8 +153,9 @@ def check_questions(qs, cm) -> List[str]:
     for t, want in QUESTION_MIX.items():
         if plain[t] != want:
             errs.append(f"ต้องมี {t} {want} ข้อ (ไม่นับแบบเดียวกับชีท) แต่มี {plain[t]}")
-    if sheet_style != SHEET_STYLE_COUNT:
-        errs.append(f"ต้องมีข้อแบบเดียวกับชีท {SHEET_STYLE_COUNT} ข้อ แต่มี {sheet_style}")
+    want_sheet = SHEET_STYLE_COUNT if exercises else 0
+    if sheet_style != want_sheet:
+        errs.append(f"ต้องมีข้อแบบเดียวกับชีท {want_sheet} ข้อ แต่มี {sheet_style}")
     mcq_keys = [q.get("correctKey") for q in questions if q["type"] == "MCQ"]
     if mcq_keys:
         letter, count = Counter(mcq_keys).most_common(1)[0]

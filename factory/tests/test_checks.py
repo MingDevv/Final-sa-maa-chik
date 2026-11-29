@@ -214,3 +214,10 @@ def test_to_web_question_shapes():
     assert w["rubric"] == [{"description": "ถูก", "points": 2}]
     assert w["sourceRefs"] == {"refs": ["c2"]}
     assert checks.to_web_question(short(patternOf="e1"))["sourceRefs"] == {"refs": ["c2"], "patternOf": "e1"}
+
+
+def test_no_exercises_means_no_sheet_style_questions():
+    cm = dict(CM, exercises=[])
+    qs = good_questions()
+    qs["questions"] = qs["questions"][:20]
+    assert checks.check_questions(qs, cm) == []
