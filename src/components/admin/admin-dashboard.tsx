@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useState } from "react";
 import {
   BookOpen,
@@ -131,7 +133,10 @@ export function AdminDashboard({ subjects: initialSubjects }: { subjects: Subjec
             เพิ่มวิชา หัวข้อ ชีท PDF ชุดข้อสอบ และรอบสอบ — ทุกอย่างดึงจากฐานข้อมูล ไม่ต้องแก้โค้ด
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Button asChild className="rounded-2xl">
+            <Link href="/factory">โรงงานผลิตสื่อ</Link>
+          </Button>
           <Button
             variant="outline"
             className="rounded-2xl"

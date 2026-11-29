@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { FileText, NotebookPen, Zap, ExternalLink } from "lucide-react";
+import { FileText, NotebookPen, Zap, ExternalLink, Factory } from "lucide-react";
 import { BackButton } from "@/components/back-button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
@@ -16,6 +16,8 @@ import {
 } from "@/server/auto-seed-english";
 import { ensureMathRelationsContent, MATH_SUBJECT_CODE } from "@/server/auto-seed-math";
 import { getFlashcardDeck } from "@/data/flashcard-decks";
+import { sheetService } from "@/server/factory/sheet-service";
+import { isAdminViewer } from "@/server/factory/viewer";
 
 export const dynamic = "force-dynamic";
 
@@ -41,6 +43,7 @@ export default async function SubjectPage({
   }
   if (!subject) notFound();
   const hasFlashcards = getFlashcardDeck(subject.code) !== null;
+  const factorySheets = await sheetService.listForSubject(subject.id, await isAdminViewer());
 
   let [sets, documents] = await Promise.all([
     questionSetService.listPublished({ subjectId: subject.id }),
@@ -116,6 +119,33 @@ export default async function SubjectPage({
           questionCount: s.questionCount,
         }))}
       />
+
+      {factorySheets.length > 0 && (
+        <section aria-label="จากโรงงาน" className="flex flex-col gap-3">
+          <h2 className="text-lg font-semibold">
+            <Factory className="mr-1 inline h-5 w-5 text-purple-brand" aria-hidden /> จากโรงงาน
+          </h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {factorySheets.map((s) => (
+              <Link
+                key={s.id}
+                href={`/sheets/${s.id}`}
+                className="lift rounded-3xl focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <Card className="h-full rounded-3xl shadow-soft hover:shadow-soft-lg">
+                  <CardHeader className="pb-1">
+                    <CardTitle className="text-sm font-medium">{s.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                    สรุป · ชีท 1 หน้า · ข้อสอบ · เฉลย
+                    {s.hasDraft && <Badge variant="outline">มีร่าง</Badge>}
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section aria-label="ชีทและเอกสาร" className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold">

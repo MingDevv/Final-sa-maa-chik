@@ -1,0 +1,106 @@
+/**
+ * โรงงาน: คนทั่วไปเห็นเฉพาะส่วนที่อนุมัติแล้ว, แอดมินเห็นร่างด้วย
+ */
+import { afterAll, beforeAll, describe, expect, it, type TestContext } from "vitest";
+import { db } from "@/lib/db";
+import { pushDraft, startJob } from "@/server/factory/bridge-core";
+import { sheetService } from "@/server/factory/sheet-service";
+
+const CODE = `TSV${Date.now().toString(36)}`.slice(0, 20);
+let dbReady = false;
+let subjectId = "";
+let n = 0;
+
+const skipBecause = (ctx: TestContext, reason: string) => {
+  console.warn(`⏭️ skip: ${reason}`);
+  ctx.skip();
+};
+
+const makeSheet = async () => {
+  n += 1;
+  const { jobId } = await startJob(db, {
+    folderKey: `${CODE}-${n}`, folderName: `x-${n}`, subjectCode: CODE, chapter: "บท", sheetTitle: `แผ่น ${n}`,
+  });
+  const { sheetId, questionSetId } = await pushDraft(db, {
+    jobId, title: `แผ่น ${n}`, contentMap: {}, guideMd: "## สรุป", cheatsheetMd: "## ชีท",
+    answerKey: { answers: [{ exerciseId: "e1", answer: "5", steps: ["x"] }] },
+    questions: [{ type: "SHORT_ANSWER", prompt: "p", answer: { kind: "SHORT_ANSWER", accepts: ["1"] }, explanation: "e" }],
+  });
+  return { sheetId, questionSetId };
+};
+
+beforeAll(async () => {
+  dbReady = await db.$queryRaw`SELECT 1`.then(() => true).catch(() => false);
+  if (dbReady) {
+    subjectId = (await db.subject.create({ data: { code: CODE, name: { th: "ทดสอบการมองเห็น" }, status: "ARCHIVED" } })).id;
+  }
+});
+
+afterAll(async () => {
+  if (dbReady) await db.subject.deleteMany({ where: { code: CODE } });
+  await db.$disconnect();
+});
+
+describe("sheetService (ต้องมี DB)", () => {
+  it("non-admin gets null when every part is draft", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId } = await makeSheet();
+    expect(await sheetService.getForViewer(sheetId, false)).toBeNull();
+  });
+
+  it("non-admin sees only published parts", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId } = await makeSheet();
+    await db.sheetGuide.update({ where: { id: sheetId }, data: { guideStatus: "PUBLISHED" } });
+    const v = await sheetService.getForViewer(sheetId, false);
+    expect(v?.guideMd).toBe("## สรุป");
+    expect(v?.cheatsheetMd).toBeNull();
+    expect(v?.answerKey).toBeNull();
+    expect(v?.questionSetId).toBeNull();
+    expect(v?.draftParts).toEqual([]);
+  });
+
+  it("non-admin sees the quiz link only when the set is published", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId, questionSetId } = await makeSheet();
+    await db.questionSet.update({ where: { id: questionSetId }, data: { status: "PUBLISHED" } });
+    const v = await sheetService.getForViewer(sheetId, false);
+    expect(v?.questionSetId).toBe(questionSetId);
+    expect(v?.guideMd).toBeNull();
+  });
+
+  it("admin sees drafts with draftParts listed", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId } = await makeSheet();
+    await db.sheetGuide.update({ where: { id: sheetId }, data: { guideStatus: "PUBLISHED" } });
+    const v = await sheetService.getForViewer(sheetId, true);
+    expect(v?.cheatsheetMd).toBe("## ชีท");
+    expect(v?.answerKey?.answers).toHaveLength(1);
+    expect(v?.draftParts.sort()).toEqual(["answerKey", "cheatsheet", "questions"]);
+  });
+
+  it("archived parts are hidden even from admin", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId } = await makeSheet();
+    await db.sheetGuide.update({ where: { id: sheetId }, data: { guideStatus: "ARCHIVED", cheatsheetStatus: "PUBLISHED" } });
+    const v = await sheetService.getForViewer(sheetId, true);
+    expect(v?.guideMd).toBeNull();
+  });
+
+  it("listForSubject hides all-draft sheets from non-admin", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const draftOnly = await makeSheet();
+    const partly = await makeSheet();
+    await db.sheetGuide.update({ where: { id: partly.sheetId }, data: { answerKeyStatus: "PUBLISHED" } });
+    const pub = (await sheetService.listForSubject(subjectId, false)).map((s) => s.id);
+    expect(pub).toContain(partly.sheetId);
+    expect(pub).not.toContain(draftOnly.sheetId);
+    const adm = (await sheetService.listForSubject(subjectId, true)).map((s) => s.id);
+    expect(adm).toContain(draftOnly.sheetId);
+  });
+
+  it("unknown id gives null", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    expect(await sheetService.getForViewer("nope", true)).toBeNull();
+  });
+});
