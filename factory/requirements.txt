@@ -1,0 +1,7 @@
+img2pdf
+pillow
+pillow-heif
+pypdf
+sympy
+jsonschema
+pytest
