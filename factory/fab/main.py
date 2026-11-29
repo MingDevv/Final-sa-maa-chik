@@ -1,0 +1,141 @@
+"""One factory tick (launchd runs `python -m fab.main` every TICK_SECONDS)."""
+from __future__ import annotations
+
+import fcntl
+import shutil
+import sys
+import time
+from pathlib import Path
+from typing import Dict, Optional
+
+from fab import bridge, pipeline, quota
+from fab.config import DONE_DIR, INBOX, JOBS_DIR, PDF_DIR, RULES_DIR, SUBJECTS_FILE, factory_home
+from fab.inbox import SubjectConfig, folder_key, load_subjects, nfc, parse_folder, ready_folders
+
+SPENDS_QUOTA = {"RETRY", "REJECT_PART"}
+SKIP_STATUSES = {"NEEDS_HUMAN", "FAILED", "DISCARDED"}
+
+
+def log(msg: str):
+    print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
+
+
+def ensure_dirs(home: Path):
+    for d in (INBOX, PDF_DIR, JOBS_DIR, DONE_DIR, RULES_DIR, "logs"):
+        (home / d).mkdir(parents=True, exist_ok=True)
+
+
+def _move(folder: Path, dest_dir: Path) -> Path:
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    target = dest_dir / folder.name
+    if target.exists():
+        target = dest_dir / f"{folder.name} ({time.strftime('%Y%m%d-%H%M%S')})"
+    shutil.move(str(folder), str(target))
+    return target
+
+
+def _find_folder(home: Path, name: str) -> Optional[Path]:
+    name = nfc(name)
+    for base in (home / INBOX, home / DONE_DIR):
+        if base.exists():
+            for d in base.iterdir():
+                if d.is_dir() and nfc(d.name) == name:
+                    return d
+    return None
+
+
+def _subject_for(name: str, subjects: Dict[str, SubjectConfig]):
+    subj, _, _ = parse_folder(name)
+    if subj not in subjects:
+        raise ValueError(f"ไม่รู้จักวิชา “{subj}” — เพิ่มใน {SUBJECTS_FILE}")
+    return subjects[subj]
+
+
+def _after_run(home: Path, folder: Path, result: str):
+    if result == "DRAFT_READY" and folder.parent == home / INBOX:
+        _move(folder, home / DONE_DIR)
+
+
+def handle_requests(home: Path, subjects, quota_ok: bool) -> bool:
+    """Returns True if a request already used this tick's one production run."""
+    ran = False
+    for r in bridge.call("take-requests", {}) or []:
+        job = r["job"]
+        kind = r["kind"]
+        if kind in SPENDS_QUOTA and (not quota_ok or ran):
+            continue  # leave pending for a later tick
+        folder = _find_folder(home, job["folderName"])
+        if kind == "DISCARD":
+            bridge.call("update-job", {"jobId": job["id"], "status": "DISCARDED", "appendLog": "หมิงสั่งทิ้ง"})
+            if folder:
+                _move(folder, home / DONE_DIR / "ทิ้ง")
+        elif folder is None:
+            bridge.call("update-job", {"jobId": job["id"], "status": "FAILED", "errors": ["ไม่พบโฟลเดอร์สแกนบน Mac"],
+                                       "appendLog": "ไม่พบโฟลเดอร์สแกน"})
+        else:
+            try:
+                subject = _subject_for(folder.name, subjects)
+            except ValueError as e:
+                bridge.call("update-job", {"jobId": job["id"], "status": "FAILED", "errors": [str(e)]})
+            else:
+                ran = True
+                if kind == "RETRY":
+                    result = pipeline.run_job(folder, subject, big_model=bool(r.get("useBigModel")), note=r.get("note"))
+                else:
+                    result = pipeline.run_job(folder, subject, redo_part=r.get("part"), note=r.get("note"))
+                _after_run(home, folder, result)
+        bridge.call("finish-request", {"id": r["id"]})
+    return ran
+
+
+def tick(now: float) -> None:
+    home = factory_home()
+    ensure_dirs(home)
+    lock = open(home / ".lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        lock.close()
+        return
+    try:
+        subjects = load_subjects(home / SUBJECTS_FILE) if (home / SUBJECTS_FILE).exists() else {}
+        q = quota.gemini_left()
+        quota_ok = quota.enough(q)
+        problems = []
+        runnable = []
+        for folder in ready_folders(home / INBOX, now):
+            try:
+                runnable.append((folder, _subject_for(folder.name, subjects)))
+            except ValueError as e:
+                problems.append({"folder": nfc(folder.name), "error": str(e)})
+        status = dict(q or {}, inboxProblems=problems, quotaOk=quota_ok)
+        bridge.call("heartbeat", {"quota": status, "currentJobId": None})
+
+        ran = handle_requests(home, subjects, quota_ok)
+        if quota_ok and not ran:
+            for folder, subject in runnable:
+                _, chapter, sheet = parse_folder(folder.name)
+                started = bridge.call("start-job", {"folderKey": folder_key(folder), "folderName": nfc(folder.name),
+                                                    "subjectCode": subject.code, "chapter": chapter, "sheetTitle": sheet})
+                if started["status"] in SKIP_STATUSES:
+                    continue
+                if started["status"] in ("DRAFT_READY", "PUBLISHED"):
+                    _move(folder, home / DONE_DIR)
+                    continue
+                bridge.call("heartbeat", {"quota": status, "currentJobId": started["jobId"]})
+                log(f"ผลิต {folder.name}")
+                result = pipeline.run_job(folder, subject)
+                log(f"{folder.name} → {result}")
+                _after_run(home, folder, result)
+                break
+        bridge.call("heartbeat", {"quota": status, "currentJobId": None})
+    except bridge.BridgeError as e:
+        log(f"ฐานข้อมูลขัดข้อง: {e}")
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
+
+
+if __name__ == "__main__":
+    tick(time.time())
+    sys.exit(0)
