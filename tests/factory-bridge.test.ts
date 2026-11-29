@@ -1,0 +1,195 @@
+/**
+ * โรงงาน: ตัวเชื่อม Mac ↔ ฐานข้อมูล (src/server/factory/bridge-core.ts)
+ * validateDraft = เทสธรรมดา; ส่วนที่เหลือต้องมี DB (skip พร้อมเหตุผลถ้าต่อไม่ได้)
+ */
+import { afterAll, beforeAll, describe, expect, it, type TestContext } from "vitest";
+import { db } from "@/lib/db";
+import {
+  finishRequest,
+  heartbeat,
+  pushDraft,
+  startJob,
+  takeRequests,
+  updateJob,
+  validateDraft,
+  type DraftPayload,
+} from "@/server/factory/bridge-core";
+
+const CODE = `TFAC${Date.now().toString(36)}`.slice(0, 20);
+let dbReady = false;
+
+const skipBecause = (ctx: TestContext, reason: string) => {
+  console.warn(`⏭️ skip: ${reason}`);
+  ctx.skip();
+};
+
+const mcq = (key = "A") => ({
+  type: "MCQ" as const,
+  prompt: "ข้อใดถูก $x^2$",
+  options: ["A", "B", "C", "D"].map((k) => ({ key: k, text: `ตัวเลือก ${k}` })),
+  answer: { kind: "MCQ" as const, correctKeys: [key] },
+  explanation: "เพราะ $\\frac{1}{2}$",
+  sourceRefs: { refs: ["c1"] },
+});
+
+const draft = (jobId: string, over: Partial<DraftPayload> = {}): DraftPayload => ({
+  jobId,
+  title: "ฟังก์ชัน-ใบงาน1",
+  contentMap: { title: "ฟังก์ชัน", items: [{ id: "c1", kind: "definition", text: "x", page: 1, essential: true }], exercises: [] },
+  guideMd: "## นิยาม\n\nอธิบาย $f(x)$",
+  cheatsheetMd: "## สรุป\n- $f(x)=ax+b$",
+  answerKey: { answers: [] },
+  questions: [mcq("A"), mcq("B")],
+  ...over,
+});
+
+beforeAll(async () => {
+  dbReady = await db.$queryRaw`SELECT 1`.then(() => true).catch(() => false);
+  if (dbReady) {
+    await db.subject.create({ data: { code: CODE, name: { th: "วิชาทดสอบโรงงาน" }, status: "ARCHIVED" } });
+  }
+});
+
+afterAll(async () => {
+  if (dbReady) await db.subject.deleteMany({ where: { code: CODE } });
+  await db.$disconnect();
+});
+
+describe("validateDraft", () => {
+  it("rejects broken latex", () => {
+    const errs = validateDraft(draft("x", { guideMd: "สูตร $\\frac{1}{$ พัง" }));
+    expect(errs.some((e) => e.includes("guideMd"))).toBe(true);
+  });
+
+  it("rejects MCQ with 3 options", () => {
+    const q = { ...mcq(), options: mcq().options.slice(0, 3) };
+    const errs = validateDraft(draft("x", { questions: [q] }));
+    expect(errs.length).toBeGreaterThan(0);
+  });
+
+  it("accepts a good draft", () => {
+    expect(validateDraft(draft("x"))).toEqual([]);
+  });
+
+  it("checks latex inside answer key steps", () => {
+    const errs = validateDraft(
+      draft("x", { answerKey: { answers: [{ exerciseId: "e1", answer: "ok", steps: ["$\\sqrt{$"] }] } }),
+    );
+    expect(errs.some((e) => e.includes("answerKey"))).toBe(true);
+  });
+});
+
+describe("bridge (ต้องมี DB)", () => {
+  const job = (key: string, sheetTitle = "ฟังก์ชัน-ใบงาน1") =>
+    startJob(db, { folderKey: key, folderName: `x-${sheetTitle}`, subjectCode: CODE, chapter: "ฟังก์ชัน", sheetTitle });
+
+  it("startJob is idempotent per folderKey", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const a = await job(`${CODE}-k1`);
+    const b = await job(`${CODE}-k1`);
+    expect(a.jobId).toBe(b.jobId);
+    expect(await db.factoryJob.count({ where: { folderKey: `${CODE}-k1` } })).toBe(1);
+  });
+
+  it("same folderName with new folderKey creates a second job under the same topic", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const a = await job(`${CODE}-k2a`, "ฟังก์ชัน-ใบงาน2");
+    const b = await job(`${CODE}-k2b`, "ฟังก์ชัน-ใบงาน2");
+    expect(a.jobId).not.toBe(b.jobId);
+    const rows = await db.factoryJob.findMany({ where: { id: { in: [a.jobId, b.jobId] } } });
+    expect(rows[0].topicId).toBeTruthy();
+    expect(rows[0].topicId).toBe(rows[1].topicId);
+  });
+
+  it("startJob reuses topic whose Thai title equals chapter", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const subject = await db.subject.findUniqueOrThrow({ where: { code: CODE } });
+    const existing = await db.topic.create({ data: { subjectId: subject.id, title: { th: "เมทริกซ์" } } });
+    const { jobId } = await startJob(db, {
+      folderKey: `${CODE}-k3`, folderName: "x-เมทริกซ์", subjectCode: CODE, chapter: "เมทริกซ์", sheetTitle: "เมทริกซ์",
+    });
+    expect((await db.factoryJob.findUniqueOrThrow({ where: { id: jobId } })).topicId).toBe(existing.id);
+  });
+
+  it("startJob throws for unknown subject", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    await expect(
+      startJob(db, { folderKey: `${CODE}-k4`, folderName: "x", subjectCode: "ไม่มีวิชานี้", chapter: "a", sheetTitle: "a" }),
+    ).rejects.toThrow("ไม่รู้จักวิชา");
+  });
+
+  it("updateJob appends log and sets fields", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k5`);
+    await updateJob(db, { jobId, status: "RUNNING", stage: "read", appendLog: "เริ่มอ่าน" });
+    await updateJob(db, { jobId, fixRound: 2, errors: ["x"], appendLog: "รอบ 2" });
+    const row = await db.factoryJob.findUniqueOrThrow({ where: { id: jobId } });
+    expect(row.status).toBe("RUNNING");
+    expect(row.stage).toBe("read");
+    expect(row.fixRound).toBe(2);
+    expect((row.log as { msg: string }[]).map((l) => l.msg)).toEqual(["เริ่มอ่าน", "รอบ 2"]);
+  });
+
+  it("pushDraft twice keeps one SheetGuide and one QuestionSet, version 2", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k6`);
+    const first = await pushDraft(db, draft(jobId));
+    const second = await pushDraft(db, draft(jobId, { questions: [mcq("C")] }));
+    expect(second.sheetId).toBe(first.sheetId);
+    expect(second.questionSetId).toBe(first.questionSetId);
+    const sheet = await db.sheetGuide.findUniqueOrThrow({ where: { jobId } });
+    expect(sheet.version).toBe(2);
+    const set = await db.questionSet.findUniqueOrThrow({ where: { id: first.questionSetId }, include: { questions: true } });
+    expect(set.status).toBe("DRAFT");
+    expect(set.questions).toHaveLength(1);
+    expect(set.questions[0].sourceRefs).toEqual({ refs: ["c1"] });
+    expect((set.metadata as { factoryJobId: string }).factoryJobId).toBe(jobId);
+    expect((await db.factoryJob.findUniqueOrThrow({ where: { id: jobId } })).status).toBe("DRAFT_READY");
+  });
+
+  it("pushDraft does not overwrite a PUBLISHED guide or question set", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k7`);
+    const first = await pushDraft(db, draft(jobId));
+    await db.sheetGuide.update({ where: { jobId }, data: { guideStatus: "PUBLISHED" } });
+    await db.questionSet.update({ where: { id: first.questionSetId }, data: { status: "PUBLISHED" } });
+    await pushDraft(db, draft(jobId, { guideMd: "## ใหม่", cheatsheetMd: "## ชีทใหม่", questions: [mcq("D")] }));
+    const sheet = await db.sheetGuide.findUniqueOrThrow({ where: { jobId } });
+    expect(sheet.guideMd).toBe("## นิยาม\n\nอธิบาย $f(x)$");
+    expect(sheet.cheatsheetMd).toBe("## ชีทใหม่");
+    const qs = await db.question.findMany({ where: { setId: first.questionSetId } });
+    expect(qs).toHaveLength(2);
+  });
+
+  it("deleting topic keeps SheetGuide with topicId null", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await startJob(db, {
+      folderKey: `${CODE}-k8`, folderName: "x-ลบหัวข้อ", subjectCode: CODE, chapter: "ลบหัวข้อ", sheetTitle: "ลบหัวข้อ",
+    });
+    await pushDraft(db, draft(jobId));
+    const sheet = await db.sheetGuide.findUniqueOrThrow({ where: { jobId } });
+    await db.topic.deleteMany({ where: { id: sheet.topicId! } });
+    const after = await db.sheetGuide.findUniqueOrThrow({ where: { jobId } });
+    expect(after.topicId).toBeNull();
+  });
+
+  it("heartbeat upserts the single mac row", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    await heartbeat(db, { quota: { "5h": 0.5, weekly: 0.9 }, currentJobId: null });
+    await heartbeat(db, { quota: null, currentJobId: "j1" });
+    const row = await db.factoryHeartbeat.findUniqueOrThrow({ where: { id: "mac" } });
+    expect(row.currentJobId).toBe("j1");
+  });
+
+  it("takeRequests returns pending oldest first and finishRequest marks done", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k9`);
+    const r1 = await db.factoryRequest.create({ data: { kind: "RETRY", jobId } });
+    const r2 = await db.factoryRequest.create({ data: { kind: "DISCARD", jobId } });
+    const pending = (await takeRequests(db)).filter((r) => r.jobId === jobId);
+    expect(pending.map((r) => r.id)).toEqual([r1.id, r2.id]);
+    await finishRequest(db, r1.id);
+    const again = (await takeRequests(db)).filter((r) => r.jobId === jobId);
+    expect(again.map((r) => r.id)).toEqual([r2.id]);
+  });
+});

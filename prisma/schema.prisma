@@ -89,6 +89,8 @@ model Subject {
   questionSets    QuestionSet[]
   weakTopics      WeakTopic[]
   studyGuide      StudyGuide?
+  factoryJobs     FactoryJob[]
+  sheetGuides     SheetGuide[]
 
   @@map("subjects")
 }
@@ -107,6 +109,8 @@ model Topic {
   documents     SourceDocument[]
   questionSets  QuestionSet[]
   weakTopics    WeakTopic[]
+  factoryJobs   FactoryJob[]
+  sheetGuides   SheetGuide[]
 
   @@index([subjectId])
   @@map("topics")
@@ -178,6 +182,7 @@ model QuestionSet {
   term      ExamTerm?  @relation(fields: [termId], references: [id], onDelete: SetNull)
   questions Question[]
   attempts  Attempt[]
+  sheetGuide SheetGuide?
 
   @@index([subjectId])
   @@index([status])
@@ -213,6 +218,7 @@ model Question {
   options     Json? // MCQ: [{ key: "A", text: "...", isCorrect? ไม่เก็บ }]
   answer      Json // เฉลย: { correctKey } | { accepts: [...], normalize } | { finalAnswer, steps }
   explanation String? // คำอธิบาย/แนววิธีคิดแบบเป็นขั้นตอน
+  sourceRefs  Json? // โรงงาน: { refs: ["c1"], patternOf?: "e1" } อ้างรายการเนื้อหาในชีท
   rubric      Json? // rubric สำหรับข้อเขียน
   points      Int      @default(1)
   sortOrder   Int      @default(0)
@@ -451,4 +457,112 @@ model DailyActivity {
   @@unique([guestSessionId, date])
   @@unique([userId, date])
   @@map("daily_activities")
+}
+
+// ---------- โรงงานผลิตสื่อจากสแกน (factory/ บน Mac) ----------
+
+enum FactoryJobStatus {
+  QUEUED
+  RUNNING
+  NEEDS_HUMAN
+  DRAFT_READY
+  PUBLISHED
+  FAILED
+  DISCARDED
+  @@map("factory_job_status")
+}
+
+// 1 โฟลเดอร์สแกน = 1 งาน (folderKey = ชื่อโฟลเดอร์@เวลาสร้าง)
+model FactoryJob {
+  id         String           @id @default(cuid())
+  folderKey  String           @unique
+  folderName String
+  subjectId  String
+  topicId    String?
+  sheetTitle String
+  status     FactoryJobStatus @default(QUEUED)
+  stage      String?
+  fixRound   Int              @default(0)
+  errors     Json?
+  log        Json             @default("[]")
+  bigModel   Boolean          @default(false)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  subject  Subject          @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topic    Topic?           @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  sheet    SheetGuide?
+  requests FactoryRequest[]
+
+  @@index([status])
+  @@map("factory_jobs")
+}
+
+// ผลผลิตต่อ "แผ่น": สรุป + ชีท 1 หน้า + เฉลยแบบฝึกในชีท (+ ชุดข้อสอบ) อนุมัติแยกส่วน
+model SheetGuide {
+  id               String        @id @default(cuid())
+  jobId            String        @unique
+  subjectId        String
+  topicId          String?
+  title            String
+  contentMap       Json
+  guideMd          String
+  cheatsheetMd     String
+  answerKey        Json
+  guideStatus      ContentStatus @default(DRAFT)
+  cheatsheetStatus ContentStatus @default(DRAFT)
+  answerKeyStatus  ContentStatus @default(DRAFT)
+  questionSetId    String?       @unique
+  version          Int           @default(1)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  job         FactoryJob   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  subject     Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topic       Topic?       @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  questionSet QuestionSet? @relation(fields: [questionSetId], references: [id], onDelete: SetNull)
+
+  @@index([subjectId])
+  @@map("sheet_guides")
+}
+
+enum FactoryRequestKind {
+  RETRY
+  DISCARD
+  REJECT_PART
+  @@map("factory_request_kind")
+}
+
+enum FactoryRequestStatus {
+  PENDING
+  DONE
+  @@map("factory_request_status")
+}
+
+// คำขอจากหน้าเว็บ /factory ให้ Mac ทำ
+model FactoryRequest {
+  id          String               @id @default(cuid())
+  kind        FactoryRequestKind
+  jobId       String
+  part        String?
+  note        String?
+  useBigModel Boolean              @default(false)
+  status      FactoryRequestStatus @default(PENDING)
+  createdAt   DateTime             @default(now())
+  handledAt   DateTime?
+
+  job FactoryJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@map("factory_requests")
+}
+
+// สัญญาณชีพของ Mac (แถวเดียว id = "mac")
+model FactoryHeartbeat {
+  id           String   @id @default("mac")
+  lastSeen     DateTime
+  quota        Json?
+  currentJobId String?
+
+  @@map("factory_heartbeat")
 }
