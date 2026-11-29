@@ -237,3 +237,17 @@ def test_content_map_too_thin_fails():
             "exercises": [{"id": "e1", "page": 1, "prompt": "p", "kind": "short"}]}
     errs = checks.check_content_map(thin)
     assert any("น้อยเกินไป" in e for e in errs)
+
+
+def test_cheatsheet_line_without_refs_is_out_of_scope():
+    cs = good_cheatsheet()
+    cs["sections"][0]["lines"].append({"text": "เรื่องนอกชีท", "refs": []})
+    assert any("ไม่อ้าง" in e for e in checks.check_cheatsheet(cs, CM))
+
+
+def test_check_math_huge_expression_times_out():
+    import time as _t
+    t0 = _t.time()
+    err = checks.check_math("9**9**9**9", "1")
+    assert err is not None
+    assert _t.time() - t0 < 10

@@ -7,6 +7,7 @@ import pytest
 from PIL import Image
 
 from fab import bridge, main, pipeline, quota
+from fab.inbox import folder_key as _key
 
 GROUPS = [
     {"name": "Gemini Models", "buckets": [
@@ -59,7 +60,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(bridge, "call", fb)
     runs = []
 
-    def fake_run_job(folder, subject, big_model=False, redo_part=None, note=None):
+    def fake_run_job(folder, subject, big_model=False, redo_part=None, note=None, job_id=None, folder_name=None):
         runs.append({"folder": folder.name, "subject": subject.code, "big": big_model, "redo": redo_part, "note": note})
         return "DRAFT_READY"
 
@@ -109,13 +110,13 @@ def test_second_tick_exits_when_locked(env):
 
 def test_low_quota_skips_new_jobs_but_handles_discard(env):
     env["cache"].write_text(json.dumps([{"name": "Gemini Models", "buckets": [{"window": "5h", "remaining_fraction": 0.05}, {"window": "weekly", "remaining_fraction": 0.9}]}]), encoding="utf-8")
-    make_folder(env["home"], "คณิต-ก")
-    make_folder(env["home"], "คณิต-ทิ้ง")
+    a = make_folder(env["home"], "คณิต-ก")
+    t = make_folder(env["home"], "คณิต-ทิ้ง")
     env["bridge"].requests = [
         {"id": "r1", "kind": "DISCARD", "part": None, "note": None, "useBigModel": False,
-         "job": {"id": "j1", "folderName": "คณิต-ทิ้ง", "folderKey": "x"}},
+         "job": {"id": "j1", "folderName": "คณิต-ทิ้ง", "folderKey": _key(t)}},
         {"id": "r2", "kind": "RETRY", "part": None, "note": None, "useBigModel": True,
-         "job": {"id": "j2", "folderName": "คณิต-ก", "folderKey": "y"}},
+         "job": {"id": "j2", "folderName": "คณิต-ก", "folderKey": _key(a)}},
     ]
     main.tick(time.time())
     assert env["runs"] == []
@@ -148,16 +149,16 @@ def test_reject_part_request_calls_redo(env):
     done = env["home"] / "เสร็จแล้ว" / "คณิต-ก"
     done.mkdir(parents=True)
     env["bridge"].requests = [{"id": "r1", "kind": "REJECT_PART", "part": "answerKey", "note": "ข้อ 3 ผิด", "useBigModel": False,
-                               "job": {"id": "j1", "folderName": "คณิต-ก", "folderKey": "k"}}]
+                               "job": {"id": "j1", "folderName": "คณิต-ก", "folderKey": _key(done)}}]
     main.tick(time.time())
     assert env["runs"][0]["redo"] == "answerKey" and env["runs"][0]["note"] == "ข้อ 3 ผิด"
     assert [p["id"] for p in env["bridge"].cmds("finish-request")] == ["r1"]
 
 
 def test_retry_request_uses_big_model(env):
-    make_folder(env["home"], "คณิต-ก")
+    d = make_folder(env["home"], "คณิต-ก")
     env["bridge"].requests = [{"id": "r1", "kind": "RETRY", "part": None, "note": "ลองใหม่", "useBigModel": True,
-                               "job": {"id": "j1", "folderName": "คณิต-ก", "folderKey": "k"}}]
+                               "job": {"id": "j1", "folderName": "คณิต-ก", "folderKey": _key(d)}}]
     main.tick(time.time())
     assert env["runs"][0]["big"] is True and env["runs"][0]["note"] == "ลองใหม่"
 
@@ -169,3 +170,53 @@ def test_request_with_missing_folder_marks_failed(env):
     assert env["runs"] == []
     assert any(u.get("status") == "FAILED" for u in env["bridge"].cmds("update-job"))
     assert [p["id"] for p in env["bridge"].cmds("finish-request")] == ["r1"]
+
+
+def test_queued_result_leaves_request_pending(env):
+    d = make_folder(env["home"], "คณิต-ก")
+    env["monkeypatch"].setattr(pipeline, "run_job", lambda *a, **k: "QUEUED")
+    env["bridge"].requests = [{"id": "r1", "kind": "RETRY", "part": None, "note": None, "useBigModel": True,
+                               "job": {"id": "j1", "folderName": "คณิต-ก", "folderKey": _key(d)}}]
+    main.tick(time.time())
+    assert env["bridge"].cmds("finish-request") == []
+
+
+def test_request_finds_folder_by_key_not_name(env):
+    done = env["home"] / "เสร็จแล้ว"
+    first = done / "คณิต-ก"
+    first.mkdir(parents=True)
+    time.sleep(1.1)
+    second = done / "คณิต-ก (20261129-1200)"
+    second.mkdir()
+    key2 = "คณิต-ก@" + _key(second).rsplit("@", 1)[1]
+    seen = []
+    env["monkeypatch"].setattr(pipeline, "run_job", lambda folder, subject, **k: seen.append((folder.name, k)) or "DRAFT_READY")
+    env["bridge"].requests = [{"id": "r1", "kind": "REJECT_PART", "part": "guide", "note": None, "useBigModel": False,
+                               "job": {"id": "j2", "folderName": "คณิต-ก", "folderKey": key2}}]
+    main.tick(time.time())
+    assert seen[0][0] == "คณิต-ก (20261129-1200)"
+    assert seen[0][1]["job_id"] == "j2" and seen[0][1]["folder_name"] == "คณิต-ก"
+
+
+def test_request_finds_discarded_folder(env):
+    d = env["home"] / "เสร็จแล้ว" / "ทิ้ง" / "คณิต-ก"
+    d.mkdir(parents=True)
+    seen = []
+    env["monkeypatch"].setattr(pipeline, "run_job", lambda folder, subject, **k: seen.append(folder) or "DRAFT_READY")
+    env["bridge"].requests = [{"id": "r1", "kind": "RETRY", "part": None, "note": None, "useBigModel": False,
+                               "job": {"id": "j1", "folderName": "คณิต-ก", "folderKey": _key(d)}}]
+    main.tick(time.time())
+    assert seen and seen[0] == d
+
+
+def test_crashing_job_is_marked_failed_and_tick_survives(env):
+    make_folder(env["home"], "คณิต-ก")
+
+    def boom(*a, **k):
+        raise RuntimeError("ไฟล์รูปเสีย")
+
+    env["monkeypatch"].setattr(pipeline, "run_job", boom)
+    main.tick(time.time())
+    failed = [u for u in env["bridge"].cmds("update-job") if u.get("status") == "FAILED"]
+    assert failed and "ไฟล์รูปเสีย" in failed[0]["errors"][0]
+    assert env["bridge"].cmds("heartbeat")[-1]["currentJobId"] is None

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { KatexText } from "@/components/katex-text";
 
 export interface AnswerKeyData {
-  answers: { exerciseId: string; answer: string; steps: string[] }[];
+  answers: { exerciseId: string; answer: string; steps: string[]; prompt?: string }[];
 }
 
 /** เฉลยแบบฝึกในชีท: ซ่อนไว้ กด "ดูเฉลย" ทีละข้อ (revealAll = โหมดตรวจของแอดมิน) */
@@ -20,7 +20,14 @@ export function AnswerKey({ data, revealAll = false }: { data: AnswerKeyData; re
         return (
           <li key={a.exerciseId} className="rounded-2xl border p-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-medium">แบบฝึกข้อ {i + 1}</span>
+              <span className="min-w-0 font-medium">
+                แบบฝึกข้อ {i + 1}
+                {a.prompt && (
+                  <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
+                    <KatexText text={a.prompt} />
+                  </span>
+                )}
+              </span>
               {!revealAll && (
                 <Button
                   size="sm"

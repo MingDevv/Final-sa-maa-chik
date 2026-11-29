@@ -14,6 +14,7 @@ AI_STAGES = ["read", "guide", "cheatsheet", "questions", "answer_key"]
 STAGES = ["pdf"] + AI_STAGES + ["validate", "push"]
 PART_TO_ROLE = {"guide": "guide", "cheatsheet": "cheatsheet", "questions": "questions",
                 "answerKey": "answer_key", "answer_key": "answer_key"}
+MAX_INFRA_FAILS = 3
 VALIDATE_PREFIX = {"guideMd": "guide", "cheatsheetMd": "cheatsheet", "answerKey": "answer_key", "questions": "questions"}
 
 
@@ -142,14 +143,20 @@ def _validate(job: Job):
 
 
 def run_job(folder: Path, subject: SubjectConfig, big_model: bool = False,
-            redo_part: Optional[str] = None, note: Optional[str] = None) -> str:
+            redo_part: Optional[str] = None, note: Optional[str] = None,
+            job_id: Optional[str] = None, folder_name: Optional[str] = None) -> str:
+    """job_id/folder_name: an existing job (web request) whose folder may have been moved/renamed."""
     folder = Path(folder)
-    _, chapter, sheet_title = parse_folder(folder.name)
-    started = bridge.call("start-job", {
-        "folderKey": folder_key(folder), "folderName": nfc(folder.name), "subjectCode": subject.code,
-        "chapter": chapter, "sheetTitle": sheet_title,
-    })
-    job = Job(started["jobId"], folder, subject, sheet_title, big_model, note)
+    human_request = job_id is not None
+    _, chapter, sheet_title = parse_folder(folder_name or folder.name)
+    if job_id is None:  # new folder from รับเข้า/
+        job_id = bridge.call("start-job", {
+            "folderKey": folder_key(folder), "folderName": nfc(folder.name), "subjectCode": subject.code,
+            "chapter": chapter, "sheetTitle": sheet_title,
+        })["jobId"]
+    job = Job(job_id, folder, subject, sheet_title, big_model, note)
+    if human_request:
+        job.state["infraFails"] = 0
     if redo_part:
         role = PART_TO_ROLE[redo_part]
         job.state["done"] = [s for s in job.state["done"] if s not in (role, "validate", "push")]
@@ -173,13 +180,23 @@ def run_job(folder: Path, subject: SubjectConfig, big_model: bool = False,
             job.update(stage="push", appendLog="ส่งร่างขึ้นเว็บ")
             bridge.call("push-draft", _draft(job))
             job.done("push")
+        job.state["infraFails"] = 0
+        job.save()
         return "DRAFT_READY"
     except NeedsHuman as e:
         job.update(status="NEEDS_HUMAN", errors=e.errors, appendLog=f"{e.role}: ตก {MAX_FIX_ROUNDS} รอบ รอหมิงตัดสิน")
         return "NEEDS_HUMAN"
     except (agy.AgyInfraError, bridge.BridgeError) as e:
+        fails = job.state.get("infraFails", 0) + 1
+        job.state["infraFails"] = fails
+        job.save()
+        status = "FAILED" if fails >= MAX_INFRA_FAILS else "QUEUED"
         try:
-            job.update(status="QUEUED", appendLog=f"ขัดข้อง (ไม่นับรอบแก้): {e}")
+            if status == "FAILED":
+                job.update(status="FAILED", errors=[f"ขัดข้องซ้ำ {fails} ครั้ง: {e}"],
+                           appendLog=f"ขัดข้องซ้ำ {fails} ครั้ง → หยุด รอหมิงสั่งลองใหม่")
+            else:
+                job.update(status="QUEUED", appendLog=f"ขัดข้อง {fails}/{MAX_INFRA_FAILS} (ไม่นับรอบแก้): {e}")
         except bridge.BridgeError:
             pass
-        return "QUEUED"
+        return status

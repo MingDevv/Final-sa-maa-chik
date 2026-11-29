@@ -6,8 +6,19 @@ import { db } from "@/lib/db";
 import type { FactoryPart } from "@/server/factory/factory-service";
 
 export interface AnswerKey {
-  answers: { exerciseId: string; answer: string; steps: string[] }[];
+  answers: { exerciseId: string; answer: string; steps: string[]; prompt?: string }[];
 }
+
+const exerciseNo = (id: string) => Number(id.replace(/\D/g, "")) || 0;
+
+/** เรียงเฉลยตามลำดับแบบฝึกในชีท (e2 ก่อน e10) และแนบโจทย์จาก content map ให้เช็กถูกข้อ */
+export const orderedAnswerKey = (raw: unknown, contentMap: unknown): AnswerKey => {
+  const answers = ((raw as AnswerKey | null)?.answers ?? []).slice();
+  const exercises = ((contentMap as { exercises?: { id: string; prompt?: string }[] } | null)?.exercises ?? []);
+  const prompts = new Map(exercises.map((e) => [e.id, e.prompt]));
+  answers.sort((a, b) => exerciseNo(a.exerciseId) - exerciseNo(b.exerciseId));
+  return { answers: answers.map((a) => ({ ...a, prompt: prompts.get(a.exerciseId) })) };
+};
 
 const visible = (status: ContentStatus | null | undefined, isAdmin: boolean) =>
   status === "PUBLISHED" || (isAdmin && status === "DRAFT");
@@ -40,7 +51,7 @@ export const sheetService = {
       topicTitle: sheet.topic?.title ?? null,
       guideMd: visible(statuses.guide, isAdmin) ? sheet.guideMd : null,
       cheatsheetMd: visible(statuses.cheatsheet, isAdmin) ? sheet.cheatsheetMd : null,
-      answerKey: visible(statuses.answerKey, isAdmin) ? (sheet.answerKey as unknown as AnswerKey) : null,
+      answerKey: visible(statuses.answerKey, isAdmin) ? orderedAnswerKey(sheet.answerKey, sheet.contentMap) : null,
       questionSetId: visible(statuses.questions, isAdmin) ? (sheet.questionSet?.id ?? null) : null,
       questionSetPublished: statuses.questions === "PUBLISHED",
       draftParts: isAdmin ? (Object.keys(statuses) as FactoryPart[]).filter((p) => isDraft(statuses[p])) : [],

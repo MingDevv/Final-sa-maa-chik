@@ -3,6 +3,7 @@
  */
 import type { ContentStatus, FactoryJobStatus } from "@prisma/client";
 import { db } from "@/lib/db";
+import { orderedAnswerKey } from "@/server/factory/sheet-service";
 
 export type FactoryPart = "guide" | "cheatsheet" | "answerKey" | "questions";
 export const FACTORY_PARTS: FactoryPart[] = ["guide", "cheatsheet", "answerKey", "questions"];
@@ -96,7 +97,7 @@ export const factoryService = {
       sheetId: job.sheet?.id ?? null,
       guideMd: job.sheet?.guideMd ?? "",
       cheatsheetMd: job.sheet?.cheatsheetMd ?? "",
-      answerKey: (job.sheet?.answerKey as { answers: { exerciseId: string; answer: string; steps: string[] }[] } | null) ?? { answers: [] },
+      answerKey: orderedAnswerKey(job.sheet?.answerKey ?? null, job.sheet?.contentMap ?? null),
       contentMap: job.sheet?.contentMap ?? null,
       parts: partStatuses(job as unknown as LoadedJob),
       questions: (job.sheet?.questionSet?.questions ?? []).map((q) => ({

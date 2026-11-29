@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import signal
 from collections import Counter
 from typing import List, Optional
 
@@ -30,11 +31,31 @@ def _scope_errors(where: str, refs, cm) -> List[str]:
     return [f"{where}: อ้าง {r} ซึ่งไม่มีในรายการเนื้อหา (นอกขอบเขตชีท)" for r in refs if r not in known]
 
 
+MATH_TIMEOUT_SECONDS = 3
+
+
+class _MathTimeout(Exception):
+    pass
+
+
+def _on_alarm(signum, frame):
+    raise _MathTimeout()
+
+
 def check_math(expr: str, expected: str) -> Optional[str]:
+    if len(expr) > 300 or len(expected) > 300:
+        return f"คำนวณตรวจไม่ได้: นิพจน์ยาวเกินไป ({expr[:40]!r}...)"
+    old = signal.signal(signal.SIGALRM, _on_alarm)
+    signal.alarm(MATH_TIMEOUT_SECONDS)
     try:
         diff = sympy.simplify(sympy.sympify(expr) - sympy.sympify(expected))
+    except _MathTimeout:
+        return f"คำนวณตรวจไม่ได้: ใช้เวลานานเกินไป ({expr[:40]!r})"
     except Exception as e:  # sympify raises many types
         return f"คำนวณตรวจไม่ได้: {expr!r} ({type(e).__name__})"
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
     if diff != 0:
         return f"คำนวณไม่ตรง: {expr} ไม่เท่ากับ {expected}"
     return None
@@ -100,6 +121,8 @@ def check_cheatsheet(cs, cm) -> List[str]:
     for s in cs.get("sections", []):
         for line in s.get("lines", []):
             where = f"ชีท 1 หน้า ({s.get('heading', '')})"
+            if not line.get("refs"):
+                errs.append(f"{where}: บรรทัด “{line.get('text', '')[:30]}” ไม่อ้างรายการเนื้อหา (นอกขอบเขตชีท)")
             errs += _scope_errors(where, line.get("refs", []), cm)
             used.update(line.get("refs", []))
     need = {i["id"] for i in cm.get("items", []) if i.get("essential") and i.get("kind") in CHEATSHEET_KINDS}

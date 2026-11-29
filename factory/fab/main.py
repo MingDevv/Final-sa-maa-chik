@@ -34,14 +34,30 @@ def _move(folder: Path, dest_dir: Path) -> Path:
     return target
 
 
-def _find_folder(home: Path, name: str) -> Optional[Path]:
-    name = nfc(name)
-    for base in (home / INBOX, home / DONE_DIR):
-        if base.exists():
-            for d in base.iterdir():
-                if d.is_dir() and nfc(d.name) == name:
-                    return d
+def _find_folder(home: Path, job: dict) -> Optional[Path]:
+    """Find a job's scan folder by folderKey (name prefix + creation time), even after a move/rename."""
+    name = nfc(job["folderName"])
+    born = job["folderKey"].rsplit("@", 1)[-1]
+    for base in (home / INBOX, home / DONE_DIR, home / DONE_DIR / "ทิ้ง"):
+        if not base.exists():
+            continue
+        for d in base.iterdir():
+            if d.is_dir() and nfc(d.name).startswith(name) and folder_key(d).rsplit("@", 1)[-1] == born:
+                return d
     return None
+
+
+def _safe_run(job_id: str, label: str, fn) -> str:
+    """Run one production; an unexpected crash marks the job FAILED instead of blocking the queue."""
+    try:
+        return fn()
+    except bridge.BridgeError:
+        raise
+    except Exception as e:  # corrupt image, bug, ... — never let one job poison every tick
+        log(f"{label} พัง: {type(e).__name__}: {e}")
+        bridge.call("update-job", {"jobId": job_id, "status": "FAILED",
+                                   "errors": [f"{type(e).__name__}: {e}"], "appendLog": "โรงงานพังระหว่างผลิต"})
+        return "FAILED"
 
 
 def _subject_for(name: str, subjects: Dict[str, SubjectConfig]):
@@ -64,7 +80,7 @@ def handle_requests(home: Path, subjects, quota_ok: bool) -> bool:
         kind = r["kind"]
         if kind in SPENDS_QUOTA and (not quota_ok or ran):
             continue  # leave pending for a later tick
-        folder = _find_folder(home, job["folderName"])
+        folder = _find_folder(home, job)
         if kind == "DISCARD":
             bridge.call("update-job", {"jobId": job["id"], "status": "DISCARDED", "appendLog": "หมิงสั่งทิ้ง"})
             if folder:
@@ -79,11 +95,15 @@ def handle_requests(home: Path, subjects, quota_ok: bool) -> bool:
                 bridge.call("update-job", {"jobId": job["id"], "status": "FAILED", "errors": [str(e)]})
             else:
                 ran = True
+                common = {"note": r.get("note"), "job_id": job["id"], "folder_name": job["folderName"]}
                 if kind == "RETRY":
-                    result = pipeline.run_job(folder, subject, big_model=bool(r.get("useBigModel")), note=r.get("note"))
+                    run = lambda: pipeline.run_job(folder, subject, big_model=bool(r.get("useBigModel")), **common)  # noqa: E731
                 else:
-                    result = pipeline.run_job(folder, subject, redo_part=r.get("part"), note=r.get("note"))
+                    run = lambda: pipeline.run_job(folder, subject, redo_part=r.get("part"), **common)  # noqa: E731
+                result = _safe_run(job["id"], folder.name, run)
                 _after_run(home, folder, result)
+                if result == "QUEUED":
+                    continue  # infra hiccup: keep the request (big model / note / part) for the next tick
         bridge.call("finish-request", {"id": r["id"]})
     return ran
 
@@ -124,7 +144,7 @@ def tick(now: float) -> None:
                     continue
                 bridge.call("heartbeat", {"quota": status, "currentJobId": started["jobId"]})
                 log(f"ผลิต {folder.name}")
-                result = pipeline.run_job(folder, subject)
+                result = _safe_run(started["jobId"], folder.name, lambda: pipeline.run_job(folder, subject))
                 log(f"{folder.name} → {result}")
                 _after_run(home, folder, result)
                 break

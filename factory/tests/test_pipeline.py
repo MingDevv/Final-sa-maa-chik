@@ -171,3 +171,27 @@ def test_no_exercises_skips_answer_key_agy(env):
     assert pipeline.run_job(env["folder"], SUBJECT) == "DRAFT_READY"
     assert "answer_key" not in roles_called(env["log"])
     assert env["bridge"].cmds("push-draft")[0]["answerKey"] == {"answers": []}
+
+
+def test_repeated_infra_errors_fail_after_3(env):
+    env["monkeypatch"].setenv("FAKE_AGY_MODE", "nonjson")
+    assert pipeline.run_job(env["folder"], SUBJECT) == "QUEUED"
+    assert pipeline.run_job(env["folder"], SUBJECT) == "QUEUED"
+    assert pipeline.run_job(env["folder"], SUBJECT) == "FAILED"
+    assert env["bridge"].cmds("update-job")[-1]["status"] == "FAILED"
+
+
+def test_run_job_with_known_job_id_skips_start_job(env):
+    renamed = env["folder"].parent / "คณิต-ฟังก์ชัน-ใบงาน1 (20261129-1200)"
+    env["folder"].rename(renamed)
+    assert pipeline.run_job(renamed, SUBJECT, job_id="job9", folder_name="คณิต-ฟังก์ชัน-ใบงาน1") == "DRAFT_READY"
+    assert env["bridge"].cmds("start-job") == []
+    assert env["bridge"].cmds("push-draft")[0]["jobId"] == "job9"
+    assert env["bridge"].cmds("push-draft")[0]["title"] == "ฟังก์ชัน-ใบงาน1"
+
+
+def test_human_retry_resets_infra_counter(env):
+    env["monkeypatch"].setenv("FAKE_AGY_MODE", "nonjson")
+    for _ in range(3):
+        pipeline.run_job(env["folder"], SUBJECT)
+    assert pipeline.run_job(env["folder"], SUBJECT, job_id="job1", folder_name=env["folder"].name) == "QUEUED"

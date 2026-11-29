@@ -161,6 +161,16 @@ describe("bridge (ต้องมี DB)", () => {
     expect(qs).toHaveLength(2);
   });
 
+  it("pushDraft keeps questions of an unpublished set that already has attempts", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k10`);
+    const first = await pushDraft(db, draft(jobId));
+    await db.attempt.create({ data: { setId: first.questionSetId, guestSessionId: "g-test" } });
+    await pushDraft(db, draft(jobId, { questions: [mcq("D")] }));
+    const qs = await db.question.findMany({ where: { setId: first.questionSetId } });
+    expect(qs).toHaveLength(2);
+  });
+
   it("deleting topic keeps SheetGuide with topicId null", async (ctx) => {
     if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
     const { jobId } = await startJob(db, {

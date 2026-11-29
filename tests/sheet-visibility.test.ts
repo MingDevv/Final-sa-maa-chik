@@ -99,6 +99,25 @@ describe("sheetService (ต้องมี DB)", () => {
     expect(adm).toContain(draftOnly.sheetId);
   });
 
+  it("answer key is in sheet order (e2 before e10) and carries the exercise prompt", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId } = await makeSheet();
+    await db.sheetGuide.update({
+      where: { id: sheetId },
+      data: {
+        answerKeyStatus: "PUBLISHED",
+        contentMap: { exercises: [{ id: "e2", prompt: "โจทย์สอง" }, { id: "e10", prompt: "โจทย์สิบ" }] },
+        answerKey: { answers: [
+          { exerciseId: "e10", answer: "10", steps: [] },
+          { exerciseId: "e2", answer: "2", steps: [] },
+        ] },
+      },
+    });
+    const v = await sheetService.getForViewer(sheetId, false);
+    expect(v?.answerKey?.answers.map((a) => a.exerciseId)).toEqual(["e2", "e10"]);
+    expect(v?.answerKey?.answers[0].prompt).toBe("โจทย์สอง");
+  });
+
   it("unknown id gives null", async (ctx) => {
     if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
     expect(await sheetService.getForViewer("nope", true)).toBeNull();

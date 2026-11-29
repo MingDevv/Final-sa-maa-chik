@@ -167,7 +167,9 @@ export const pushDraft = async (db: Db, draft: DraftPayload): Promise<{ sheetId:
       });
       setId = created.id;
     }
-    if (!set || set.status !== "PUBLISHED") {
+    // ห้ามลบข้อของชุดที่เผยแพร่แล้ว หรือชุดที่มีคนเคยทำ (คำตอบ/การ์ดทบทวนจะหายตาม cascade)
+    const hasAttempts = set ? (await tx.attempt.count({ where: { setId: set.id } })) > 0 : false;
+    if (!set || (set.status !== "PUBLISHED" && !hasAttempts)) {
       await tx.question.deleteMany({ where: { setId: setId! } });
       await tx.question.createMany({
         data: draft.questions.map((q, i) => ({
