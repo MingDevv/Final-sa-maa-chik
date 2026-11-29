@@ -17,6 +17,8 @@
   <dict>
     <key>FACTORY_HOME</key>
     <string>__FACTORY_HOME__</string>
+    <key>FACTORY_TOOLS_PATH</key>
+    <string>__TOOLS_PATH__</string>
     <key>LANG</key>
     <string>en_US.UTF-8</string>
   </dict>

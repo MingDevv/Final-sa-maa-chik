@@ -22,11 +22,10 @@ done
 [ -x "$HERE/.venv/bin/python" ] || { python3 -m venv "$HERE/.venv" && "$HERE/.venv/bin/pip" install -q -r "$HERE/requirements.txt"; }
 
 TOOLS_PATH="$(dirname "$(command -v node)"):$(dirname "$(command -v agy)"):/usr/local/bin:/usr/bin:/bin"
-sed -i '' "s|^export PATH=.*|export PATH=\"$TOOLS_PATH:\$PATH\"|" "$HERE/run.sh"
 chmod +x "$HERE/run.sh"
 
 mkdir -p "$(dirname "$PLIST")"
-sed -e "s|__RUN_SH__|$HERE/run.sh|g" -e "s|__FACTORY_HOME__|$HOME_DIR|g" "$HERE/com.ming.factory.plist.template" > "$PLIST"
+sed -e "s|__RUN_SH__|$HERE/run.sh|g" -e "s|__FACTORY_HOME__|$HOME_DIR|g" -e "s|__TOOLS_PATH__|$TOOLS_PATH|g" "$HERE/com.ming.factory.plist.template" > "$PLIST"
 plutil -lint "$PLIST" >/dev/null
 launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
