@@ -14,3 +14,5 @@ Rules:
 7. Copy numbers, symbols and formulas exactly. If something is unreadable, write `[อ่านไม่ออก]` instead of guessing.
 8. NEVER copy student names, student numbers, class/room numbers, handwriting answers, scores, or any personal information.
 9. Do not add knowledge that is not on the sheet, even if it is "related".
+10. If the sheet is exercises only (no explanations), still produce at least 3 items: one `technique` item per rule/structure the exercises require (e.g. "will + V1 for promises/predictions with I think/perhaps"), with `page` of the exercises and the exercise ids that use it named in `text`. Only rules actually needed by the printed exercises — nothing else from the wider topic.
+11. Never describe the sheet itself as an item ("the sheet has 20 blanks") — items are knowledge to learn.

@@ -221,3 +221,19 @@ def test_no_exercises_means_no_sheet_style_questions():
     qs = good_questions()
     qs["questions"] = qs["questions"][:20]
     assert checks.check_questions(qs, cm) == []
+
+
+def test_refs_to_sheet_exercises_are_in_scope():
+    g = good_guide()
+    g["sections"][0]["refs"] = ["c1", "e1"]
+    assert checks.check_guide(g, CM) == []
+    qs = good_questions()
+    qs["questions"][0]["refs"] = ["e1"]
+    assert checks.check_questions(qs, CM) == []
+
+
+def test_content_map_too_thin_fails():
+    thin = {"title": "x", "items": [{"id": "c1", "kind": "fact", "text": "หัวข้อ", "page": 1, "essential": True}],
+            "exercises": [{"id": "e1", "page": 1, "prompt": "p", "kind": "short"}]}
+    errs = checks.check_content_map(thin)
+    assert any("น้อยเกินไป" in e for e in errs)

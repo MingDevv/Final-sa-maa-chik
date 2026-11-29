@@ -14,6 +14,7 @@ EX_ID = re.compile(r"^e\d+$")
 CHEATSHEET_KINDS = {"definition", "formula", "technique"}
 MCQ_KEYS = ["A", "B", "C", "D"]
 MAX_SPREAD = 0.4
+MIN_ITEMS = 3
 
 
 def _item_ids(cm) -> set:
@@ -25,7 +26,7 @@ def _ex_ids(cm) -> set:
 
 
 def _scope_errors(where: str, refs, cm) -> List[str]:
-    known = _item_ids(cm)
+    known = _item_ids(cm) | _ex_ids(cm)
     return [f"{where}: อ้าง {r} ซึ่งไม่มีในรายการเนื้อหา (นอกขอบเขตชีท)" for r in refs if r not in known]
 
 
@@ -44,6 +45,11 @@ def check_content_map(cm) -> List[str]:
     items = cm.get("items", [])
     if not items:
         errs.append("รายการเนื้อหาว่าง — อ่านชีทไม่ได้หรือไม่มีเนื้อหา")
+    elif len(items) < MIN_ITEMS:
+        errs.append(
+            f"รายการเนื้อหาน้อยเกินไป ({len(items)} รายการ) — แยกนิยาม/สูตร/กฎ/เทคนิคทีละข้อ "
+            "ถ้าชีทมีแต่แบบฝึก ให้ใส่กฎ/วิธีที่แบบฝึกต้องใช้เป็นรายการ kind=technique"
+        )
     for kind, rx, rows in (("เนื้อหา", ITEM_ID, items), ("แบบฝึก", EX_ID, cm.get("exercises", []))):
         counts = Counter(r["id"] for r in rows)
         for rid, n in counts.items():
