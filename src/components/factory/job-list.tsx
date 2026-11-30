@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { JobActions } from "@/components/factory/job-actions";
+import { ReportList, type ReportItem } from "@/components/factory/report-list";
+import { RulesPanel, type PendingRuleRequest } from "@/components/factory/rules-panel";
 
 type PartStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED" | null;
 
@@ -30,6 +32,7 @@ export interface Heartbeat {
   lastSeen: string | null;
   quota: { "5h"?: number; weekly?: number; quotaOk?: boolean; inboxProblems?: { folder: string; error: string }[] } | null;
   currentJobId: string | null;
+  rules: Record<string, string[]>;
 }
 
 const STAGES = ["pdf", "read", "guide", "cheatsheet", "questions", "answer_key", "validate", "push"];
@@ -71,7 +74,17 @@ function JobTitle({ job }: { job: JobRow }) {
   );
 }
 
-export function FactoryBoard({ jobs, heartbeat }: { jobs: JobRow[]; heartbeat: Heartbeat }) {
+export function FactoryBoard({
+  jobs,
+  heartbeat,
+  reports = [],
+  pendingRules = [],
+}: {
+  jobs: JobRow[];
+  heartbeat: Heartbeat;
+  reports?: ReportItem[];
+  pendingRules?: PendingRuleRequest[];
+}) {
   const router = useRouter();
   useEffect(() => {
     const t = setInterval(() => router.refresh(), 30_000);
@@ -189,6 +202,8 @@ export function FactoryBoard({ jobs, heartbeat }: { jobs: JobRow[]; heartbeat: H
         ))}
       </Section>
 
+      <ReportList reports={reports} />
+
       <Section title="ประวัติ" count={history.length}>
         <Card className="rounded-3xl shadow-soft">
           <CardContent className="flex flex-col divide-y p-0">
@@ -201,6 +216,8 @@ export function FactoryBoard({ jobs, heartbeat }: { jobs: JobRow[]; heartbeat: H
           </CardContent>
         </Card>
       </Section>
+
+      <RulesPanel rules={heartbeat.rules} pending={pendingRules} />
     </div>
   );
 }

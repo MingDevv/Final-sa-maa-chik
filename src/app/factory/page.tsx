@@ -2,15 +2,21 @@ import { Factory } from "lucide-react";
 import { AdminLogin } from "@/components/admin/admin-login";
 import { FactoryBoard } from "@/components/factory/job-list";
 import { factoryService } from "@/server/factory/factory-service";
+import { reportService } from "@/server/factory/report-service";
 import { isAdminViewer } from "@/server/factory/viewer";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "โรงงาน" };
 
-/** หน้าโรงงาน: สถานะ Mac, งานที่กำลังผลิต, รอตัดสิน, ร่างรออนุมัติ (แอดมินเท่านั้น) */
+/** หน้าโรงงาน: สถานะ Mac, งานที่กำลังผลิต, รอตัดสิน, ร่างรออนุมัติ, แจ้งข้อผิด, กฎ (แอดมินเท่านั้น) */
 export default async function FactoryPage() {
   if (!(await isAdminViewer())) return <AdminLogin />;
-  const [jobs, heartbeat] = await Promise.all([factoryService.listJobs(), factoryService.getHeartbeat()]);
+  const [jobs, heartbeat, reports, pendingRules] = await Promise.all([
+    factoryService.listJobs(),
+    factoryService.getHeartbeat(),
+    reportService.list(),
+    factoryService.listPendingRuleRequests(),
+  ]);
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <div className="flex items-center gap-3">
@@ -25,6 +31,8 @@ export default async function FactoryPage() {
       <FactoryBoard
         jobs={jobs.map((j) => ({ ...j, updatedAt: j.updatedAt.toISOString() }))}
         heartbeat={{ ...heartbeat, lastSeen: heartbeat.lastSeen?.toISOString() ?? null }}
+        reports={reports.map((r) => ({ ...r, createdAt: r.createdAt.toISOString() }))}
+        pendingRules={pendingRules.map((p) => ({ id: p.id, kind: p.kind as "ADD_RULE" | "REMOVE_RULE", part: p.part, note: p.note }))}
       />
     </div>
   );

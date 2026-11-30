@@ -5,7 +5,9 @@ import { afterAll, beforeAll, describe, expect, it, type TestContext } from "vit
 import { db } from "@/lib/db";
 import { pushDraft, startJob, type DraftPayload } from "@/server/factory/bridge-core";
 import { factoryService, FactoryStateError } from "@/server/factory/factory-service";
+import { ReportInputError } from "@/server/factory/report-service";
 import { POST as approveRoute } from "@/app/api/factory/jobs/[id]/approve/route";
+import { POST as rulesRoute } from "@/app/api/factory/rules/route";
 
 const CODE = `TFS${Date.now().toString(36)}`.slice(0, 20);
 let dbReady = false;
@@ -152,6 +154,27 @@ describe("factoryService (ต้องมี DB)", () => {
     expect(p?.questions[0].answer).toEqual({ kind: "MCQ", correctKeys: ["A"] });
     expect(p?.questions[0].sourceRefs).toEqual({ refs: ["c1"] });
   });
+
+  it("requestRule queues request without a job", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const text = "Always verify every formula against the content map.";
+    const req = await factoryService.requestRule("ADD_RULE", "guide", text);
+    expect(req.jobId).toBeNull();
+    expect(req.kind).toBe("ADD_RULE");
+    expect(req.part).toBe("guide");
+    expect(req.note).toBe(text);
+    const pending = await factoryService.listPendingRuleRequests();
+    expect(pending.some((p) => p.id === req.id)).toBe(true);
+    await db.factoryRequest.delete({ where: { id: req.id } });
+  });
+
+  it("requestRule rejects invalid text", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    await expect(factoryService.requestRule("ADD_RULE", "guide", "Line1\nLine2")).rejects.toBeInstanceOf(ReportInputError);
+    await expect(factoryService.requestRule("ADD_RULE", "guide", "# heading")).rejects.toBeInstanceOf(ReportInputError);
+    await expect(factoryService.requestRule("ADD_RULE", "guide", "short")).rejects.toBeInstanceOf(ReportInputError);
+    await expect(factoryService.requestRule("ADD_RULE", "guide", "ห้ามใช้ภาษาไทยในกฎเด็ดขาด")).rejects.toBeInstanceOf(ReportInputError);
+  });
 });
 
 describe("factory API admin guard", () => {
@@ -159,6 +182,13 @@ describe("factory API admin guard", () => {
     const res = await approveRoute(
       new Request("http://x/api/factory/jobs/abc/approve", { method: "POST", body: JSON.stringify({ part: "guide" }) }),
       { params: Promise.resolve({ id: "abc" }) },
+    );
+    expect(res.status).toBe(403);
+  });
+
+  it("rules POST without admin cookie is forbidden", async () => {
+    const res = await rulesRoute(
+      new Request("http://x/api/factory/rules", { method: "POST", body: JSON.stringify({ kind: "ADD_RULE", role: "guide", text: "Valid rule text here." }) }),
     );
     expect(res.status).toBe(403);
   });

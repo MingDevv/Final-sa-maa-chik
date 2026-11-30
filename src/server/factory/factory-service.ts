@@ -3,6 +3,7 @@
  */
 import type { ContentStatus, FactoryJobStatus } from "@prisma/client";
 import { db } from "@/lib/db";
+import { RULE_ROLES, ReportInputError, ruleTextError } from "@/server/factory/report-service";
 import { orderedAnswerKey } from "@/server/factory/sheet-service";
 
 export type FactoryPart = "guide" | "cheatsheet" | "answerKey" | "questions";
@@ -39,7 +40,27 @@ export const factoryService = {
         | { "5h"?: number; weekly?: number; quotaOk?: boolean; inboxProblems?: { folder: string; error: string }[] }
         | null,
       currentJobId: hb?.currentJobId ?? null,
+      rules: ((hb?.rules ?? {}) as Record<string, string[]>),
     };
+  },
+
+  async listPendingRuleRequests() {
+    return db.factoryRequest.findMany({
+      where: { status: "PENDING", kind: { in: ["ADD_RULE", "REMOVE_RULE"] } },
+      orderBy: { createdAt: "asc" },
+      select: { id: true, kind: true, part: true, note: true, createdAt: true },
+    });
+  },
+
+  async requestRule(kind: "ADD_RULE" | "REMOVE_RULE", role: string, text: string) {
+    if (!(RULE_ROLES as readonly string[]).includes(role)) {
+      throw new ReportInputError("บทบาทไม่ถูกต้อง");
+    }
+    const err = ruleTextError(text);
+    if (err) throw new ReportInputError(err);
+    return db.factoryRequest.create({
+      data: { kind, jobId: null, part: role, note: text.trim() },
+    });
   },
 
   async listJobs() {
