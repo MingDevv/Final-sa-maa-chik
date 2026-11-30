@@ -24,6 +24,7 @@ export interface ReportItem {
   note: string | null;
   status: "OPEN" | "CHECKING" | "PROPOSED" | "FIXED" | "REJECTED";
   createdAt: string;
+  updatedAt: string;
   sheetTitle: string;
   subjectCode: string;
   current: unknown;
@@ -384,7 +385,8 @@ export function ReportList({ reports }: { reports: ReportItem[] }) {
         แจ้งข้อผิด <span className="text-sm font-normal text-muted-foreground">({unfinished})</span>
       </h2>
       {reports.map((r) => (
-        <ReportCard key={r.id} item={r} />
+        // key รวม updatedAt: หลังตรวจใหม่/มีข้อเสนอใหม่ สถานะในการ์ด (ติ๊กกฎ/ข้อความกฎ) ต้องเริ่มใหม่ตามข้อเสนอล่าสุด
+        <ReportCard key={`${r.id}:${String(r.updatedAt)}`} item={r} />
       ))}
     </section>
   );

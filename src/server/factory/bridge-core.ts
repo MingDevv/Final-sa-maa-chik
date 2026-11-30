@@ -283,11 +283,19 @@ export const reportCurrent = (
   };
 };
 
-export const takeReports = async (db: Db) => {
+/** รายงานที่ค้าง CHECKING เกินเวลานี้ = Mac ตายกลางทาง → กลับเป็น OPEN */
+export const STALE_CHECKING_MS = 30 * 60_000;
+
+export const takeReports = async (db: Db, limit = 5) => {
+  await db.errorReport.updateMany({
+    where: { status: "CHECKING", updatedAt: { lt: new Date(Date.now() - STALE_CHECKING_MS) } },
+    data: { status: "OPEN" },
+  });
   const rows = await db.errorReport.findMany({
     where: { status: "OPEN" },
-    orderBy: { createdAt: "asc" },
-    take: 5,
+    // updatedAt: รายงานที่เพิ่งพัง/เพิ่งถูกแตะจะไปต่อท้ายคิว ไม่ให้ตัวเดียวค้างหัวแถว
+    orderBy: { updatedAt: "asc" },
+    take: limit,
     include: {
       sheet: { include: { subject: { select: { code: true } } } },
       question: true,
@@ -308,7 +316,7 @@ export const takeReports = async (db: Db) => {
 
 export const updateReport = async (
   db: Db,
-  input: { id: string; status: ErrorReportStatus; proposal?: unknown; checkErrors?: unknown },
+  input: { id: string; status: ErrorReportStatus; from?: ErrorReportStatus | ErrorReportStatus[]; proposal?: unknown; checkErrors?: unknown },
 ): Promise<{ updated: boolean }> => {
   const data: Prisma.ErrorReportUpdateManyMutationInput = { status: input.status };
   if (input.proposal !== undefined) {
@@ -317,6 +325,10 @@ export const updateReport = async (
   if (input.checkErrors !== undefined) {
     data.checkErrors = input.checkErrors === null ? Prisma.JsonNull : (input.checkErrors as Prisma.InputJsonValue);
   }
-  const res = await db.errorReport.updateMany({ where: { id: input.id }, data });
+  const res = await db.errorReport.updateMany({
+    // from = สถานะที่ต้องเป็นอยู่ตอนนี้ ถ้าหมิงปัดตก/ตรวจใหม่ไปแล้วจะไม่ถูกเขียนทับ (updated:false = ข้าม)
+    where: { id: input.id, ...(input.from ? { status: Array.isArray(input.from) ? { in: input.from } : input.from } : {}) },
+    data,
+  });
   return { updated: res.count > 0 };
 };

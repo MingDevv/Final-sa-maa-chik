@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import fcntl
+import json
 import shutil
 import sys
 import time
@@ -123,25 +124,69 @@ def handle_requests(home: Path, subjects, quota_ok: bool) -> bool:
     return ran
 
 
+REPORT_FAILS_FILE = "report-fails.json"
+
+
+def _fails_path(home: Path) -> Path:
+    return home / REPORT_FAILS_FILE
+
+
+def _load_fails(home: Path) -> Dict[str, int]:
+    try:
+        data = json.loads(_fails_path(home).read_text(encoding="utf-8"))
+        return {str(k): int(v) for k, v in data.items()}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def _save_fails(home: Path, fails: Dict[str, int]) -> None:
+    _fails_path(home).write_text(json.dumps(fails, ensure_ascii=False), encoding="utf-8")
+
+
+def _bump_fails(home: Path, report_id: str) -> int:
+    fails = _load_fails(home)
+    fails[report_id] = fails.get(report_id, 0) + 1
+    _save_fails(home, fails)
+    return fails[report_id]
+
+
+def _clear_fails(home: Path, report_id: str) -> None:
+    fails = _load_fails(home)
+    if fails.pop(report_id, None) is not None:
+        _save_fails(home, fails)
+
+
 def _handle_one_report(home: Path) -> bool:
-    """Review at most one OPEN error report per tick; returns True if an agy attempt ran."""
+    """Review at most one OPEN error report per tick; returns True if an agy attempt ran.
+
+    Every status write is conditional on the status we expect (OPEN -> CHECKING -> PROPOSED/OPEN), so a report that
+    หมิง rejected meanwhile is never resurrected. A report that keeps failing is parked as PROPOSED with checkErrors
+    after MAX_INFRA_FAILS so it cannot block the queue (หมิง can recheck or reject it).
+    """
     for rep in bridge.call("take-reports", {}) or []:
-        upd = bridge.call("update-report", {"id": rep["id"], "status": "CHECKING"})
+        rid = rep["id"]
+        upd = bridge.call("update-report", {"id": rid, "from": "OPEN", "status": "CHECKING"})
         if upd and upd.get("updated") is False:
             continue
-        job_dir = home / JOBS_DIR / f"report-{rep['id']}"
+        job_dir = home / JOBS_DIR / f"report-{rid}"
         job_dir.mkdir(parents=True, exist_ok=True)
         try:
             res = reports.review_report(rep, job_dir)
-        except agy.AgyInfraError as e:
-            log(f"ตรวจรายงาน {rep['id']} ขัดข้อง: {e}")
-            bridge.call("update-report", {"id": rep["id"], "status": "OPEN"})
-            return True
         except Exception as e:
-            log(f"ตรวจรายงาน {rep['id']} พัง: {type(e).__name__}: {e}")
-            bridge.call("update-report", {"id": rep["id"], "status": "OPEN"})
+            infra = isinstance(e, agy.AgyInfraError)
+            log(f"ตรวจรายงาน {rid} {'ขัดข้อง' if infra else 'พัง'}: {type(e).__name__}: {e}")
+            n = _bump_fails(home, rid)
+            if infra and n < pipeline.MAX_INFRA_FAILS:
+                bridge.call("update-report", {"id": rid, "from": "CHECKING", "status": "OPEN"})
+            else:
+                _clear_fails(home, rid)  # recheck starts from a clean count
+                bridge.call("update-report", {
+                    "id": rid, "from": "CHECKING", "status": "PROPOSED", "proposal": None,
+                    "checkErrors": [f"ตรวจไม่สำเร็จ {n} ครั้ง: {type(e).__name__}: {e}"[:500]],
+                })
             return True
-        bridge.call("update-report", {"id": rep["id"], **res})
+        _clear_fails(home, rid)
+        bridge.call("update-report", {"id": rid, "from": "CHECKING", **res})
         return True
     return False
 

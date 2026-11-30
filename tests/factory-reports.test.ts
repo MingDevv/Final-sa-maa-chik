@@ -2,6 +2,7 @@
  * รายงานข้อผิด: สร้าง/กันซ้ำ/cascade/flaggedFor + การ์ดแอดมินของ API
  */
 import { afterAll, beforeAll, describe, expect, it, type TestContext } from "vitest";
+import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { pushDraft, startJob, type DraftPayload } from "@/server/factory/bridge-core";
 import { ReportBusyError, ReportInputError, reportService } from "@/server/factory/report-service";
@@ -315,6 +316,127 @@ describe("reportService (ต้องมี DB)", () => {
     const afterReject = await db.errorReport.findUniqueOrThrow({ where: { id } });
     expect(afterReject.status).toBe("REJECTED");
     expect(afterReject.resolvedAt).not.toBeNull();
+  });
+});
+
+describe("reportService hardening (ต้องมี DB)", () => {
+  const proposeGuide = async (id: string) =>
+    db.errorReport.update({
+      where: { id },
+      data: {
+        status: "PROPOSED",
+        checkErrors: [],
+        proposal: { verdict: "wrong", reasonTh: "x", fix: { kind: "edits", edits: [{ find: "## a", replace: "## b2" }] }, rule: null },
+      },
+    });
+
+  const proposeQuestion = async (id: string, question: Prisma.InputJsonObject) =>
+    db.errorReport.update({
+      where: { id },
+      data: { status: "PROPOSED", checkErrors: [], proposal: { verdict: "wrong", reasonTh: "x", fix: { kind: "question", question }, rule: null } },
+    });
+
+  it("double apply on the same report applies once (version +1, one ADD_RULE)", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId, jobId } = await makeJob();
+    const { id } = await reportService.create({ target: "GUIDE", sheetId, message: "m" });
+    await db.errorReport.update({
+      where: { id },
+      data: {
+        status: "PROPOSED", checkErrors: [],
+        proposal: { verdict: "wrong", reasonTh: "x", fix: { kind: "edits", edits: [{ find: "## a", replace: "## b2" }] }, rule: { role: "guide", text: "Keep headings short and clear." } },
+      },
+    });
+    const results = await Promise.allSettled([
+      reportService.apply(id, { addRule: true }),
+      reportService.apply(id, { addRule: true }),
+    ]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    const rejected = results.find((r) => r.status === "rejected") as PromiseRejectedResult;
+    expect(rejected.reason).toBeInstanceOf(ReportBusyError);
+    const sheet = await db.sheetGuide.findUniqueOrThrow({ where: { id: sheetId } });
+    expect(sheet.version).toBe(2);
+    expect(await db.factoryRequest.count({ where: { jobId, kind: "ADD_RULE" } })).toBe(1);
+    await expect(reportService.apply(id, { addRule: false })).rejects.toBeInstanceOf(ReportBusyError);
+  });
+
+  it("apply waits for pushDraft's lock instead of overwriting a regenerated guide", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId, jobId } = await makeJob();
+    const { id } = await reportService.create({ target: "GUIDE", sheetId, message: "m" });
+    await proposeGuide(id);
+    // pushDraft ที่ส่งทับระหว่างที่ apply กำลังวิ่ง: ผลลัพธ์ต้องเป็นลำดับใดลำดับหนึ่ง ไม่ใช่ lost update
+    const [, applied] = await Promise.allSettled([
+      pushDraft(db, { ...makeDraft(jobId), guideMd: "## a regenerated" }),
+      reportService.apply(id, { addRule: false }),
+    ]);
+    const sheet = await db.sheetGuide.findUniqueOrThrow({ where: { id: sheetId } });
+    if (applied.status === "fulfilled") {
+      // apply ได้ล็อกก่อน: pushDraft ตามมาเขียนทับทีหลัง → version 3; หรือ push มาก่อนแล้ว find ไม่เจอ
+      expect([2, 3]).toContain(sheet.version);
+    } else {
+      expect(applied.reason).toBeInstanceOf(ReportBusyError);
+      expect(sheet.guideMd).toBe("## a regenerated");
+      expect(sheet.version).toBe(2);
+    }
+  });
+
+  it("reject and recheck do not touch a report that moved on", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId } = await makeJob();
+    const { id } = await reportService.create({ target: "GUIDE", sheetId, message: "m" });
+    await proposeGuide(id);
+    await db.errorReport.update({ where: { id }, data: { status: "FIXED" } });
+    await expect(reportService.recheck(id)).rejects.toBeInstanceOf(ReportBusyError);
+    await expect(reportService.reject(id)).rejects.toBeInstanceOf(ReportBusyError);
+    expect((await db.errorReport.findUniqueOrThrow({ where: { id } })).status).toBe("FIXED");
+  });
+
+  it("two simultaneous creates for the same target: only one succeeds", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId } = await makeJob();
+    const results = await Promise.allSettled([
+      reportService.create({ target: "GUIDE", sheetId, message: "m1" }),
+      reportService.create({ target: "GUIDE", sheetId, message: "m2" }),
+      reportService.create({ target: "GUIDE", sheetId, message: "m3" }),
+    ]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    expect(await db.errorReport.count({ where: { sheetId, target: "GUIDE" } })).toBe(1);
+  });
+
+  it("apply QUESTION with an invalid proposal returns 409-class error and writes nothing", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { questionId, questionSetId } = await makeJob();
+    const { id } = await reportService.create({ target: "QUESTION", questionId, message: "m" });
+    await proposeQuestion(id, {
+      type: "MCQ", prompt: "ใหม่",
+      options: [{ key: "A", text: "a" }, { key: "B", text: "b" }],
+      answer: { kind: "MCQ", correctKeys: ["B"] }, explanation: "e",
+    });
+    await expect(reportService.apply(id, { addRule: false })).rejects.toBeInstanceOf(ReportBusyError);
+    const q = await db.question.findUniqueOrThrow({ where: { id: questionId } });
+    expect(q.prompt).toBe("p");
+    expect((await db.questionSet.findUniqueOrThrow({ where: { id: questionSetId } })).version).toBe(1);
+    expect((await db.errorReport.findUniqueOrThrow({ where: { id } })).status).toBe("PROPOSED");
+
+    await proposeQuestion(id, { type: "MCQ", prompt: "ใหม่", options: ["A", "B", "C", "D"].map((k) => ({ key: k, text: k })), answer: { kind: "SHORT", accepted: ["x"] }, explanation: "e" });
+    await expect(reportService.apply(id, { addRule: false })).rejects.toBeInstanceOf(ReportBusyError);
+  });
+
+  it("apply QUESTION keeps patternOf when the fix omits it and stores SQL NULL for absent fields", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { questionId } = await makeJob();
+    await db.question.update({ where: { id: questionId }, data: { sourceRefs: { refs: ["c1"], patternOf: "e2" } } });
+    const { id } = await reportService.create({ target: "QUESTION", questionId, message: "m" });
+    await proposeQuestion(id, {
+      type: "MCQ", prompt: "ใหม่", options: ["A", "B", "C", "D"].map((k) => ({ key: k, text: k })),
+      answer: { kind: "MCQ", correctKeys: ["C"] }, explanation: "e", sourceRefs: { refs: ["c2"] },
+    });
+    await reportService.apply(id, { addRule: false });
+    const q = await db.question.findUniqueOrThrow({ where: { id: questionId } });
+    expect(q.sourceRefs).toEqual({ refs: ["c2"], patternOf: "e2" });
+    const [row] = await db.$queryRaw<{ rubric_null: boolean }[]>`SELECT (rubric IS NULL) AS rubric_null FROM questions WHERE id = ${questionId}`;
+    expect(row.rubric_null).toBe(true);
   });
 });
 

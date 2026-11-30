@@ -31,7 +31,7 @@ export default async function FactoryPage() {
       <FactoryBoard
         jobs={jobs.map((j) => ({ ...j, updatedAt: j.updatedAt.toISOString() }))}
         heartbeat={{ ...heartbeat, lastSeen: heartbeat.lastSeen?.toISOString() ?? null }}
-        reports={reports.map((r) => ({ ...r, createdAt: r.createdAt.toISOString() }))}
+        reports={reports.map((r) => ({ ...r, createdAt: r.createdAt.toISOString(), updatedAt: r.updatedAt.toISOString() }))}
         pendingRules={pendingRules.map((p) => ({ id: p.id, kind: p.kind as "ADD_RULE" | "REMOVE_RULE", part: p.part, note: p.note }))}
       />
     </div>

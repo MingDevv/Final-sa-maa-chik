@@ -214,6 +214,7 @@ describe("bridge (ต้องมี DB)", () => {
     const rep = await db.errorReport.create({
       data: { target: "QUESTION", sheetId, questionId: q.id, message: "เฉลยผิด", createdAt: new Date(0) },
     });
+    await db.errorReport.update({ where: { id: rep.id }, data: { updatedAt: new Date(0) } }); // head of the updatedAt-ordered queue
     const list = await takeReports(db);
     const found = list.find((r) => r.id === rep.id);
     expect(found).toBeDefined();
@@ -221,11 +222,56 @@ describe("bridge (ต้องมี DB)", () => {
     expect((found?.contentMap as { title: string }).title).toBe("ฟังก์ชัน");
     expect((found?.current as { type: string; answer: unknown }).type).toBe("MCQ");
     expect((found?.current as { answer: unknown }).answer).toEqual({ kind: "MCQ", correctKeys: ["A"] });
+    await db.errorReport.deleteMany({ where: { sheetId } }); // leave no OPEN reports behind (takeReports takes only 5)
   });
 
   it("updateReport on deleted report returns updated false", async (ctx) => {
     if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
     expect(await updateReport(db, { id: "nonexistent-report-id", status: "CHECKING" })).toEqual({ updated: false });
+  });
+
+  it("updateReport does not overwrite a report the admin already closed", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k-rep2`);
+    const { sheetId } = await pushDraft(db, draft(jobId));
+    const rep = await db.errorReport.create({ data: { target: "GUIDE", sheetId, message: "m" } });
+    expect(await updateReport(db, { id: rep.id, from: "OPEN", status: "CHECKING" })).toEqual({ updated: true });
+    await db.errorReport.update({ where: { id: rep.id }, data: { status: "REJECTED" } });
+    expect(await updateReport(db, { id: rep.id, from: "CHECKING", status: "PROPOSED", proposal: { verdict: "not_wrong" } }))
+      .toEqual({ updated: false });
+    const after = await db.errorReport.findUniqueOrThrow({ where: { id: rep.id } });
+    expect(after.status).toBe("REJECTED");
+    expect(after.proposal).toBeNull();
+    // OPEN -> CHECKING is also refused when not OPEN any more
+    expect(await updateReport(db, { id: rep.id, from: "OPEN", status: "CHECKING" })).toEqual({ updated: false });
+  });
+
+  it("takeReports resets stale CHECKING to OPEN and orders by updatedAt", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k-rep3`);
+    const { sheetId } = await pushDraft(db, draft(jobId));
+    const stale = await db.errorReport.create({ data: { target: "GUIDE", sheetId, message: "stale", status: "CHECKING" } });
+    const fresh = await db.errorReport.create({ data: { target: "CHEATSHEET", sheetId, message: "fresh", status: "CHECKING" } });
+    await db.errorReport.update({ where: { id: stale.id }, data: { updatedAt: new Date(Date.now() - 31 * 60_000) } });
+    const list = await takeReports(db, 10_000);
+    expect(list.map((r) => r.id)).toContain(stale.id);
+    expect(list.map((r) => r.id)).not.toContain(fresh.id);
+    expect((await db.errorReport.findUniqueOrThrow({ where: { id: stale.id } })).status).toBe("OPEN");
+    expect((await db.errorReport.findUniqueOrThrow({ where: { id: fresh.id } })).status).toBe("CHECKING");
+    await db.errorReport.deleteMany({ where: { sheetId } });
+  });
+
+  it("takeReports puts the least recently touched report first", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k-rep4`);
+    const { sheetId } = await pushDraft(db, draft(jobId));
+    const a = await db.errorReport.create({ data: { target: "GUIDE", sheetId, message: "a", createdAt: new Date(1000) } });
+    const b = await db.errorReport.create({ data: { target: "CHEATSHEET", sheetId, message: "b", createdAt: new Date(2000) } });
+    await db.errorReport.update({ where: { id: a.id }, data: { updatedAt: new Date(Date.now() + 5000) } });
+    await db.errorReport.update({ where: { id: b.id }, data: { updatedAt: new Date(Date.now() + 1000) } });
+    const ids = (await takeReports(db, 10_000)).map((r) => r.id).filter((i) => i === a.id || i === b.id);
+    expect(ids).toEqual([b.id, a.id]);
+    await db.errorReport.deleteMany({ where: { sheetId } });
   });
 
   it("checkLatex flags broken formula", () => {

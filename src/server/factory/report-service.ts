@@ -4,6 +4,7 @@
 import { Prisma, type ErrorTarget } from "@prisma/client";
 import { db } from "@/lib/db";
 import { reportCurrent } from "@/server/factory/bridge-core";
+import { createQuestionSchema } from "@/lib/validation";
 
 export class ReportInputError extends Error {}
 export class ReportBusyError extends Error {}
@@ -101,27 +102,31 @@ export const reportService = {
       }
     }
 
-    const where: Prisma.ErrorReportWhereInput = {
-      sheetId: sheetId!,
-      target: input.target,
-      status: { in: [...UNFINISHED] },
-      questionId,
-      exerciseId,
-    };
-    if (await db.errorReport.findFirst({ where, select: { id: true } })) {
-      throw new ReportBusyError("มีรายงานของส่วนนี้ที่กำลังตรวจอยู่แล้ว");
-    }
-
-    const created = await db.errorReport.create({
-      data: {
-        target: input.target,
+    // ล็อกต่อเป้าหมาย (pg_advisory_xact_lock) กัน POST ซ้อนกันผ่านการเช็คซ้ำพร้อมกัน — ไม่ต้องมี migration
+    const lockKey = [sheetId, input.target, questionId ?? "", exerciseId ?? ""].join("|");
+    const created = await db.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${lockKey}, 0))`;
+      const where: Prisma.ErrorReportWhereInput = {
         sheetId: sheetId!,
+        target: input.target,
+        status: { in: [...UNFINISHED] },
         questionId,
         exerciseId,
-        quote: input.quote?.trim() || null,
-        message: input.message.trim(),
-      },
-      select: { id: true },
+      };
+      if (await tx.errorReport.findFirst({ where, select: { id: true } })) {
+        throw new ReportBusyError("มีรายงานของส่วนนี้ที่กำลังตรวจอยู่แล้ว");
+      }
+      return tx.errorReport.create({
+        data: {
+          target: input.target,
+          sheetId: sheetId!,
+          questionId,
+          exerciseId,
+          quote: input.quote?.trim() || null,
+          message: input.message.trim(),
+        },
+        select: { id: true },
+      });
     });
     return { id: created.id };
   },
@@ -183,6 +188,15 @@ export const reportService = {
 
   async apply(id: string, opts: { addRule: boolean; ruleText?: string }): Promise<void> {
     await db.$transaction(async (tx) => {
+      // ล็อกรายงานก่อน แล้วอ่านสถานะใหม่: กดอนุมัติซ้ำสองครั้งพร้อมกันต้องผ่านแค่ครั้งเดียว
+      await tx.$queryRaw`SELECT id FROM error_reports WHERE id = ${id} FOR UPDATE`;
+      const meta = await tx.errorReport.findUnique({ where: { id }, select: { sheetId: true, questionId: true } });
+      if (!meta) throw new Error("NOT_FOUND");
+      // ล็อกเนื้อหาที่จะแก้ (ลำดับเดียวกับ pushDraft: sheet_guides → question_sets) ก่อนอ่านเนื้อหาปัจจุบัน
+      await tx.$queryRaw`SELECT id FROM sheet_guides WHERE id = ${meta.sheetId} FOR UPDATE`;
+      if (meta.questionId) {
+        await tx.$queryRaw`SELECT id FROM question_sets WHERE id = (SELECT "setId" FROM questions WHERE id = ${meta.questionId}) FOR UPDATE`;
+      }
       const report = await tx.errorReport.findUnique({ where: { id }, include: { sheet: true, question: true } });
       if (!report) throw new Error("NOT_FOUND");
       if (report.status !== "PROPOSED") {
@@ -215,16 +229,33 @@ export const reportService = {
         if (q.type !== report.question.type) {
           throw new ReportBusyError("ห้ามเปลี่ยนชนิดข้อสอบ");
         }
+        const candidate = {
+          type: q.type,
+          prompt: q.prompt,
+          options: q.options ?? undefined,
+          answer: q.answer,
+          explanation: q.explanation ?? "",
+          rubric: q.rubric ?? undefined,
+          points: q.points ?? report.question.points,
+        };
+        const parsed = createQuestionSchema.safeParse(candidate);
+        if (!parsed.success || (q.type === "MCQ" && q.options?.length !== 4)) {
+          throw new ReportBusyError("ข้อเสนอแก้ข้อสอบไม่ถูกต้อง (รูปแบบข้อหรือเฉลยผิด) กดตรวจใหม่");
+        }
+        // sourceRefs แทนทั้งก้อน แต่ patternOf เดิมต้องไม่หาย ถ้าข้อเสนอไม่ได้ใส่มา
+        const curRefs = report.question.sourceRefs as { patternOf?: unknown } | null;
+        const nextRefs = q.sourceRefs ? ({ ...(q.sourceRefs as Record<string, unknown>) } as Record<string, unknown>) : null;
+        if (nextRefs && nextRefs.patternOf === undefined && curRefs?.patternOf !== undefined) nextRefs.patternOf = curRefs.patternOf;
         await tx.question.update({
           where: { id: report.questionId },
           data: {
             prompt: q.prompt,
-            options: q.options ? (q.options as Prisma.InputJsonValue) : Prisma.JsonNull,
+            options: q.options ? (q.options as Prisma.InputJsonValue) : Prisma.DbNull,
             answer: q.answer as Prisma.InputJsonValue,
             explanation: q.explanation ?? "",
-            rubric: q.rubric ? (q.rubric as Prisma.InputJsonValue) : Prisma.JsonNull,
+            rubric: q.rubric ? (q.rubric as Prisma.InputJsonValue) : Prisma.DbNull,
             points: q.points ?? report.question.points,
-            sourceRefs: q.sourceRefs ? (q.sourceRefs as Prisma.InputJsonValue) : Prisma.JsonNull,
+            sourceRefs: nextRefs ? (nextRefs as Prisma.InputJsonValue) : Prisma.DbNull,
           },
         });
         await tx.questionSet.update({
@@ -275,31 +306,29 @@ export const reportService = {
   },
 
   async reject(id: string): Promise<void> {
-    const report = await db.errorReport.findUnique({ where: { id }, select: { status: true } });
-    if (!report) throw new Error("NOT_FOUND");
-    if (!(UNFINISHED as readonly string[]).includes(report.status)) {
-      throw new ReportBusyError("รายงานนี้ปิดไปแล้ว");
-    }
-    await db.errorReport.update({
-      where: { id },
+    const res = await db.errorReport.updateMany({
+      where: { id, status: { in: [...UNFINISHED] } },
       data: { status: "REJECTED", resolvedAt: new Date() },
     });
+    if (res.count === 0) {
+      if (!(await db.errorReport.findUnique({ where: { id }, select: { id: true } }))) throw new Error("NOT_FOUND");
+      throw new ReportBusyError("รายงานนี้ปิดไปแล้ว");
+    }
   },
 
   async recheck(id: string, note?: string): Promise<void> {
-    const report = await db.errorReport.findUnique({ where: { id }, select: { status: true } });
-    if (!report) throw new Error("NOT_FOUND");
-    if (report.status !== "PROPOSED") {
-      throw new ReportBusyError("ตรวจใหม่ได้เฉพาะรายงานที่รอหมิงอนุมัติ");
-    }
-    await db.errorReport.update({
-      where: { id },
+    const res = await db.errorReport.updateMany({
+      where: { id, status: "PROPOSED" },
       data: {
         status: "OPEN",
         note: note?.trim() || null,
-        proposal: Prisma.JsonNull,
-        checkErrors: Prisma.JsonNull,
+        proposal: Prisma.DbNull,
+        checkErrors: Prisma.DbNull,
       },
     });
+    if (res.count === 0) {
+      if (!(await db.errorReport.findUnique({ where: { id }, select: { id: true } }))) throw new Error("NOT_FOUND");
+      throw new ReportBusyError("ตรวจใหม่ได้เฉพาะรายงานที่รอหมิงอนุมัติ");
+    }
   },
 };

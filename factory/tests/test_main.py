@@ -263,7 +263,7 @@ def test_one_report_reviewed_per_tick_and_inbox_waits(env, monkeypatch):
     assert reviewed == ["rep1"]
     assert env["runs"] == []
     updates = env["bridge"].cmds("update-report")
-    assert updates[0] == {"id": "rep1", "status": "CHECKING"}
+    assert updates[0] == {"id": "rep1", "from": "OPEN", "status": "CHECKING"}
     assert updates[1]["status"] == "PROPOSED"
 
 
@@ -287,7 +287,7 @@ def test_report_infra_error_goes_back_to_open(env, monkeypatch):
     monkeypatch.setattr(reports, "review_report", boom)
     main.tick(time.time())
     updates = env["bridge"].cmds("update-report")
-    assert updates == [{"id": "rep1", "status": "CHECKING"}, {"id": "rep1", "status": "OPEN"}]
+    assert updates == [{"id": "rep1", "from": "OPEN", "status": "CHECKING"}, {"id": "rep1", "from": "CHECKING", "status": "OPEN"}]
 
 
 def test_vanished_report_does_not_crash_tick(env, monkeypatch):
@@ -309,3 +309,67 @@ def test_vanished_report_does_not_crash_tick(env, monkeypatch):
     monkeypatch.setattr(reports, "review_report", lambda rep, jd: {"status": "PROPOSED", "proposal": {}, "checkErrors": []})
     main.tick(time.time())
     assert env["bridge"].cmds("update-report")[-1]["status"] == "PROPOSED"
+
+
+def _report_env(env, monkeypatch, review, update=lambda payload: {"updated": True}):
+    from fab import reports
+
+    rep = {"id": "rep1", "target": "GUIDE", "message": "ผิด", "quote": None, "note": None, "exerciseId": None, "contentMap": {}, "subjectCode": "ค31201", "current": "x"}
+
+    def fake_call(cmd, payload):
+        env["bridge"].calls.append((cmd, payload))
+        if cmd == "take-requests":
+            return []
+        if cmd == "take-reports":
+            return [rep]
+        if cmd == "update-report":
+            return update(payload)
+        return {}
+
+    monkeypatch.setattr(bridge, "call", fake_call)
+    monkeypatch.setattr(reports, "review_report", review)
+
+
+def test_skipped_checking_transition_skips_the_review(env, monkeypatch):
+    reviewed = []
+    _report_env(env, monkeypatch, lambda rep, jd: reviewed.append(rep["id"]),
+                update=lambda p: {"updated": False} if p["status"] == "CHECKING" else {"updated": True})
+    main.tick(time.time())
+    assert reviewed == []
+    assert [u["status"] for u in env["bridge"].cmds("update-report")] == ["CHECKING"]
+
+
+def test_final_report_write_is_conditional_on_checking(env, monkeypatch):
+    _report_env(env, monkeypatch, lambda rep, jd: {"status": "PROPOSED", "proposal": {}, "checkErrors": []})
+    main.tick(time.time())
+    assert env["bridge"].cmds("update-report")[-1]["from"] == "CHECKING"
+
+
+def test_report_failing_repeatedly_is_parked_not_retried_forever(env, monkeypatch):
+    from fab import agy
+
+    def boom(rep, jd):
+        raise agy.AgyInfraError("timeout")
+
+    _report_env(env, monkeypatch, boom)
+    for _ in range(pipeline.MAX_INFRA_FAILS):
+        main.tick(time.time())
+    finals = [u for u in env["bridge"].cmds("update-report") if u["status"] != "CHECKING"]
+    assert [u["status"] for u in finals] == ["OPEN"] * (pipeline.MAX_INFRA_FAILS - 1) + ["PROPOSED"]
+    last = finals[-1]
+    assert last["proposal"] is None and last["from"] == "CHECKING"
+    assert last["checkErrors"][0].startswith(f"ตรวจไม่สำเร็จ {pipeline.MAX_INFRA_FAILS} ครั้ง: ")
+    # counter reset so a recheck gets a fresh set of attempts
+    assert not main._load_fails(env["home"])
+    main.tick(time.time())
+    assert env["bridge"].cmds("update-report")[-1]["status"] == "OPEN"
+
+
+def test_non_infra_report_crash_is_parked_immediately(env, monkeypatch):
+    def bug(rep, jd):
+        raise KeyError("x")
+
+    _report_env(env, monkeypatch, bug)
+    main.tick(time.time())
+    last = env["bridge"].cmds("update-report")[-1]
+    assert last["status"] == "PROPOSED" and last["checkErrors"][0].startswith("ตรวจไม่สำเร็จ 1 ครั้ง")
