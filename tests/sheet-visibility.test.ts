@@ -4,6 +4,7 @@
 import { afterAll, beforeAll, describe, expect, it, type TestContext } from "vitest";
 import { db } from "@/lib/db";
 import { pushDraft, startJob } from "@/server/factory/bridge-core";
+import { reportService } from "@/server/factory/report-service";
 import { sheetService } from "@/server/factory/sheet-service";
 
 const CODE = `TSV${Date.now().toString(36)}`.slice(0, 20);
@@ -126,6 +127,16 @@ describe("sheetService (ต้องมี DB)", () => {
     const v = await sheetService.getForViewer(sheetId, false);
     expect(v?.answerKey?.answers.map((a) => a.exerciseId)).toEqual(["e2", "e10"]);
     expect(v?.answerKey?.answers[0].prompt).toBe("โจทย์สอง");
+  });
+
+  it("getForViewer returns flagged parts and exercises", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { sheetId } = await makeSheet();
+    await db.sheetGuide.update({ where: { id: sheetId }, data: { guideStatus: "PUBLISHED", answerKeyStatus: "PUBLISHED" } });
+    expect((await sheetService.getForViewer(sheetId, false))?.flagged).toEqual({ parts: [], exerciseIds: [] });
+    await reportService.create({ target: "GUIDE", sheetId, message: "สรุปผิด" });
+    await reportService.create({ target: "ANSWER_KEY", sheetId, exerciseId: "e1", message: "เฉลยผิด" });
+    expect((await sheetService.getForViewer(sheetId, false))?.flagged).toEqual({ parts: ["GUIDE", "ANSWER_KEY"], exerciseIds: ["e1"] });
   });
 
   it("unknown id gives null", async (ctx) => {

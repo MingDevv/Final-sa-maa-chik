@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { attemptService } from "@/server/services/attempt-service";
 import { getReadOnlySession } from "@/server/read-session";
 import { localizedToString } from "@/lib/types";
+import { isAdminViewer } from "@/server/factory/viewer";
+import { reportService } from "@/server/factory/report-service";
 import { ResultView } from "@/components/quiz/result-view";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +28,12 @@ export default async function ResultPage({
       ? attempt.userId === session.userId
       : attempt.guestSessionId === session.guestSessionId;
   if (!owns) notFound();
+
+  const isFactorySet = Boolean((attempt.set.metadata as { factoryJobId?: unknown } | null)?.factoryJobId);
+  const isAdmin = isFactorySet && (await isAdminViewer());
+  const flaggedQuestionIds = isFactorySet
+    ? (await reportService.flaggedFor({ questionIds: attempt.set.questions.map((q) => q.id) })).questionIds
+    : [];
 
   const review = attempt.set.questions.map((q) => {
     const submitted = attempt.answers.find((a) => a.questionId === q.id);
@@ -95,6 +103,8 @@ export default async function ResultPage({
         score={score}
         durationSec={attempt.durationSec ?? 0}
         review={review}
+        isAdmin={isAdmin}
+        flaggedQuestionIds={flaggedQuestionIds}
       />
     </div>
   );

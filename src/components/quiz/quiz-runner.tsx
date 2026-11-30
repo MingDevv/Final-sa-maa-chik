@@ -26,6 +26,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { FlaggedBadge } from "@/components/factory/flagged-badge";
 import { KatexText } from "@/components/katex-text";
 import { MarkdownLite } from "@/components/study-guide/markdown-lite";
 import { ScratchPad } from "@/components/quiz/scratch-pad";
@@ -88,12 +89,14 @@ export function QuizRunner({
   retrySourceAttemptId,
   initialMode = "PRACTICE",
   explanationsMap,
+  flaggedQuestionIds,
 }: {
   set: PlaySet;
   retrySessionId?: string | null;
   retrySourceAttemptId?: string | null;
   initialMode?: "EXAM" | "PRACTICE";
   explanationsMap?: Record<string, { correctKey: string; explanation: string }>;
+  flaggedQuestionIds?: string[];
 }) {
   const router = useRouter();
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -593,6 +596,11 @@ export function QuizRunner({
           </div>
         </div>
 
+        {flaggedQuestionIds?.includes(q.id) && (
+          <div className="mb-2">
+            <FlaggedBadge />
+          </div>
+        )}
         <div className="text-[15px] leading-relaxed">
           <KatexText text={q.prompt} />
         </div>

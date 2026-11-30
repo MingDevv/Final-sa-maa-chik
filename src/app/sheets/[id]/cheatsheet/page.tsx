@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { BackButton } from "@/components/back-button";
+import { FlaggedBadge } from "@/components/factory/flagged-badge";
+import { ReportButton } from "@/components/factory/report-button";
 import { PrintGuideButton } from "@/components/study-guide/print-button";
 import { MarkdownLite } from "@/components/study-guide/markdown-lite";
 import { localizedToString } from "@/lib/types";
@@ -11,7 +13,8 @@ export const dynamic = "force-dynamic";
 /** ชีทสรุป 1 หน้า: จัดหน้า A4 สองคอลัมน์ กดพิมพ์/บันทึก PDF ได้หน้าเดียว */
 export default async function CheatsheetPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const sheet = await sheetService.getForViewer(id, await isAdminViewer());
+  const isAdmin = await isAdminViewer();
+  const sheet = await sheetService.getForViewer(id, isAdmin);
   if (!sheet?.cheatsheetMd) notFound();
 
   return (
@@ -30,7 +33,11 @@ export default async function CheatsheetPage({ params }: { params: Promise<{ id:
       `}</style>
       <div className="no-print flex flex-wrap items-center justify-between gap-2">
         <BackButton fallbackHref={`/sheets/${sheet.id}`} label="กลับหน้าแผ่น" />
-        <PrintGuideButton />
+        <div className="flex flex-wrap items-center gap-2">
+          {sheet.flagged.parts.includes("CHEATSHEET") && <FlaggedBadge />}
+          {isAdmin && <ReportButton target="CHEATSHEET" sheetId={sheet.id} withQuote />}
+          <PrintGuideButton />
+        </div>
       </div>
       <div className="cheatsheet-title flex flex-wrap items-baseline justify-between gap-x-3 border-b pb-1">
         <h1 className="text-lg font-semibold">ชีทสรุป 1 หน้า — {sheet.title}</h1>

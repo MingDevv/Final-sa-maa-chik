@@ -15,6 +15,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { FlaggedBadge } from "@/components/factory/flagged-badge";
+import { ReportButton } from "@/components/factory/report-button";
 import { KatexText } from "@/components/katex-text";
 import { cn } from "@/lib/utils";
 
@@ -77,12 +79,16 @@ export function ResultView({
   score,
   durationSec,
   review: initialReview,
+  isAdmin = false,
+  flaggedQuestionIds = [],
 }: {
   setId: string;
   attemptId: string;
   score: { earned: number; total: number; percent: number };
   durationSec: number;
   review: ReviewItem[];
+  isAdmin?: boolean;
+  flaggedQuestionIds?: string[];
 }) {
   const router = useRouter();
   const [review, setReview] = useState(initialReview);
@@ -226,6 +232,11 @@ export function ResultView({
               </div>
             </CardHeader>
             <CardContent className="flex flex-col gap-3 text-sm">
+              {flaggedQuestionIds.includes(r.questionId) && (
+                <div>
+                  <FlaggedBadge />
+                </div>
+              )}
               {/* คำตอบที่ส่ง */}
               <div className="rounded-2xl bg-muted/60 p-3">
                 <p className="mb-1 text-xs font-medium text-muted-foreground">คำตอบของคุณ</p>
@@ -368,6 +379,11 @@ export function ResultView({
                   <p className="mt-2 text-[11px] text-muted-foreground">
                     ระบบไม่อ้างว่าตรวจข้อเขียนได้แม่นยำเสมอ จึงให้คุณตรวจกับเฉลยและ rubric เอง
                   </p>
+                </div>
+              )}
+              {isAdmin && (
+                <div className="flex justify-end">
+                  <ReportButton target="QUESTION" questionId={r.questionId} />
                 </div>
               )}
             </CardContent>

@@ -6,6 +6,7 @@ import { QuizRunner } from "@/components/quiz/quiz-runner";
 import { MarkdownLite } from "@/components/study-guide/markdown-lite";
 import { questionSetService } from "@/server/services/question-set-service";
 import { db } from "@/lib/db";
+import { reportService } from "@/server/factory/report-service";
 import { getSession } from "@/server/session";
 import {
   ensureEnglishContent,
@@ -96,6 +97,17 @@ export default async function QuizPage({
     }
     retryQuestionIds = (rs.questionIds as string[]) ?? null;
     retrySourceAttemptId = rs.sourceAttemptId;
+  }
+
+  // ข้อของชุดโรงงานที่มีคนแจ้งว่าอาจผิด — ป้ายให้ทุกคนเห็น
+  let flaggedQuestionIds: string[] = [];
+  try {
+    const row = await db.questionSet.findUnique({ where: { id: set.id }, select: { metadata: true } });
+    if ((row?.metadata as { factoryJobId?: unknown } | null)?.factoryJobId) {
+      flaggedQuestionIds = (await reportService.flaggedFor({ questionIds: set.questions.map((q) => q.id) })).questionIds;
+    }
+  } catch {
+    // ไม่มีป้ายก็ไม่เป็นไร
   }
 
   // ชีตสรุปของวิชานี้ — แนะนำให้อ่านก่อนเริ่มทำ
@@ -198,6 +210,7 @@ export default async function QuizPage({
         retrySourceAttemptId={retrySourceAttemptId}
         initialMode={initialMode}
         explanationsMap={explanationsMap}
+        flaggedQuestionIds={flaggedQuestionIds}
       />
     </div>
   );

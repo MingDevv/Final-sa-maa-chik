@@ -3,6 +3,7 @@
  */
 import type { ContentStatus } from "@prisma/client";
 import { db } from "@/lib/db";
+import { reportService } from "@/server/factory/report-service";
 import type { FactoryPart } from "@/server/factory/factory-service";
 
 export interface AnswerKey {
@@ -44,9 +45,15 @@ export const sheetService = {
     };
     const parts = Object.values(statuses);
     if (!parts.some((s) => visible(s, isAdmin))) return null;
+    const rawFlagged = await reportService.flaggedFor({ sheetId: id });
+    const flagged = {
+      parts: (["GUIDE", "CHEATSHEET", "ANSWER_KEY"] as const).filter((p) => rawFlagged.parts.includes(p)) as string[],
+      exerciseIds: rawFlagged.exerciseIds,
+    };
     return {
       id: sheet.id,
       title: sheet.title,
+      flagged,
       subject: sheet.subject,
       topicTitle: sheet.topic?.title ?? null,
       guideMd: visible(statuses.guide, isAdmin) ? sheet.guideMd : null,

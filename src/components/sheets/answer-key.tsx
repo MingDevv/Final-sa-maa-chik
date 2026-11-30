@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FlaggedBadge } from "@/components/factory/flagged-badge";
+import { ReportButton } from "@/components/factory/report-button";
 import { KatexText } from "@/components/katex-text";
 
 export interface AnswerKeyData {
@@ -10,7 +12,19 @@ export interface AnswerKeyData {
 }
 
 /** เฉลยแบบฝึกในชีท: ซ่อนไว้ กด "ดูเฉลย" ทีละข้อ (revealAll = โหมดตรวจของแอดมิน) */
-export function AnswerKey({ data, revealAll = false }: { data: AnswerKeyData; revealAll?: boolean }) {
+export function AnswerKey({
+  data,
+  revealAll = false,
+  sheetId,
+  isAdmin = false,
+  flaggedExerciseIds = [],
+}: {
+  data: AnswerKeyData;
+  revealAll?: boolean;
+  sheetId?: string;
+  isAdmin?: boolean;
+  flaggedExerciseIds?: string[];
+}) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
   if (data.answers.length === 0) return <p className="text-sm text-muted-foreground">ชีทนี้ไม่มีแบบฝึก</p>;
   return (
@@ -41,6 +55,12 @@ export function AnswerKey({ data, revealAll = false }: { data: AnswerKeyData; re
                 </Button>
               )}
             </div>
+            {(flaggedExerciseIds.includes(a.exerciseId) || (isAdmin && sheetId)) && (
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                {flaggedExerciseIds.includes(a.exerciseId) ? <FlaggedBadge /> : <span />}
+                {isAdmin && sheetId && <ReportButton target="ANSWER_KEY" sheetId={sheetId} exerciseId={a.exerciseId} />}
+              </div>
+            )}
             {shown && (
               <div className="mt-2 flex flex-col gap-1.5 text-sm">
                 <p>
