@@ -11,6 +11,7 @@ MODELS = {
     "questions": "gemini-4-hydrogen-high",
     "answer_key": "gemini-4-hydrogen-high",
     "fix": "gemini-4-hydrogen-medium",
+    "review": "gemini-4-hydrogen-high",
 }
 BIG_MODEL = "gemini-4-hydrogen-xhigh"
 

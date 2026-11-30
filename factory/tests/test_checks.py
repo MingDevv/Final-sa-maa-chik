@@ -251,3 +251,14 @@ def test_check_math_huge_expression_times_out():
     err = checks.check_math("9**9**9**9", "1")
     assert err is not None
     assert _t.time() - t0 < 10
+
+
+def test_check_question_item_matches_check_questions():
+    bad = mcq(refs=["c99"], correctKey="E")
+    qs = good_questions()
+    qs["questions"][0] = bad
+    full_errs = [e for e in checks.check_questions(qs, CM) if e.startswith("ข้อ 1:")]
+    item_errs = checks.check_question_item("ข้อ 1", bad, CM)
+    assert item_errs == full_errs
+    assert any("นอกขอบเขต" in e for e in item_errs)
+    assert any("ไม่อยู่ในตัวเลือก" in e for e in item_errs)

@@ -148,6 +148,31 @@ def _check_mcq(where, q) -> List[str]:
     return errs
 
 
+def check_question_item(where: str, q: dict, cm) -> List[str]:
+    """Validate a single question item against the content map and type rules."""
+    errs = []
+    if not q.get("refs"):
+        errs.append(f"{where}: ไม่อ้างรายการเนื้อหา")
+    errs += _scope_errors(where, q.get("refs", []), cm)
+    if "patternOf" in q and q["patternOf"] not in _ex_ids(cm):
+        errs.append(f"{where}: patternOf {q['patternOf']} ไม่มีในแบบฝึกของชีท")
+    if q["type"] == "MCQ":
+        errs += _check_mcq(where, q)
+    elif q["type"] == "SHORT_ANSWER":
+        if not [a for a in q.get("accepts", []) if a.strip()]:
+            errs.append(f"{where}: ข้อเติมคำตอบต้องมีคำตอบที่ยอมรับ")
+    elif q["type"] == "WRITTEN":
+        if not q.get("finalAnswer", "").strip():
+            errs.append(f"{where}: ข้อเขียนต้องมีคำตอบสุดท้าย")
+        if not q.get("rubric"):
+            errs.append(f"{where}: ข้อเขียนต้องมีเกณฑ์ให้คะแนน")
+    if q.get("check"):
+        e = check_math(q["check"]["expr"], q["check"]["expected"])
+        if e:
+            errs.append(f"{where}: {e}")
+    return errs
+
+
 def check_questions(qs, cm) -> List[str]:
     errs = []
     questions = qs.get("questions", [])
@@ -156,29 +181,11 @@ def check_questions(qs, cm) -> List[str]:
     sheet_style = 0
     for n, q in enumerate(questions, 1):
         where = f"ข้อ {n}"
-        if not q.get("refs"):
-            errs.append(f"{where}: ไม่อ้างรายการเนื้อหา")
-        errs += _scope_errors(where, q.get("refs", []), cm)
+        errs += check_question_item(where, q, cm)
         if "patternOf" in q:
             sheet_style += 1
-            if q["patternOf"] not in exercises:
-                errs.append(f"{where}: patternOf {q['patternOf']} ไม่มีในแบบฝึกของชีท")
         else:
             plain[q["type"]] += 1
-        if q["type"] == "MCQ":
-            errs += _check_mcq(where, q)
-        elif q["type"] == "SHORT_ANSWER":
-            if not [a for a in q.get("accepts", []) if a.strip()]:
-                errs.append(f"{where}: ข้อเติมคำตอบต้องมีคำตอบที่ยอมรับ")
-        elif q["type"] == "WRITTEN":
-            if not q.get("finalAnswer", "").strip():
-                errs.append(f"{where}: ข้อเขียนต้องมีคำตอบสุดท้าย")
-            if not q.get("rubric"):
-                errs.append(f"{where}: ข้อเขียนต้องมีเกณฑ์ให้คะแนน")
-        if q.get("check"):
-            e = check_math(q["check"]["expr"], q["check"]["expected"])
-            if e:
-                errs.append(f"{where}: {e}")
     for t, want in QUESTION_MIX.items():
         if plain[t] != want:
             errs.append(f"ต้องมี {t} {want} ข้อ (ไม่นับแบบเดียวกับชีท) แต่มี {plain[t]}")

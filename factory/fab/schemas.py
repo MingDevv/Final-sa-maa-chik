@@ -83,42 +83,55 @@ CHEATSHEET = {
     "required": ["sections"],
 }
 
+_QUESTION_ITEM = {
+    "type": "object",
+    "properties": {
+        "type": {"type": "string", "enum": ["MCQ", "SHORT_ANSWER", "WRITTEN"]},
+        "prompt": _STR,
+        "options": {
+            "type": "array",
+            "items": {"type": "object", "properties": {"key": _STR, "text": _STR}, "required": ["key", "text"]},
+        },
+        "correctKey": _STR,
+        "accepts": {"type": "array", "items": _STR},
+        "finalAnswer": _STR,
+        "steps": {"type": "array", "items": _STR},
+        "rubric": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"description": _STR, "points": {"type": "integer"}},
+                "required": ["description", "points"],
+            },
+        },
+        "explanation": _STR,
+        "refs": _REFS,
+        "patternOf": _STR,
+        "check": _CHECK,
+    },
+    "required": ["type", "prompt", "explanation", "refs"],
+}
+
 QUESTIONS = {
     "type": "object",
     "properties": {
         "questions": {
             "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "type": {"type": "string", "enum": ["MCQ", "SHORT_ANSWER", "WRITTEN"]},
-                    "prompt": _STR,
-                    "options": {
-                        "type": "array",
-                        "items": {"type": "object", "properties": {"key": _STR, "text": _STR}, "required": ["key", "text"]},
-                    },
-                    "correctKey": _STR,
-                    "accepts": {"type": "array", "items": _STR},
-                    "finalAnswer": _STR,
-                    "steps": {"type": "array", "items": _STR},
-                    "rubric": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {"description": _STR, "points": {"type": "integer"}},
-                            "required": ["description", "points"],
-                        },
-                    },
-                    "explanation": _STR,
-                    "refs": _REFS,
-                    "patternOf": _STR,
-                    "check": _CHECK,
-                },
-                "required": ["type", "prompt", "explanation", "refs"],
-            },
+            "items": _QUESTION_ITEM,
         }
     },
     "required": ["questions"],
+}
+
+_ANSWER_ITEM = {
+    "type": "object",
+    "properties": {
+        "exerciseId": _STR,
+        "answer": _STR,
+        "steps": {"type": "array", "items": _STR},
+        "check": _CHECK,
+    },
+    "required": ["exerciseId", "answer", "steps"],
 }
 
 ANSWER_KEY = {
@@ -126,19 +139,39 @@ ANSWER_KEY = {
     "properties": {
         "answers": {
             "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "exerciseId": _STR,
-                    "answer": _STR,
-                    "steps": {"type": "array", "items": _STR},
-                    "check": _CHECK,
-                },
-                "required": ["exerciseId", "answer", "steps"],
-            },
+            "items": _ANSWER_ITEM,
         }
     },
     "required": ["answers"],
+}
+
+RULE_ROLES = ["read", "guide", "cheatsheet", "questions", "answer_key", "review"]
+
+REVIEW = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["wrong", "not_wrong"]},
+        "reasonTh": _STR,
+        "question": _QUESTION_ITEM,
+        "edits": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"find": _STR, "replace": _STR},
+                "required": ["find", "replace"],
+            },
+        },
+        "answer": _ANSWER_ITEM,
+        "rule": {
+            "type": "object",
+            "properties": {
+                "role": {"type": "string", "enum": RULE_ROLES},
+                "text": _STR,
+            },
+            "required": ["role", "text"],
+        },
+    },
+    "required": ["verdict", "reasonTh"],
 }
 
 BY_ROLE = {
@@ -147,4 +180,5 @@ BY_ROLE = {
     "cheatsheet": CHEATSHEET,
     "questions": QUESTIONS,
     "answer_key": ANSWER_KEY,
+    "review": REVIEW,
 }
