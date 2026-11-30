@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { assertAdmin, fail, handleApiError, ok } from "@/server/api-helpers";
 import { FactoryStateError } from "@/server/factory/factory-service";
+import { ReportBusyError, ReportInputError } from "@/server/factory/report-service";
 
 export const partSchema = z.enum(["guide", "cheatsheet", "answerKey", "questions"]);
 
@@ -17,6 +18,8 @@ export const factoryAction =
       return ok({ id });
     } catch (error) {
       if (error instanceof FactoryStateError) return fail(error.message, 409);
+      if (error instanceof ReportInputError) return fail(error.message, 400);
+      if (error instanceof ReportBusyError) return fail(error.message, 409);
       if (error instanceof SyntaxError) return fail("รูปแบบคำขอไม่ถูกต้อง", 400);
       return handleApiError(error);
     }

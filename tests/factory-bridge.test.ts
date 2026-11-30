@@ -212,7 +212,7 @@ describe("bridge (ต้องมี DB)", () => {
     const { sheetId, questionSetId } = await pushDraft(db, draft(jobId));
     const q = await db.question.findFirstOrThrow({ where: { setId: questionSetId }, orderBy: { sortOrder: "asc" } });
     const rep = await db.errorReport.create({
-      data: { target: "QUESTION", sheetId, questionId: q.id, message: "เฉลยผิด" },
+      data: { target: "QUESTION", sheetId, questionId: q.id, message: "เฉลยผิด", createdAt: new Date(0) },
     });
     const list = await takeReports(db);
     const found = list.find((r) => r.id === rep.id);

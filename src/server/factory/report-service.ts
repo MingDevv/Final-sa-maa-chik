@@ -1,11 +1,61 @@
 /**
- * รายงานข้อผิดของที่โรงงานผลิต: สร้างรายงาน + ถามว่าส่วนไหนมีรายงานค้าง
+ * รายงานข้อผิดของที่โรงงานผลิต: สร้าง/ดู/อนุมัติแก้จริง/ปัดตก/ตรวจใหม่
  */
-import type { ErrorTarget, Prisma } from "@prisma/client";
+import { Prisma, type ErrorTarget } from "@prisma/client";
 import { db } from "@/lib/db";
+import { reportCurrent } from "@/server/factory/bridge-core";
 
 export class ReportInputError extends Error {}
 export class ReportBusyError extends Error {}
+
+export const RULE_ROLES = ["read", "guide", "cheatsheet", "questions", "answer_key", "review"] as const;
+export type RuleRole = (typeof RULE_ROLES)[number];
+
+/** ตรวจข้อความกฎตาม Global Constraints (ใช้ร่วมกันระหว่าง reportService.apply และ factoryService.requestRule) */
+export function ruleTextError(text: string): string | null {
+  if (/[\r\n]/.test(text)) return "กฎต้องมีแค่ 1 บรรทัด (ห้ามขึ้นบรรทัดใหม่)";
+  const trimmed = text.trim();
+  if (trimmed.length < 10 || trimmed.length > 200) return "กฎต้องยาว 10–200 ตัวอักษร";
+  if (trimmed.startsWith("#")) return "กฎห้ามขึ้นต้นด้วย #";
+  if (/[\u0e00-\u0e7f]/.test(trimmed) || !/[A-Za-z]/.test(trimmed)) return "กฎต้องเขียนเป็นภาษาอังกฤษ";
+  return null;
+}
+
+export interface ReportProposal {
+  verdict: "wrong" | "not_wrong";
+  reasonTh: string;
+  fix:
+    | {
+        kind: "question";
+        question: {
+          type: "MCQ" | "SHORT_ANSWER" | "WRITTEN";
+          prompt: string;
+          options?: { key: string; text: string }[] | null;
+          answer: unknown;
+          explanation?: string;
+          rubric?: { description: string; points: number }[] | null;
+          points?: number;
+          sourceRefs?: unknown;
+        };
+      }
+    | { kind: "edits"; edits: { find: string; replace: string }[] }
+    | { kind: "answer"; answer: { exerciseId: string; answer: string; steps: string[] } }
+    | null;
+  rule: { role: string; text: string } | null;
+}
+
+const applyEdits = (text: string, edits: { find: string; replace: string }[]): string => {
+  let cur = text;
+  for (const ed of edits) {
+    if (!ed.find) throw new ReportBusyError("เนื้อหาเปลี่ยนไปแล้ว กดตรวจใหม่");
+    const first = cur.indexOf(ed.find);
+    if (first === -1 || cur.indexOf(ed.find, first + ed.find.length) !== -1) {
+      throw new ReportBusyError("เนื้อหาเปลี่ยนไปแล้ว กดตรวจใหม่");
+    }
+    cur = cur.slice(0, first) + ed.replace + cur.slice(first + ed.find.length);
+  }
+  return cur;
+};
 
 export type ReportInput = {
   target: ErrorTarget;
@@ -97,5 +147,159 @@ export const reportService = {
       if (r.target === "ANSWER_KEY" && r.exerciseId) exerciseIds.add(r.exerciseId);
     }
     return { questionIds: [...questionIds], parts: [...parts], exerciseIds: [...exerciseIds] };
+  },
+
+  async list() {
+    const rows = await db.errorReport.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 50,
+      include: {
+        sheet: { include: { subject: { select: { code: true, name: true } } } },
+        question: true,
+      },
+    });
+    return rows.map((r) => ({
+      id: r.id,
+      target: r.target,
+      sheetId: r.sheetId,
+      questionId: r.questionId,
+      exerciseId: r.exerciseId,
+      quote: r.quote,
+      message: r.message,
+      note: r.note,
+      status: r.status,
+      createdAt: r.createdAt,
+      updatedAt: r.updatedAt,
+      resolvedAt: r.resolvedAt,
+      sheetTitle: r.sheet.title,
+      subjectCode: r.sheet.subject.code,
+      subjectName: r.sheet.subject.name,
+      jobId: r.sheet.jobId,
+      current: reportCurrent(r, r.sheet, r.question),
+      proposal: (r.proposal as ReportProposal | null) ?? null,
+      checkErrors: Array.isArray(r.checkErrors) ? (r.checkErrors as string[]) : [],
+    }));
+  },
+
+  async apply(id: string, opts: { addRule: boolean; ruleText?: string }): Promise<void> {
+    await db.$transaction(async (tx) => {
+      const report = await tx.errorReport.findUnique({ where: { id }, include: { sheet: true, question: true } });
+      if (!report) throw new Error("NOT_FOUND");
+      if (report.status !== "PROPOSED") {
+        throw new ReportBusyError("อนุมัติได้เฉพาะรายงานที่รอหมิงอนุมัติ");
+      }
+      const checkErrors = Array.isArray(report.checkErrors) ? (report.checkErrors as string[]) : [];
+      if (checkErrors.length > 0) {
+        throw new ReportBusyError("ข้อเสนอนี้ยังไม่ผ่านการตรวจ กรุณากดตรวจใหม่");
+      }
+      const proposal = report.proposal as ReportProposal | null;
+      if (!proposal || proposal.verdict !== "wrong" || !proposal.fix) {
+        throw new ReportBusyError("อนุมัติได้เฉพาะข้อเสนอที่ตรวจว่าผิดจริง");
+      }
+
+      if (opts.addRule) {
+        const role = proposal.rule?.role ?? "";
+        if (!(RULE_ROLES as readonly string[]).includes(role)) {
+          throw new ReportInputError("บทบาทของกฎไม่ถูกต้อง");
+        }
+        const text = opts.ruleText ?? proposal.rule?.text ?? "";
+        const err = ruleTextError(text);
+        if (err) throw new ReportInputError(err);
+      }
+
+      if (report.target === "QUESTION") {
+        if (proposal.fix.kind !== "question" || !report.questionId || !report.question) {
+          throw new ReportBusyError("ข้อมูลข้อสอบที่แก้ไม่ตรงเป้าหมาย");
+        }
+        const q = proposal.fix.question;
+        if (q.type !== report.question.type) {
+          throw new ReportBusyError("ห้ามเปลี่ยนชนิดข้อสอบ");
+        }
+        await tx.question.update({
+          where: { id: report.questionId },
+          data: {
+            prompt: q.prompt,
+            options: q.options ? (q.options as Prisma.InputJsonValue) : Prisma.JsonNull,
+            answer: q.answer as Prisma.InputJsonValue,
+            explanation: q.explanation ?? "",
+            rubric: q.rubric ? (q.rubric as Prisma.InputJsonValue) : Prisma.JsonNull,
+            points: q.points ?? report.question.points,
+            sourceRefs: q.sourceRefs ? (q.sourceRefs as Prisma.InputJsonValue) : Prisma.JsonNull,
+          },
+        });
+        await tx.questionSet.update({
+          where: { id: report.question.setId },
+          data: { version: { increment: 1 } },
+        });
+      } else if (report.target === "GUIDE" || report.target === "CHEATSHEET") {
+        if (proposal.fix.kind !== "edits" || !proposal.fix.edits.length) {
+          throw new ReportBusyError("ข้อมูลการแก้ไม่ตรงเป้าหมาย");
+        }
+        const field = report.target === "GUIDE" ? "guideMd" : "cheatsheetMd";
+        const nextMd = applyEdits(report.sheet[field], proposal.fix.edits);
+        await tx.sheetGuide.update({
+          where: { id: report.sheetId },
+          data: { [field]: nextMd, version: { increment: 1 } },
+        });
+      } else {
+        if (proposal.fix.kind !== "answer" || !report.exerciseId) {
+          throw new ReportBusyError("ข้อมูลเฉลยที่แก้ไม่ตรงเป้าหมาย");
+        }
+        const cur = ((report.sheet.answerKey as { answers?: { exerciseId: string; answer: string; steps: string[] }[] } | null)?.answers) ?? [];
+        const idx = cur.findIndex((a) => a.exerciseId === report.exerciseId);
+        if (idx === -1) throw new ReportBusyError("เนื้อหาเปลี่ยนไปแล้ว กดตรวจใหม่");
+        const nextAnswers = cur.slice();
+        nextAnswers[idx] = {
+          exerciseId: report.exerciseId,
+          answer: proposal.fix.answer.answer,
+          steps: proposal.fix.answer.steps ?? [],
+        };
+        await tx.sheetGuide.update({
+          where: { id: report.sheetId },
+          data: { answerKey: { answers: nextAnswers } as Prisma.InputJsonValue, version: { increment: 1 } },
+        });
+      }
+
+      await tx.errorReport.update({
+        where: { id },
+        data: { status: "FIXED", resolvedAt: new Date() },
+      });
+
+      if (opts.addRule && proposal.rule) {
+        const text = (opts.ruleText ?? proposal.rule.text).trim();
+        await tx.factoryRequest.create({
+          data: { kind: "ADD_RULE", jobId: report.sheet.jobId, part: proposal.rule.role, note: text },
+        });
+      }
+    });
+  },
+
+  async reject(id: string): Promise<void> {
+    const report = await db.errorReport.findUnique({ where: { id }, select: { status: true } });
+    if (!report) throw new Error("NOT_FOUND");
+    if (!(UNFINISHED as readonly string[]).includes(report.status)) {
+      throw new ReportBusyError("รายงานนี้ปิดไปแล้ว");
+    }
+    await db.errorReport.update({
+      where: { id },
+      data: { status: "REJECTED", resolvedAt: new Date() },
+    });
+  },
+
+  async recheck(id: string, note?: string): Promise<void> {
+    const report = await db.errorReport.findUnique({ where: { id }, select: { status: true } });
+    if (!report) throw new Error("NOT_FOUND");
+    if (report.status !== "PROPOSED") {
+      throw new ReportBusyError("ตรวจใหม่ได้เฉพาะรายงานที่รอหมิงอนุมัติ");
+    }
+    await db.errorReport.update({
+      where: { id },
+      data: {
+        status: "OPEN",
+        note: note?.trim() || null,
+        proposal: Prisma.JsonNull,
+        checkErrors: Prisma.JsonNull,
+      },
+    });
   },
 };
