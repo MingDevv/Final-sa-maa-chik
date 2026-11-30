@@ -4,14 +4,17 @@
  */
 import { db } from "@/lib/db";
 import {
+  checkLatex,
   finishRequest,
   getJob,
   heartbeat,
   listResumable,
   pushDraft,
   startJob,
+  takeReports,
   takeRequests,
   updateJob,
+  updateReport,
   validateDraft,
 } from "@/server/factory/bridge-core";
 
@@ -32,6 +35,9 @@ const commands: Record<string, (input: any) => Promise<unknown>> = {
   "push-draft": (i) => pushDraft(db, i),
   "take-requests": () => takeRequests(db),
   "finish-request": (i) => finishRequest(db, i.id),
+  "take-reports": () => takeReports(db),
+  "update-report": (i) => updateReport(db, i),
+  "check-latex": async (i) => checkLatex(i),
 };
 
 const main = async () => {

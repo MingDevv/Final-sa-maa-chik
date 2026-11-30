@@ -5,12 +5,15 @@
 import { afterAll, beforeAll, describe, expect, it, type TestContext } from "vitest";
 import { db } from "@/lib/db";
 import {
+  checkLatex,
   finishRequest,
   heartbeat,
   pushDraft,
   startJob,
+  takeReports,
   takeRequests,
   updateJob,
+  updateReport,
   validateDraft,
   type DraftPayload,
 } from "@/server/factory/bridge-core";
@@ -201,5 +204,41 @@ describe("bridge (ต้องมี DB)", () => {
     await finishRequest(db, r1.id);
     const again = (await takeRequests(db)).filter((r) => r.jobId === jobId);
     expect(again.map((r) => r.id)).toEqual([r2.id]);
+  });
+
+  it("takeReports returns current question in web shape and content map", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    const { jobId } = await job(`${CODE}-k-rep1`);
+    const { sheetId, questionSetId } = await pushDraft(db, draft(jobId));
+    const q = await db.question.findFirstOrThrow({ where: { setId: questionSetId }, orderBy: { sortOrder: "asc" } });
+    const rep = await db.errorReport.create({
+      data: { target: "QUESTION", sheetId, questionId: q.id, message: "เฉลยผิด" },
+    });
+    const list = await takeReports(db);
+    const found = list.find((r) => r.id === rep.id);
+    expect(found).toBeDefined();
+    expect(found?.subjectCode).toBe(CODE);
+    expect((found?.contentMap as { title: string }).title).toBe("ฟังก์ชัน");
+    expect((found?.current as { type: string; answer: unknown }).type).toBe("MCQ");
+    expect((found?.current as { answer: unknown }).answer).toEqual({ kind: "MCQ", correctKeys: ["A"] });
+  });
+
+  it("updateReport on deleted report returns updated false", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    expect(await updateReport(db, { id: "nonexistent-report-id", status: "CHECKING" })).toEqual({ updated: false });
+  });
+
+  it("checkLatex flags broken formula", () => {
+    const errs = checkLatex({ texts: ["ปกติ $x^2$", "สูตร $\\frac{1}{$ พัง"] });
+    expect(errs.length).toBe(1);
+    expect(errs[0]).toContain("เรนเดอร์ไม่ได้");
+  });
+
+  it("heartbeat stores rules", async (ctx) => {
+    if (!dbReady) return skipBecause(ctx, "ไม่มี DB");
+    await heartbeat(db, { quota: { "5h": 0.8 }, currentJobId: null, rules: { questions: ["Rule A"] } });
+    await heartbeat(db, { quota: { "5h": 0.7 }, currentJobId: null });
+    const row = await db.factoryHeartbeat.findUniqueOrThrow({ where: { id: "mac" } });
+    expect(row.rules).toEqual({ questions: ["Rule A"] });
   });
 });

@@ -3,7 +3,7 @@
  * ทุกฟังก์ชันรับ db เป็นพารามิเตอร์ (เทสได้) — ไม่มี HTTP
  */
 import katex from "katex";
-import type { Prisma, PrismaClient, FactoryJobStatus } from "@prisma/client";
+import { Prisma, type ErrorReportStatus, type ErrorTarget, type FactoryJobStatus, type PrismaClient } from "@prisma/client";
 import { createQuestionSchema } from "@/lib/validation";
 
 type Db = PrismaClient;
@@ -68,7 +68,10 @@ export const validateDraft = (draft: DraftPayload): string[] => {
   return errs;
 };
 
-export const heartbeat = (db: Db, input: { quota: unknown; currentJobId: string | null }) =>
+export const heartbeat = (
+  db: Db,
+  input: { quota: unknown; currentJobId: string | null; rules?: Record<string, string[]> },
+) =>
   db.factoryHeartbeat.upsert({
     where: { id: "mac" },
     create: {
@@ -76,11 +79,13 @@ export const heartbeat = (db: Db, input: { quota: unknown; currentJobId: string 
       lastSeen: new Date(),
       quota: (input.quota ?? undefined) as Prisma.InputJsonValue | undefined,
       currentJobId: input.currentJobId,
+      ...(input.rules !== undefined ? { rules: input.rules as Prisma.InputJsonValue } : {}),
     },
     update: {
       lastSeen: new Date(),
       currentJobId: input.currentJobId,
       ...(input.quota !== null && input.quota !== undefined ? { quota: input.quota as Prisma.InputJsonValue } : {}),
+      ...(input.rules !== undefined ? { rules: input.rules as Prisma.InputJsonValue } : {}),
     },
   });
 
@@ -232,3 +237,86 @@ export const getJob = (db: Db, jobId: string) => db.factoryJob.findUniqueOrThrow
 
 export const listResumable = (db: Db) =>
   db.factoryJob.findMany({ where: { status: { in: ["QUEUED", "RUNNING"] } }, orderBy: { createdAt: "asc" } });
+
+export const checkLatex = (input: { texts: string[] }): string[] =>
+  (input.texts ?? []).flatMap((t, i) => latexErrors(`ข้อความ ${i + 1}`, t));
+
+/** รูปแบบเนื้อหาปัจจุบันของเป้าหมายที่ถูกแจ้ง (ใช้ทั้งฝั่ง Mac และหน้าเว็บ) */
+export const reportCurrent = (
+  report: { target: ErrorTarget; exerciseId: string | null },
+  sheet: { guideMd: string; cheatsheetMd: string; answerKey: unknown; contentMap: unknown },
+  question: {
+    type: string;
+    prompt: string;
+    options: unknown;
+    answer: unknown;
+    explanation: string | null;
+    rubric: unknown;
+    points: number;
+    sourceRefs: unknown;
+  } | null,
+) => {
+  if (report.target === "QUESTION") {
+    if (!question) return null;
+    return {
+      type: question.type,
+      prompt: question.prompt,
+      options: question.options ?? null,
+      answer: question.answer,
+      explanation: question.explanation ?? "",
+      rubric: question.rubric ?? null,
+      points: question.points,
+      sourceRefs: question.sourceRefs ?? null,
+    };
+  }
+  if (report.target === "GUIDE") return sheet.guideMd;
+  if (report.target === "CHEATSHEET") return sheet.cheatsheetMd;
+  const answers = ((sheet.answerKey as { answers?: { exerciseId: string; answer: string; steps: string[] }[] } | null)?.answers) ?? [];
+  const exercises = ((sheet.contentMap as { exercises?: { id: string; prompt?: string }[] } | null)?.exercises) ?? [];
+  const ans = answers.find((a) => a.exerciseId === report.exerciseId);
+  const ex = exercises.find((e) => e.id === report.exerciseId);
+  return {
+    exerciseId: report.exerciseId ?? "",
+    prompt: ex?.prompt ?? "",
+    answer: ans?.answer ?? "",
+    steps: ans?.steps ?? [],
+  };
+};
+
+export const takeReports = async (db: Db) => {
+  const rows = await db.errorReport.findMany({
+    where: { status: "OPEN" },
+    orderBy: { createdAt: "asc" },
+    take: 5,
+    include: {
+      sheet: { include: { subject: { select: { code: true } } } },
+      question: true,
+    },
+  });
+  return rows.map((r) => ({
+    id: r.id,
+    target: r.target,
+    message: r.message,
+    quote: r.quote,
+    note: r.note,
+    exerciseId: r.exerciseId,
+    contentMap: r.sheet.contentMap,
+    subjectCode: r.sheet.subject.code,
+    current: reportCurrent(r, r.sheet, r.question),
+  }));
+};
+
+export const updateReport = async (
+  db: Db,
+  input: { id: string; status: ErrorReportStatus; proposal?: unknown; checkErrors?: unknown },
+): Promise<{ updated: boolean }> => {
+  const data: Prisma.ErrorReportUpdateManyMutationInput = { status: input.status };
+  if (input.proposal !== undefined) {
+    data.proposal = input.proposal === null ? Prisma.JsonNull : (input.proposal as Prisma.InputJsonValue);
+  }
+  if (input.checkErrors !== undefined) {
+    data.checkErrors = input.checkErrors === null ? Prisma.JsonNull : (input.checkErrors as Prisma.InputJsonValue);
+  }
+  const res = await db.errorReport.updateMany({ where: { id: input.id }, data });
+  return { updated: res.count > 0 };
+};

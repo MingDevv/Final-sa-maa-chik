@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 from typing import Dict, Optional
 
-from fab import bridge, pipeline, quota
+from fab import agy, bridge, pipeline, quota, reports, rules
 from fab.config import DONE_DIR, INBOX, JOBS_DIR, PDF_DIR, RULES_DIR, SUBJECTS_FILE, factory_home
 from fab.inbox import SubjectConfig, folder_key, load_subjects, nfc, parse_folder, ready_folders
 
@@ -76,10 +76,25 @@ def handle_requests(home: Path, subjects, quota_ok: bool) -> bool:
     """Returns True if a request already used this tick's one production run."""
     ran = False
     for r in bridge.call("take-requests", {}) or []:
-        job = r["job"]
+        job = r.get("job")
         kind = r["kind"]
+        if kind in ("ADD_RULE", "REMOVE_RULE"):
+            role = r.get("part") or ""
+            text = r.get("note") or ""
+            try:
+                if kind == "ADD_RULE":
+                    rules.add_rule(home, role, text)
+                else:
+                    rules.remove_rule(home, role, text)
+            except Exception as e:
+                log(f"{kind} ผิดพลาด: {e}")
+            bridge.call("finish-request", {"id": r["id"]})
+            continue
         if kind in SPENDS_QUOTA and (not quota_ok or ran):
             continue  # leave pending for a later tick
+        if job is None:
+            bridge.call("finish-request", {"id": r["id"]})
+            continue
         folder = _find_folder(home, job)
         if kind == "DISCARD":
             bridge.call("update-job", {"jobId": job["id"], "status": "DISCARDED", "appendLog": "หมิงสั่งทิ้ง"})
@@ -108,6 +123,29 @@ def handle_requests(home: Path, subjects, quota_ok: bool) -> bool:
     return ran
 
 
+def _handle_one_report(home: Path) -> bool:
+    """Review at most one OPEN error report per tick; returns True if an agy attempt ran."""
+    for rep in bridge.call("take-reports", {}) or []:
+        upd = bridge.call("update-report", {"id": rep["id"], "status": "CHECKING"})
+        if upd and upd.get("updated") is False:
+            continue
+        job_dir = home / JOBS_DIR / f"report-{rep['id']}"
+        job_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            res = reports.review_report(rep, job_dir)
+        except agy.AgyInfraError as e:
+            log(f"ตรวจรายงาน {rep['id']} ขัดข้อง: {e}")
+            bridge.call("update-report", {"id": rep["id"], "status": "OPEN"})
+            return True
+        except Exception as e:
+            log(f"ตรวจรายงาน {rep['id']} พัง: {type(e).__name__}: {e}")
+            bridge.call("update-report", {"id": rep["id"], "status": "OPEN"})
+            return True
+        bridge.call("update-report", {"id": rep["id"], **res})
+        return True
+    return False
+
+
 def tick(now: float) -> None:
     home = factory_home()
     ensure_dirs(home)
@@ -129,9 +167,11 @@ def tick(now: float) -> None:
             except ValueError as e:
                 problems.append({"folder": nfc(folder.name), "error": str(e)})
         status = dict(q or {}, inboxProblems=problems, quotaOk=quota_ok)
-        bridge.call("heartbeat", {"quota": status, "currentJobId": None})
+        bridge.call("heartbeat", {"quota": status, "currentJobId": None, "rules": rules.snapshot(home)})
 
         ran = handle_requests(home, subjects, quota_ok)
+        if quota_ok and not ran:
+            ran = _handle_one_report(home)
         if quota_ok and not ran:
             for folder, subject in runnable:
                 _, chapter, sheet = parse_folder(folder.name)
@@ -148,7 +188,7 @@ def tick(now: float) -> None:
                 log(f"{folder.name} → {result}")
                 _after_run(home, folder, result)
                 break
-        bridge.call("heartbeat", {"quota": status, "currentJobId": None})
+        bridge.call("heartbeat", {"quota": status, "currentJobId": None, "rules": rules.snapshot(home)})
     except bridge.BridgeError as e:
         log(f"ฐานข้อมูลขัดข้อง: {e}")
     finally:

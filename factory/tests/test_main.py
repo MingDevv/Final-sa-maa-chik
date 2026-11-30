@@ -220,3 +220,92 @@ def test_crashing_job_is_marked_failed_and_tick_survives(env):
     failed = [u for u in env["bridge"].cmds("update-job") if u.get("status") == "FAILED"]
     assert failed and "ไฟล์รูปเสีย" in failed[0]["errors"][0]
     assert env["bridge"].cmds("heartbeat")[-1]["currentJobId"] is None
+
+
+def test_add_rule_request_runs_even_when_quota_low(env):
+    env["cache"].write_text(json.dumps([{"name": "Gemini Models", "buckets": [{"window": "5h", "remaining_fraction": 0.05}, {"window": "weekly", "remaining_fraction": 0.9}]}]), encoding="utf-8")
+    env["bridge"].requests = [
+        {"id": "r1", "kind": "ADD_RULE", "part": "questions", "note": "Double check all calculations.", "useBigModel": False, "job": None},
+    ]
+    main.tick(time.time())
+    assert [p["id"] for p in env["bridge"].cmds("finish-request")] == ["r1"]
+    last_hb = env["bridge"].cmds("heartbeat")[-1]
+    assert last_hb["rules"]["questions"] == ["Double check all calculations."]
+
+
+def test_one_report_reviewed_per_tick_and_inbox_waits(env, monkeypatch):
+    from fab import reports
+
+    make_folder(env["home"], "คณิต-ก")
+    reports_queue = [
+        {"id": "rep1", "target": "GUIDE", "message": "ผิด", "quote": None, "note": None, "exerciseId": None, "contentMap": {}, "subjectCode": "ค31201", "current": "x"},
+        {"id": "rep2", "target": "GUIDE", "message": "ผิด2", "quote": None, "note": None, "exerciseId": None, "contentMap": {}, "subjectCode": "ค31201", "current": "y"},
+    ]
+    reviewed = []
+
+    def fake_call(cmd, payload):
+        env["bridge"].calls.append((cmd, payload))
+        if cmd == "take-requests":
+            return []
+        if cmd == "take-reports":
+            return list(reports_queue)
+        if cmd == "update-report":
+            return {"updated": True}
+        return {}
+
+    def fake_review(rep, job_dir):
+        reviewed.append(rep["id"])
+        return {"status": "PROPOSED", "proposal": {"verdict": "not_wrong", "reasonTh": "ถูกแล้ว", "fix": None, "rule": None}, "checkErrors": []}
+
+    monkeypatch.setattr(bridge, "call", fake_call)
+    monkeypatch.setattr(reports, "review_report", fake_review)
+    main.tick(time.time())
+    assert reviewed == ["rep1"]
+    assert env["runs"] == []
+    updates = env["bridge"].cmds("update-report")
+    assert updates[0] == {"id": "rep1", "status": "CHECKING"}
+    assert updates[1]["status"] == "PROPOSED"
+
+
+def test_report_infra_error_goes_back_to_open(env, monkeypatch):
+    from fab import agy, reports
+
+    def fake_call(cmd, payload):
+        env["bridge"].calls.append((cmd, payload))
+        if cmd == "take-requests":
+            return []
+        if cmd == "take-reports":
+            return [{"id": "rep1", "target": "GUIDE", "message": "ผิด", "quote": None, "note": None, "exerciseId": None, "contentMap": {}, "subjectCode": "ค31201", "current": "x"}]
+        if cmd == "update-report":
+            return {"updated": True}
+        return {}
+
+    def boom(rep, job_dir):
+        raise agy.AgyInfraError("timeout")
+
+    monkeypatch.setattr(bridge, "call", fake_call)
+    monkeypatch.setattr(reports, "review_report", boom)
+    main.tick(time.time())
+    updates = env["bridge"].cmds("update-report")
+    assert updates == [{"id": "rep1", "status": "CHECKING"}, {"id": "rep1", "status": "OPEN"}]
+
+
+def test_vanished_report_does_not_crash_tick(env, monkeypatch):
+    from fab import reports
+
+    def fake_call(cmd, payload):
+        env["bridge"].calls.append((cmd, payload))
+        if cmd == "take-requests":
+            return []
+        if cmd == "take-reports":
+            return [{"id": "rep-gone", "target": "GUIDE", "message": "ผิด", "quote": None, "note": None, "exerciseId": None, "contentMap": {}, "subjectCode": "ค31201", "current": "x"}]
+        if cmd == "update-report":
+            if payload.get("status") == "PROPOSED":
+                return {"updated": False}
+            return {"updated": True}
+        return {}
+
+    monkeypatch.setattr(bridge, "call", fake_call)
+    monkeypatch.setattr(reports, "review_report", lambda rep, jd: {"status": "PROPOSED", "proposal": {}, "checkErrors": []})
+    main.tick(time.time())
+    assert env["bridge"].cmds("update-report")[-1]["status"] == "PROPOSED"
