@@ -94,6 +94,22 @@ export const analyticsService = {
     }));
   },
 
+  /** ข้อสอบที่ทำค้างไว้ (ยังไม่ส่ง) — เรียงจากที่เริ่มล่าสุด */
+  async inProgressAttempts(owner: { userId?: string; guestSessionId?: string }, take = 3) {
+    const rows = await attemptRepository.listInProgressByOwner(owner, take);
+    return rows.map((a) => ({
+      id: a.id,
+      setId: a.setId,
+      setTitle: a.set.title as never,
+      subjectCode: a.set.subject.code,
+      subjectName: a.set.subject.name as never,
+      subjectColor: a.set.subject.color,
+      answeredCount: a._count.answers,
+      questionCount: a.set._count.questions,
+      startedAt: a.startedAt,
+    }));
+  },
+
   /** หัวข้อที่ผิดบ่อยที่สุด (ทุกผู้ใช้รวมกัน) — ใช้ในหน้า admin ดูสถิติ */
   async hardestQuestions(limit = 10) {
     const rows = await db.questionStat.findMany({

@@ -85,7 +85,7 @@ export default async function FlashcardsPage({ params }: FlashcardPageProps) {
           className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
         >
           <Link
-            href="/"
+            href="/home"
             className="flex items-center gap-1 hover:text-foreground transition-colors"
           >
             <Home className="h-3.5 w-3.5" />

@@ -52,6 +52,29 @@ export const factoryService = {
     });
   },
 
+  /** สรุปงานค้างของโรงงาน — ใช้กับการ์ด "งานค้าง" บนหน้าแรก (แอดมินเท่านั้น) */
+  async pendingSummary() {
+    const [jobs, reports, heartbeat] = await Promise.all([
+      db.factoryJob.groupBy({ by: ["status"], _count: { _all: true } }),
+      db.errorReport.groupBy({ by: ["status"], _count: { _all: true } }),
+      this.getHeartbeat(),
+    ]);
+    const jobCount = (status: FactoryJobStatus) =>
+      jobs.find((j) => j.status === status)?._count._all ?? 0;
+    const openReports = reports
+      .filter((r) => r.status === "OPEN" || r.status === "CHECKING" || r.status === "PROPOSED")
+      .reduce((sum, r) => sum + r._count._all, 0);
+    return {
+      running: jobCount("QUEUED") + jobCount("RUNNING"),
+      drafts: jobCount("DRAFT_READY"),
+      needsHuman: jobCount("NEEDS_HUMAN") + jobCount("FAILED"),
+      reports: openReports,
+      online: heartbeat.online,
+      lastSeen: heartbeat.lastSeen,
+      total: jobCount("QUEUED") + jobCount("RUNNING") + jobCount("DRAFT_READY") + jobCount("NEEDS_HUMAN") + jobCount("FAILED"),
+    };
+  },
+
   async requestRule(kind: "ADD_RULE" | "REMOVE_RULE", role: string, text: string) {
     if (!(RULE_ROLES as readonly string[]).includes(role)) {
       throw new ReportInputError("บทบาทไม่ถูกต้อง");

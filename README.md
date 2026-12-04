@@ -84,7 +84,7 @@ npm run db:seed                      # เติม 6 วิชา + หัว�
 npm run dev        # http://localhost:3000
 ```
 
-หน้าอื่น: `/subjects` · `/subjects/[รหัสวิชา]` · `/study/[docId]` · `/quiz/[setId]` · `/admin`
+หน้าอื่น: `/` (หน้าแนะนำเว็บ) · `/home` (หน้าเริ่มเรียน + งานค้าง) · `/subjects` · `/subjects/[รหัสวิชา]` · `/study/[docId]` · `/quiz/[setId]` · `/admin`
 
 ---
 

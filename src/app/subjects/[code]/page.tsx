@@ -65,7 +65,7 @@ export default async function SubjectPage({
   return (
     <div className="flex flex-col gap-6">
       <div className="-mb-2">
-        <BackButton fallbackHref="/" label="ย้อนกลับหน้าแรก" />
+        <BackButton fallbackHref="/home" label="ย้อนกลับหน้าแรก" />
       </div>
 
       {/* หัววิชา: ชื่อก่อน แล้วค่อยปุ่มชีตสรุปทางขวา (มือถือจะลงมาอยู่ใต้ชื่อ) */}

@@ -60,7 +60,7 @@ export function ReviewRunner({ items }: { items: ReviewItem[] }) {
           ข้อที่ยังพลาดจะกลับมาพรุ่งนี้ ส่วนข้อที่ตอบถูกจะเว้นห่างออกไปเรื่อย ๆ — ทบทวนทุกวันวันละนิดได้ผลกว่าอ่านรวดเดียวก่อนสอบ
         </p>
         <Button asChild size="lg" className="h-11 rounded-xl">
-          <Link href="/">กลับหน้าแรก</Link>
+          <Link href="/home">กลับหน้าเรียน</Link>
         </Button>
       </div>
     );

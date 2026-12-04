@@ -11,7 +11,7 @@ export default function FlashcardsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="-mb-2">
-        <BackButton fallbackHref="/" label="ย้อนกลับหน้าแรก" />
+        <BackButton fallbackHref="/home" label="ย้อนกลับหน้าแรก" />
       </div>
       <FlashcardDeck />
     </div>

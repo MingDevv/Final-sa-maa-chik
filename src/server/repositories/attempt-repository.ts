@@ -121,6 +121,28 @@ export const attemptRepository = {
       },
     });
   },
+
+  /** ข้อสอบที่เริ่มทำแล้วแต่ยังไม่ส่ง — ใช้แสดง "งานค้าง" บนหน้าแรก */
+  async listInProgressByOwner(owner: { userId?: string; guestSessionId?: string }, take = 3) {
+    return db.attempt.findMany({
+      where: {
+        status: "IN_PROGRESS",
+        userId: owner.userId ?? null,
+        guestSessionId: owner.guestSessionId ?? null,
+      },
+      orderBy: { startedAt: "desc" },
+      take,
+      include: {
+        set: {
+          include: {
+            subject: { select: { code: true, name: true, color: true } },
+            _count: { select: { questions: true } },
+          },
+        },
+        _count: { select: { answers: true } },
+      },
+    });
+  },
 };
 
 export const questionStatRepository = {

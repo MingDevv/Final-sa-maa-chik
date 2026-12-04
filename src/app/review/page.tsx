@@ -25,7 +25,7 @@ export default async function ReviewPage({
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div className="-mb-2">
-        <BackButton fallbackHref="/" label="ย้อนกลับหน้าแรก" />
+        <BackButton fallbackHref="/home" label="ย้อนกลับหน้าแรก" />
       </div>
 
       <header className="flex items-center gap-4">

@@ -21,10 +21,18 @@ export function Hero({
   countdown,
   termName,
   subjectCount,
+  primaryHref = "/subjects",
+  primaryLabel = "เริ่มทำข้อสอบ",
+  secondaryHref = "/subjects",
+  secondaryLabel = "ชีตสรุปและชีท PDF",
 }: {
   countdown: string | null;
   termName: string;
   subjectCount: number;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
 }) {
   return (
     <section
@@ -69,8 +77,8 @@ export function Hero({
             size="lg"
             className="h-12 rounded-xl bg-white px-6 text-base font-semibold text-[#be123c] shadow-xl shadow-orange-900/30 transition-transform hover:-translate-y-0.5 hover:bg-white focus-visible:outline-white motion-reduce:hover:translate-y-0"
           >
-            <Link href="/subjects">
-              <Play className="mr-1.5 h-4 w-4" aria-hidden /> เริ่มทำข้อสอบ
+            <Link href={primaryHref}>
+              <Play className="mr-1.5 h-4 w-4" aria-hidden /> {primaryLabel}
             </Link>
           </Button>
           <Button
@@ -78,8 +86,8 @@ export function Hero({
             size="lg"
             className="h-12 rounded-xl border border-white/50 bg-white/5 px-6 text-base font-medium text-white hover:bg-white/15 focus-visible:outline-white"
           >
-            <Link href="/subjects">
-              <NotebookPen className="mr-1.5 h-4 w-4" aria-hidden /> ชีตสรุปและชีท PDF
+            <Link href={secondaryHref}>
+              <NotebookPen className="mr-1.5 h-4 w-4" aria-hidden /> {secondaryLabel}
             </Link>
           </Button>
         </div>
