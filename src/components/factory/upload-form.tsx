@@ -132,6 +132,7 @@ export function UploadForm({
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const fileRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
+  const prepRef = useRef(false);
   const totalBytes = useMemo(() => picked.reduce((sum, p) => sum + p.size, 0), [picked]);
 
   useEffect(() => {
@@ -141,7 +142,8 @@ export function UploadForm({
 
   const addFiles = useCallback(
     async (list: FileList | null) => {
-      if (!list?.length) return;
+      if (!list?.length || prepRef.current) return;
+      prepRef.current = true;
       setPreparing(true);
       try {
         const next: Picked[] = [];
@@ -172,6 +174,7 @@ export function UploadForm({
         }
         setPicked(merged);
       } finally {
+        prepRef.current = false;
         setPreparing(false);
         if (fileRef.current) fileRef.current.value = "";
         if (cameraRef.current) cameraRef.current.value = "";
@@ -305,25 +308,19 @@ export function UploadForm({
                 className="rounded-2xl"
               />
             </div>
-            <div>
-              <Label htmlFor="note">เนื้อหา/จุดเน้น (ไม่ใส่ก็ได้)</Label>
-              <Input
-                id="note"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="เช่น เน้นโจทย์คำนวณ 2 ขั้น"
-                className="rounded-2xl"
-              />
-            </div>
           </div>
 
-          <Textarea
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="รายละเอียดเพิ่มเติมถึงคนผลิต เช่น ขอบเขตที่สอบ / จุดที่เคยผิด"
-            className="rounded-2xl"
-            rows={3}
-          />
+          <div>
+            <Label htmlFor="note">เนื้อหา / จุดเน้น (ไม่ใส่ก็ได้)</Label>
+            <Textarea
+              id="note"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="เช่น ขอบเขตที่สอบ / จุดที่เคยผิด / อยากให้เน้นอะไร"
+              className="rounded-2xl"
+              rows={3}
+            />
+          </div>
 
           {/* แนบไฟล์ */}
           <div
