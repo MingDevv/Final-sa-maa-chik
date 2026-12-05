@@ -561,6 +561,50 @@ model FactoryRequest {
   @@map("factory_requests")
 }
 
+// ไฟล์ที่ส่งเข้าโรงงานจากหน้าเว็บ (มือถือ/คอม) — Mac ดึงไปเขียนใน ~/โรงงาน/รับเข้า
+enum FactoryUploadStatus {
+  DRAFT // กำลังอัปโหลด ยังไม่พร้อมให้ Mac หยิบ
+  PENDING // พร้อมให้ Mac หยิบ
+  CLAIMED // Mac กำลังดาวน์โหลด/เขียนไฟล์
+  DONE // เขียนลงโฟลเดอร์รับเข้าแล้ว (ลบไฟล์ใน DB)
+  ERROR // เขียนไม่สำเร็จ (เก็บไฟล์ไว้ให้กดลองใหม่)
+
+  @@map("factory_upload_status")
+}
+
+model FactoryUpload {
+  id          String               @id @default(cuid())
+  folderName  String
+  subjectCode String
+  chapter     String
+  sheetTitle  String
+  note        String?
+  status      FactoryUploadStatus  @default(DRAFT)
+  fileCount   Int                  @default(0)
+  totalBytes  Int                  @default(0)
+  error       String?
+  createdAt   DateTime             @default(now())
+  claimedAt   DateTime?
+  finishedAt  DateTime?
+  files       FactoryUploadFile[]
+
+  @@index([status, createdAt])
+  @@map("factory_uploads")
+}
+
+model FactoryUploadFile {
+  id       String        @id @default(cuid())
+  uploadId String
+  name     String
+  mime     String
+  size     Int
+  data     Bytes
+  upload   FactoryUpload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+
+  @@index([uploadId])
+  @@map("factory_upload_files")
+}
+
 // สัญญาณชีพของ Mac (แถวเดียว id = "mac")
 model FactoryHeartbeat {
   id           String   @id @default("mac")

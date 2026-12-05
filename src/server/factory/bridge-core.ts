@@ -89,6 +89,55 @@ export const heartbeat = (
     },
   });
 
+/** Mac: หยิบไฟล์ที่ส่งจากหน้าเว็บ 1 ชุด (เก่าสุด) แล้วคืนเป็น base64 ให้เขียนลงโฟลเดอร์รับเข้า */
+export const takeUploads = async (db: Db) => {
+  const now = Date.now();
+  // เก็บกวาดของค้าง: DRAFT ที่ทิ้งไว้เกิน 1 วัน, DONE ที่เกิน 3 วัน
+  await db.factoryUpload.deleteMany({
+    where: {
+      OR: [
+        { status: "DRAFT", createdAt: { lt: new Date(now - 24 * 3600_000) } },
+        { status: "DONE", finishedAt: { lt: new Date(now - 3 * 24 * 3600_000) } },
+      ],
+    },
+  });
+  const pending = await db.factoryUpload.findFirst({
+    where: { status: "PENDING", fileCount: { gt: 0 } },
+    orderBy: { createdAt: "asc" },
+    include: { files: { orderBy: { id: "asc" } } },
+  });
+  if (!pending) return null;
+  await db.factoryUpload.update({ where: { id: pending.id }, data: { status: "CLAIMED", claimedAt: new Date() } });
+  return {
+    id: pending.id,
+    folderName: pending.folderName,
+    subjectCode: pending.subjectCode,
+    chapter: pending.chapter,
+    sheetTitle: pending.sheetTitle,
+    note: pending.note,
+    files: pending.files.map((f) => ({
+      name: f.name,
+      mime: f.mime,
+      data: Buffer.from(f.data).toString("base64"),
+    })),
+  };
+};
+
+/** Mac: เขียนไฟล์ลงโฟลเดอร์รับเข้าเสร็จ (ok) หรือไม่สำเร็จ (เก็บไฟล์ไว้ให้กดลองใหม่) */
+export const finishUpload = async (db: Db, input: { id: string; ok: boolean; error?: string }) => {
+  if (input.ok) {
+    await db.factoryUploadFile.deleteMany({ where: { uploadId: input.id } });
+    return db.factoryUpload.update({
+      where: { id: input.id },
+      data: { status: "DONE", finishedAt: new Date(), error: null },
+    });
+  }
+  return db.factoryUpload.update({
+    where: { id: input.id },
+    data: { status: "ERROR", error: (input.error ?? "เขียนไฟล์ไม่สำเร็จ").slice(0, 500) },
+  });
+};
+
 export const startJob = async (
   db: Db,
   input: {

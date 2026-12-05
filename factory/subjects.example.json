@@ -1,4 +1,14 @@
 {
+  "ค31101": { "code": "ค31101", "label": "คณิตศาสตร์พื้นฐาน", "questionLanguage": "th" },
+  "ค31201": { "code": "ค31201", "label": "คณิตศาสตร์เพิ่มเติม", "questionLanguage": "th" },
+  "ท31101": { "code": "ท31101", "label": "ภาษาไทย", "questionLanguage": "th" },
+  "อ31101": { "code": "อ31101", "label": "ภาษาอังกฤษ", "questionLanguage": "en" },
+  "ว31103": { "code": "ว31103", "label": "วิทยาศาสตร์ชีวภาพ", "questionLanguage": "th" },
+  "ว31201": { "code": "ว31201", "label": "ฟิสิกส์", "questionLanguage": "th" },
+  "ว32241": { "code": "ว32241", "label": "ชีววิทยา", "questionLanguage": "th" },
+  "ว30221": { "code": "ว30221", "label": "เคมี", "questionLanguage": "th" },
+  "ว30261": { "code": "ว30261", "label": "โลก ดาราศาสตร์ และอวกาศ", "questionLanguage": "th" },
+  "ส31101": { "code": "ส31101", "label": "สังคมศึกษา ศาสนา และวัฒนธรรม", "questionLanguage": "th" },
   "คณิต": { "code": "ค31201", "label": "คณิตศาสตร์เพิ่มเติม", "questionLanguage": "th" },
   "อังกฤษ": { "code": "อ31101", "label": "ภาษาอังกฤษ", "questionLanguage": "en" }
 }

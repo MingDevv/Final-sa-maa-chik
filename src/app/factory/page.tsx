@@ -1,4 +1,5 @@
-import { Factory } from "lucide-react";
+import { Factory, Send } from "lucide-react";
+import Link from "next/link";
 import { AdminLogin } from "@/components/admin/admin-login";
 import { FactoryBoard } from "@/components/factory/job-list";
 import { FactoryFloor } from "@/components/factory/floor";
@@ -35,6 +36,12 @@ export default async function FactoryPage() {
           <h1 className="text-xl font-semibold md:text-2xl">โรงงานผลิตสื่อ</h1>
           <p className="text-sm text-muted-foreground">สแกนชีท → สรุป · ชีท 1 หน้า · เฉลย · ข้อสอบ (รีเฟรชเองทุก 30 วิ)</p>
         </div>
+        <Link
+          href="/factory/uploads"
+          className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-2xl bg-purple-brand px-3.5 py-2 text-sm font-medium text-white shadow-soft transition hover:opacity-90"
+        >
+          <Send className="h-4 w-4" aria-hidden /> ส่งงานเข้าโรงงาน
+        </Link>
       </div>
 
       <FactoryFloor jobs={jobRows} heartbeat={hb} openReports={openReports} />

@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import {
   checkLatex,
   finishRequest,
+  finishUpload,
   getJob,
   heartbeat,
   listResumable,
@@ -13,6 +14,7 @@ import {
   startJob,
   takeReports,
   takeRequests,
+  takeUploads,
   updateJob,
   updateReport,
   validateDraft,
@@ -37,6 +39,8 @@ const commands: Record<string, (input: any) => Promise<unknown>> = {
   "finish-request": (i) => finishRequest(db, i.id),
   "take-reports": () => takeReports(db),
   "update-report": (i) => updateReport(db, i),
+  "take-uploads": () => takeUploads(db),
+  "finish-upload": (i) => finishUpload(db, i),
   "check-latex": async (i) => checkLatex(i),
 };
 

@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import Dict, Optional
 
-from fab import agy, bridge, pipeline, quota, reports, rules
+from fab import agy, bridge, pipeline, quota, reports, rules, uploads
 from fab.config import DONE_DIR, INBOX, JOBS_DIR, PDF_DIR, RULES_DIR, SUBJECTS_FILE, factory_home
 from fab.inbox import SubjectConfig, folder_key, load_subjects, nfc, parse_folder, ready_folders
 
@@ -191,6 +191,31 @@ def _handle_one_report(home: Path) -> bool:
     return False
 
 
+def _pull_uploads(home: Path) -> int:
+    """ดึงไฟล์ที่ส่งจากหน้าเว็บ (/factory/uploads) → เขียนลงโฟลเดอร์รับเข้า (ไม่กินโควตา)"""
+    done = 0
+    for _ in range(3):
+        try:
+            up = bridge.call("take-uploads", {})
+        except bridge.BridgeError as e:
+            log(f"ดึงไฟล์จากเว็บไม่ได้: {e}")
+            return done
+        if not up:
+            return done
+        try:
+            target = uploads.apply_upload(home, up)
+            bridge.call("finish-upload", {"id": up["id"], "ok": True})
+            log(f"รับไฟล์จากเว็บ: {target.name}")
+            done += 1
+        except Exception as e:  # noqa: BLE001 — เขียนไฟล์พังได้หลายแบบ เก็บไว้ให้กดลองใหม่
+            try:
+                bridge.call("finish-upload", {"id": up["id"], "ok": False, "error": f"{type(e).__name__}: {e}"[:400]})
+            except bridge.BridgeError:
+                pass
+            log(f"เขียนไฟล์จากเว็บไม่สำเร็จ: {e}")
+    return done
+
+
 def tick(now: float) -> None:
     home = factory_home()
     ensure_dirs(home)
@@ -206,6 +231,8 @@ def tick(now: float) -> None:
         quota_ok = quota.enough(q)
         problems = []
         runnable = []
+        if _pull_uploads(home):
+            now = time.time()  # ของที่เพิ่งเขียนถือว่าพร้อมแล้ว
         for folder in ready_folders(home / INBOX, now):
             try:
                 runnable.append((folder, _subject_for(folder.name, subjects)))
