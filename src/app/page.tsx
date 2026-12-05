@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Hero, examCountdownText } from "@/components/dashboard/hero";
+import { examCountdownText } from "@/components/dashboard/hero";
 import { subjectService } from "@/server/services/subject-service";
 import { db } from "@/lib/db";
 import { localizedToString } from "@/lib/types";
@@ -71,22 +71,127 @@ export default async function LandingPage() {
   const { subjects, totalSets, termName, countdown } = await loadLanding();
 
   return (
-    <div className="flex flex-col gap-12">
-      <Hero
-        countdown={countdown}
-        termName={termName}
-        subjectCount={subjects.length}
-        primaryHref="/home"
-        primaryLabel="เข้าใช้งาน"
-        secondaryHref="/subjects"
-        secondaryLabel="ดูวิชาทั้งหมด"
-      />
+    <div className="flex flex-col gap-14 md:gap-20">
+      {/* ฮีโร่แบบหน้าแนะนำ — คนละหน้าตากับแดชบอร์ดใน /home */}
+      <section className="relative grid items-center gap-10 pt-4 md:pt-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 font-medium text-primary">
+              <Sparkles className="h-4 w-4" aria-hidden />
+              FINAL EXAM PREP · ม.4
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-muted-foreground">
+              {termName}
+              {countdown ? ` · ${countdown}` : ""}
+            </span>
+          </div>
 
-      {/* ข้อมูลสั้น ๆ ใต้ปก */}
-      <section
-        className="grid grid-cols-2 gap-3 sm:grid-cols-4"
-        aria-label="ข้อมูลเว็บ"
-      >
+          <h1 className="text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl lg:text-6xl">
+            ติวให้ตรงจุด
+            <span className="text-gradient-red mt-1 block pb-1">ก่อนวันสอบ</span>
+          </h1>
+
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            ชีตสรุปพร้อมสูตร แนวข้อสอบตามขอบเขตจริง และระบบทบทวนที่จำได้จริง —
+            ครบทุกวิชาในที่เดียว ไม่ต้องไล่หารวมเอง
+          </p>
+
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg" className="h-12 rounded-xl px-6 text-base">
+              <Link href="/home">
+                <Play className="mr-1.5 h-4 w-4" aria-hidden /> เริ่มติวฟรี
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="secondary" className="h-12 rounded-xl px-6 text-base">
+              <Link href="#subjects">
+                <BookOpen className="mr-1.5 h-4 w-4" aria-hidden /> ดูวิชาที่เปิดติว
+              </Link>
+            </Button>
+          </div>
+
+          <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
+            {["ไม่ต้องสมัครสมาชิก", "ใช้ได้บนมือถือ", "มีเฉลยทุกข้อ"].map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* ตัวอย่างหน้าจอทำข้อสอบ — ตกแต่งอย่างเดียว ไม่ใช่ข้อมูลจริง */}
+        <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden>
+          <span className="absolute inset-2 rounded-full bg-[radial-gradient(circle,rgb(251_113_133/0.28),transparent_65%)] blur-2xl" />
+          <div className="relative rounded-[2rem] border bg-card p-5 shadow-soft-lg sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="brand-tile flex h-8 w-8 items-center justify-center rounded-lg">
+                  <GraduationCap className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold leading-tight">ค31101 · คณิตศาสตร์</p>
+                  <p className="text-xs text-muted-foreground">แนวข้อสอบปลายภาค</p>
+                </div>
+              </div>
+              <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-primary">
+                ข้อ 7/20
+              </span>
+            </div>
+
+            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-muted">
+              <div className="h-full w-[35%] rounded-full bg-primary" />
+            </div>
+
+            <p className="mt-5 text-sm font-medium leading-relaxed">
+              ข้อใดคือคำตอบของสมการ x² − 5x + 6 = 0
+            </p>
+
+            <div className="mt-3 flex flex-col gap-2">
+              {["x = 2 หรือ 3", "x = −2 หรือ −3", "x = 1 หรือ 6", "x = −1 หรือ −6"].map(
+                (choice, index) => (
+                  <div
+                    key={choice}
+                    className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-sm ${
+                      index === 0
+                        ? "border-primary/60 bg-secondary font-medium text-primary"
+                        : "bg-background text-foreground/80"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                        index === 0 ? "border-primary bg-primary" : "border-muted-foreground/40"
+                      }`}
+                    >
+                      {index === 0 && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                    </span>
+                    {choice}
+                  </div>
+                ),
+              )}
+            </div>
+
+            <div className="mt-4 flex items-center justify-between">
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                <Timer className="h-3.5 w-3.5" aria-hidden /> เหลือเวลา 12:40
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-white">
+                ข้อถัดไป <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </span>
+            </div>
+          </div>
+
+          <div className="absolute -bottom-3 left-4 hidden items-center gap-1.5 rounded-2xl border bg-card px-3 py-2 text-xs font-semibold shadow-soft sm:flex">
+            <TrendingUpIcon />
+            ตอบถูก 18/20
+          </div>
+          <div className="absolute -bottom-3 -right-2 hidden items-center gap-1.5 rounded-2xl border bg-card px-3 py-2 text-xs font-semibold shadow-soft sm:-right-4 sm:flex">
+            🔥 7 วันติด
+          </div>
+        </div>
+      </section>
+
+      {/* ข้อมูลสั้น ๆ */}
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="ข้อมูลเว็บ">
         <Fact icon={<GraduationCap className="h-4 w-4" aria-hidden />} value={`${subjects.length} วิชา`} label="ครบทุกวิชาสอบ" />
         <Fact icon={<NotebookPen className="h-4 w-4" aria-hidden />} value={`${totalSets} ชุด`} label="ชุดข้อสอบพร้อมเฉลย" />
         <Fact icon={<Sparkles className="h-4 w-4" aria-hidden />} value="ฟรี" label="ไม่ต้องสมัคร" />
@@ -94,7 +199,7 @@ export default async function LandingPage() {
       </section>
 
       {/* 3 ขั้นตอน */}
-      <section aria-labelledby="steps-heading" className="flex flex-col gap-5">
+      <section id="steps" aria-labelledby="steps-heading" className="flex scroll-mt-24 flex-col gap-5">
         <div className="flex flex-col gap-1">
           <h2 id="steps-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
             เริ่มติวใน <span className="text-gradient-red">3 ขั้นตอน</span>
@@ -137,7 +242,7 @@ export default async function LandingPage() {
 
       {/* วิชาที่มี */}
       {subjects.length > 0 && (
-        <section aria-labelledby="subjects-heading" className="flex flex-col gap-5">
+        <section id="subjects" aria-labelledby="subjects-heading" className="flex scroll-mt-24 flex-col gap-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex flex-col gap-1">
               <h2 id="subjects-heading" className="text-2xl font-bold tracking-tight md:text-3xl">
@@ -248,5 +353,15 @@ function Fact({
         <p className="text-xs text-muted-foreground">{label}</p>
       </div>
     </div>
+  );
+}
+
+function TrendingUpIcon() {
+  return (
+    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-secondary text-primary">
+      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
+        <path d="M4 17l5-5 4 3 7-8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
   );
 }
