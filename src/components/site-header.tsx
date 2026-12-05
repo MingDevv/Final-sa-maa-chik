@@ -2,10 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { GraduationCap } from "lucide-react";
 
 const NAV = [
   { href: "/", label: "หน้าแรก" },
@@ -18,35 +15,6 @@ const NAV = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- รอ mount เพื่อเลี่ยง hydration mismatch ของไอคอนธีม
-    setMounted(true);
-  }, []);
-
-  const themeButton = (
-    <Button
-      variant="ghost"
-      size="icon"
-      className="h-10 w-10 shrink-0 rounded-lg"
-      aria-label={
-        mounted && resolvedTheme === "dark"
-          ? "สลับเป็นโหมดสว่าง"
-          : "สลับเป็นโหมดมืด"
-      }
-      onClick={() =>
-        setTheme(resolvedTheme === "dark" ? "light" : "dark")
-      }
-    >
-      {mounted && resolvedTheme === "dark" ? (
-        <Sun className="h-5 w-5" aria-hidden />
-      ) : (
-        <Moon className="h-5 w-5" aria-hidden />
-      )}
-    </Button>
-  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/40 bg-background/70 backdrop-blur-xl dark:border-white/5">
@@ -77,7 +45,6 @@ export function SiteHeader() {
             >
               เข้าใช้งาน
             </Link>
-            {themeButton}
           </div>
         </div>
       ) : (
@@ -95,7 +62,6 @@ export function SiteHeader() {
               Final-sa-maa-chik
             </span>
           </Link>
-          <div className="sm:hidden">{themeButton}</div>
         </div>
 
         <div className="flex min-w-0 items-center gap-1">
@@ -124,7 +90,6 @@ export function SiteHeader() {
               );
             })}
           </nav>
-          <div className="hidden shrink-0 sm:block">{themeButton}</div>
         </div>
         </div>
       )}
