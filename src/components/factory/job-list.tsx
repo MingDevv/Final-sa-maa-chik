@@ -53,10 +53,10 @@ const ago = (iso: string | null) => {
 
 const pct = (v?: number) => (typeof v === "number" ? `${Math.round(v * 100)}%` : "–");
 
-function Section({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
+function Section({ title, count, children, id }: { title: string; count: number; children: React.ReactNode; id?: string }) {
   if (count === 0) return null;
   return (
-    <section className="flex flex-col gap-2">
+    <section id={id} className="flex flex-col gap-2">
       <h2 className="text-base font-semibold">
         {title} <span className="text-sm font-normal text-muted-foreground">({count})</span>
       </h2>
@@ -178,7 +178,7 @@ export function FactoryBoard({
         ))}
       </Section>
 
-      <Section title="ร่างรออนุมัติ" count={drafts.length}>
+      <Section id="drafts" title="ร่างรออนุมัติ" count={drafts.length}>
         {drafts.map((j) => (
           <Card key={j.id} className="rounded-3xl shadow-soft">
             <CardContent className="flex flex-col gap-3 p-4">
