@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Thai } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -45,6 +45,10 @@ export const metadata: Metadata = {
     description: "ชีตสรุป + แนวข้อสอบครบทุกวิชา พร้อมเฉลย",
     images: ["/og-cover.png"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#151112",
 };
 
 export default function RootLayout({

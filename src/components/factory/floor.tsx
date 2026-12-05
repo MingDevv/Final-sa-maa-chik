@@ -87,7 +87,7 @@ export function FactoryFloor({
 
   return (
     <section
-      className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(120%_100%_at_0%_0%,#1e293b_0%,#0b1220_55%,#070b12_100%)] text-slate-100 shadow-soft-lg"
+      className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(120%_100%_at_0%_0%,#2a1d20_0%,#151112_55%,#0d0a0b_100%)] text-stone-100 shadow-soft-lg"
       aria-label="ภาพรวมโรงงาน"
     >
       <div
@@ -106,15 +106,15 @@ export function FactoryFloor({
             </span>
             <div>
               <p className="text-sm font-semibold tracking-wide">ห้องผลิต</p>
-              <p className="text-xs text-slate-400">สถานะงานสด · รีเฟรชเองทุก 30 วิ</p>
+              <p className="text-xs text-stone-400">สถานะงานสด · รีเฟรชเองทุก 30 วิ</p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${heartbeat.online ? "bg-emerald-400/10 text-emerald-300" : "bg-slate-500/10 text-slate-400"}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${heartbeat.online ? "bg-emerald-400" : "bg-slate-500"}`} />
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ${heartbeat.online ? "bg-emerald-400/10 text-emerald-300" : "bg-stone-500/10 text-stone-400"}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${heartbeat.online ? "bg-emerald-400" : "bg-stone-500"}`} />
               {heartbeat.online ? "Mac ออนไลน์" : "Mac ออฟไลน์"}
             </span>
-            <span className="rounded-full bg-white/5 px-2.5 py-1 text-slate-400">เห็นล่าสุด {ago(heartbeat.lastSeen)}</span>
+            <span className="rounded-full bg-white/5 px-2.5 py-1 text-stone-400">เห็นล่าสุด {ago(heartbeat.lastSeen)}</span>
           </div>
         </div>
 
@@ -126,7 +126,7 @@ export function FactoryFloor({
                 <step.icon className="h-4 w-4" aria-hidden />
               </span>
               <p className="mt-2.5 text-2xl font-bold leading-none">{step.value}</p>
-              <p className="mt-1 text-xs text-slate-400">{step.label}</p>
+              <p className="mt-1 text-xs text-stone-400">{step.label}</p>
             </div>
           ))}
         </div>
@@ -136,7 +136,7 @@ export function FactoryFloor({
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
             <div className="mb-3 flex items-center justify-between">
               <p className="text-sm font-semibold">สถานีผลิต</p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-stone-400">
                 {current ? STAGE_TH[current.stage ?? ""] ?? "กำลังทำงาน" : "ไม่มีงานกำลังผลิต"}
               </p>
             </div>
@@ -153,13 +153,13 @@ export function FactoryFloor({
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <station.icon className={`h-4 w-4 ${active ? "text-emerald-300" : "text-slate-500"}`} aria-hidden />
-                      <span className={`h-1.5 w-1.5 rounded-full ${active ? "animate-pulse bg-emerald-400" : "bg-slate-600"}`} />
+                      <station.icon className={`h-4 w-4 ${active ? "text-emerald-300" : "text-stone-500"}`} aria-hidden />
+                      <span className={`h-1.5 w-1.5 rounded-full ${active ? "animate-pulse bg-emerald-400" : "bg-stone-600"}`} />
                     </div>
-                    <p className={`mt-2 text-xs ${active ? "font-medium text-emerald-200" : "text-slate-300"}`}>
+                    <p className={`mt-2 text-xs ${active ? "font-medium text-emerald-200" : "text-stone-300"}`}>
                       {station.label}
                     </p>
-                    <p className="text-[10px] text-slate-500">{active ? "กำลังทำ" : "ว่าง"}</p>
+                    <p className="text-[10px] text-stone-500">{active ? "กำลังทำ" : "ว่าง"}</p>
                   </div>
                 );
               })}
@@ -168,8 +168,8 @@ export function FactoryFloor({
             {current && (
               <div className="mt-3 rounded-xl border border-white/10 bg-black/20 p-3">
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="truncate font-medium text-slate-200">{current.sheetTitle}</span>
-                  <span className="shrink-0 text-slate-400">{current.subjectCode}</span>
+                  <span className="truncate font-medium text-stone-200">{current.sheetTitle}</span>
+                  <span className="shrink-0 text-stone-400">{current.subjectCode}</span>
                 </div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
                   <div
@@ -210,7 +210,7 @@ export function FactoryFloor({
               <p className="flex items-center gap-1.5 text-sm font-semibold">
                 <Cpu className="h-4 w-4 text-sky-300" aria-hidden /> เครื่องผลิต
               </p>
-              <div className="mt-2.5 flex flex-col gap-1.5 text-slate-400">
+              <div className="mt-2.5 flex flex-col gap-1.5 text-stone-400">
                 <p className="flex items-center justify-between">
                   <span>สถานะ</span>
                   <span className={heartbeat.online ? "text-emerald-300" : "text-rose-300"}>
@@ -219,15 +219,15 @@ export function FactoryFloor({
                 </p>
                 <p className="flex items-center justify-between">
                   <span>งานในมือ</span>
-                  <span className="text-slate-200">{running.length + queued.length}</span>
+                  <span className="text-stone-200">{running.length + queued.length}</span>
                 </p>
                 <p className="flex items-center justify-between">
                   <span>รอตัดสิน</span>
-                  <span className={human.length > 0 ? "text-rose-300" : "text-slate-200"}>{human.length}</span>
+                  <span className={human.length > 0 ? "text-rose-300" : "text-stone-200"}>{human.length}</span>
                 </p>
                 <p className="flex items-center justify-between">
                   <span>แจ้งปัญหา</span>
-                  <span className={openReports > 0 ? "text-amber-300" : "text-slate-200"}>{openReports}</span>
+                  <span className={openReports > 0 ? "text-amber-300" : "text-stone-200"}>{openReports}</span>
                 </p>
               </div>
             </div>
@@ -241,13 +241,13 @@ export function FactoryFloor({
               <PackageCheck className="h-4 w-4 text-amber-300" aria-hidden /> ชั้นวางงานรอตรวจ
             </p>
             {drafts.length > 0 && (
-              <Link href="#drafts" className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200">
+              <Link href="#drafts" className="inline-flex items-center gap-1 text-xs text-stone-400 hover:text-stone-200">
                 ดูทั้งหมด <ArrowRight className="h-3 w-3" aria-hidden />
               </Link>
             )}
           </div>
           {drafts.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-white/10 px-3 py-4 text-center text-xs text-slate-500">
+            <p className="rounded-xl border border-dashed border-white/10 px-3 py-4 text-center text-xs text-stone-500">
               ยังไม่มีงานรอตรวจ — งานใหม่จะขึ้นมาที่ชั้นนี้เอง
             </p>
           ) : (
@@ -258,8 +258,8 @@ export function FactoryFloor({
                   href={`/factory/jobs/${job.id}`}
                   className="rounded-xl border border-white/10 bg-black/20 p-3 transition-colors hover:border-amber-400/40 hover:bg-black/30"
                 >
-                  <p className="truncate text-xs font-medium text-slate-100">{job.sheetTitle}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-500">{job.subjectCode} · {ago(job.updatedAt)}</p>
+                  <p className="truncate text-xs font-medium text-stone-100">{job.sheetTitle}</p>
+                  <p className="mt-0.5 text-[11px] text-stone-500">{job.subjectCode} · {ago(job.updatedAt)}</p>
                   <div className="mt-2 flex flex-wrap gap-1">
                     {(Object.keys(PART_TH) as (keyof typeof PART_TH)[]).map((part) => (
                       <span
@@ -267,7 +267,7 @@ export function FactoryFloor({
                         className={`rounded-full px-1.5 py-0.5 text-[10px] ${
                           job.parts[part] === "PUBLISHED"
                             ? "bg-emerald-400/15 text-emerald-300"
-                            : "bg-white/5 text-slate-400"
+                            : "bg-white/5 text-stone-400"
                         }`}
                       >
                         {PART_TH[part]}
@@ -286,12 +286,12 @@ export function FactoryFloor({
 
 function QuotaBar({ label, value }: { label: string; value: number | null }) {
   const tone =
-    value === null ? "bg-slate-600" : value > 50 ? "bg-emerald-400" : value > 15 ? "bg-amber-400" : "bg-rose-400";
+    value === null ? "bg-stone-600" : value > 50 ? "bg-emerald-400" : value > 15 ? "bg-amber-400" : "bg-rose-400";
   return (
     <div>
-      <div className="flex items-center justify-between text-[11px] text-slate-400">
+      <div className="flex items-center justify-between text-[11px] text-stone-400">
         <span>{label}</span>
-        <span className="text-slate-200">{value === null ? "ไม่ทราบ" : `${value}%`}</span>
+        <span className="text-stone-200">{value === null ? "ไม่ทราบ" : `${value}%`}</span>
       </div>
       <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
         <div className={`h-full rounded-full ${tone}`} style={{ width: `${value ?? 0}%` }} />
