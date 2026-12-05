@@ -32,7 +32,6 @@ import { analyticsService } from "@/server/services/analytics-service";
 import { getReadOnlySession } from "@/server/read-session";
 import { reviewService } from "@/server/services/review-service";
 import { localizedToString } from "@/lib/types";
-import { ensureMathRelationsContent } from "@/server/auto-seed-math";
 import { isAdminViewer } from "@/server/factory/viewer";
 import { factoryService } from "@/server/factory/factory-service";
 
@@ -42,7 +41,6 @@ export const metadata = { title: "เริ่มเรียน" };
 /** จับกรณี DB ยังไม่พร้อม (เช่นเพิ่ง deploy บน Vercel ยังไม่ตั้ง DATABASE_URL) — แสดงคำแนะนำแทนหน้าพัง */
 async function loadDashboard() {
   try {
-    await ensureMathRelationsContent();
     const session = await getReadOnlySession();
     const [subjects, summary, weakTopics, recent, review, inProgress] = await Promise.all([
       subjectService.listSubjects(),
