@@ -83,6 +83,14 @@ function renderQuestion(){
   $("qIndex").textContent = quiz.i + 1;
   $("progressBar").style.width = ((quiz.i) / quiz.deck.length * 100) + "%";
   $("qTopic").textContent = q.topic;
+  const figBox = $("qFig");
+  if (q.fig && FIGS[q.fig]) {
+    figBox.innerHTML = `<figure class="fig">${FIGS[q.fig]}</figure>`;
+    figBox.hidden = false;
+  } else {
+    figBox.innerHTML = "";
+    figBox.hidden = true;
+  }
   $("qText").textContent = q.q;
   $("feedback").hidden = true;
   $("feedback").style.display = "none";
@@ -247,9 +255,18 @@ function setupCards(){
   });
 }
 
+/* ---------- figures ---------- */
+function renderFigures(){
+  document.querySelectorAll("[data-fig]").forEach(el => {
+    const key = el.dataset.fig;
+    if (FIGS[key]) el.innerHTML = FIGS[key];
+  });
+}
+
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   renderCodons();
+  renderFigures();
   setupTabs();
   setupQuiz();
   setupCards();

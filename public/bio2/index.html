@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eef2ff">
 <title>Bio 2 บทที่ 1 · สรุป + ข้อสอบ + แฟลชการ์ด</title>
-<meta name="description" content="สรุปชีววิทยา 2 บทที่ 1 พร้อมข้อสอบปรนัย 50 ข้อ และแฟลชการ์ด สำหรับสอบเก็บคะแนน">
+<meta name="description" content="สรุปชีววิทยา 2 บทที่ 1 พร้อมข้อสอบปรนัย 77 ข้อ และแฟลชการ์ด สำหรับสอบเก็บคะแนน">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -68,6 +68,20 @@
         <li>โครมาทิด 2 แท่งเชื่อมกันที่ <b>เซนโทรเมียร์</b></li>
         <li>ปลายโครโมโซม = <b>เทโลเมียร์</b> ป้องกันการสึกหรอ</li>
       </ul>
+    </article>
+
+    <article class="card atlas">
+      <h2><span class="n">🖼</span> แผนภาพอ่านก่อนสอบ</h2>
+      <div class="figs">
+        <figure class="fig">
+          <div data-fig="karyo"></div>
+          <figcaption><b>คาริโอไทป์</b> — เรียงคู่ 1–22 ตามขนาด แล้วปิดท้ายด้วยคู่เพศ · คู่ที่ 5 ในกรอบแดงคือ 5p−</figcaption>
+        </figure>
+        <figure class="fig">
+          <div data-fig="chrom"></div>
+          <figcaption><b>ส่วนประกอบโครโมโซม</b> — ① เซนโทรเมียร์ ② เทโลเมียร์ ③ แขนสั้น p ④ แขนยาว q ⑤ โครมาทิด</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="card wide">
@@ -162,6 +176,10 @@
         <li><b>Termination</b>: ถึงรหัสหยุด <b>UAA / UAG / UGA</b> แล้วปล่อยสายโปรตีน</li>
       </ol>
       <p class="tip">พันธะเพปไทด์ = หมู่คาร์บอกซิลของกรดอะมิโนตัวก่อน + หมู่อะมิโนของตัวถัดไป (เร่งโดย rRNA)</p>
+      <figure class="fig">
+        <div data-fig="transl"></div>
+        <figcaption>① mRNA พาโคดอน · ② tRNA จับด้วยแอนติโคดอน · ③ ไรโบโซม · ④ พันธะเพปไทด์</figcaption>
+      </figure>
     </article>
 
     <article class="card wide">
@@ -187,6 +205,26 @@
         <li><b>เพิ่ม/ขาดเบส</b>: <b>frameshift</b> อ่านเลื่อนทั้งเส้น</li>
         <li><b>ระดับโครโมโซม</b>: ขาด (deletion) · ซ้ำ (duplication) · กลับด้าน (inversion) · ย้ายที่ (translocation)</li>
       </ul>
+    </article>
+
+    <article class="card wide">
+      <h2><span class="n">13+</span> อ่านโจทย์: กลายพันธุ์แบบไหน</h2>
+      <p class="tip" style="margin-top:0">อ่านลำดับก่อน–หลัง แล้วดูว่าเบสเปลี่ยนท่าไหน และกรดอะมิโนเปลี่ยนหรือไม่</p>
+      <figure class="fig">
+        <div data-fig="seqSilent"></div>
+        <figcaption>ตัวอย่าง Silent: UUU → UUC ยังเป็นฟีนิลอะลานีน (กรดอะมิโนเดิม)</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>เห็นอะไรในโจทย์</th><th>เรียกว่า</th></tr></thead>
+          <tbody>
+            <tr><td>เปลี่ยนเบส 1 ตัว กรดอะมิโนเดิม</td><td><b>Silent</b></td></tr>
+            <tr><td>เปลี่ยนเบส 1 ตัว ได้กรดอะมิโนใหม่</td><td><b>Missense</b></td></tr>
+            <tr><td>เปลี่ยนเบส 1 ตัว กลายเป็นรหัสหยุด</td><td><b>Nonsense</b> (โปรตีนสั้นลง)</td></tr>
+            <tr><td>เพิ่มหรือขาดเบสไม่ครบ 3 ตัว</td><td><b>Frameshift</b> (อ่านเลื่อนทั้งสาย)</td></tr>
+          </tbody>
+        </table>
+      </div>
     </article>
 
     <article class="card wide">
@@ -218,7 +256,7 @@
     <div class="quiz-start" id="quizStart">
       <div class="quiz-badge">พร้อมสอบ</div>
       <h2>ลองทำข้อสอบก่อนเข้าห้อง</h2>
-      <p>สุ่มจากคลัง <b id="poolCount">50</b> ข้อ ครอบคลุมทุกหัวข้อที่ออกสอบ มีเฉลยทันทีทุกข้อ</p>
+      <p>สุ่มจากคลัง <b id="poolCount">77</b> ข้อ ครอบคลุมทุกหัวข้อที่ออกสอบ มีเฉลยทันทีทุกข้อ</p>
       <div class="quiz-actions">
         <button class="btn primary" id="start30" type="button">เริ่ม 30 ข้อ (เหมือนข้อสอบจริง)</button>
         <button class="btn ghost" id="startAll" type="button">ทำทั้งหมด</button>
@@ -233,6 +271,7 @@
         <div class="quiz-count"><span id="qIndex">1</span>/<span id="qTotal">30</span></div>
       </div>
       <div class="q-topic" id="qTopic"></div>
+      <div class="q-fig" id="qFig" hidden></div>
       <h2 class="q-text" id="qText"></h2>
       <div class="options" id="options"></div>
       <div class="feedback" id="feedback" hidden>
@@ -259,7 +298,7 @@
 <!-- ================= แฟลชการ์ด ================= -->
 <section id="tab-cards" class="tab-panel">
   <div class="cards-toolbar">
-    <p><b id="cardCount">35</b> ใบ · แตะการ์ดเพื่อพลิก</p>
+    <p><b id="cardCount">40</b> ใบ · แตะการ์ดเพื่อพลิก</p>
     <div class="quiz-actions">
       <button class="btn ghost" id="shuffleCards" type="button">🔀 สลับการ์ด</button>
       <button class="btn ghost" id="flipAll" type="button">พลิกทั้งหมด</button>
@@ -274,6 +313,7 @@
   <p>ทำไว้ทวนก่อนสอบ Bio 2 · บทที่ 1 · ข้อมูลตรงตามแนวข้อสอบ 30 ข้อ</p>
 </footer>
 
+<script src="figures.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
