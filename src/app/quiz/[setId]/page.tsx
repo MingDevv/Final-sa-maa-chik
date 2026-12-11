@@ -14,6 +14,7 @@ import {
   ENGLISH_SUBJECT_CODE,
 } from "@/server/auto-seed-english";
 import { ensureMathRelationsContent, isMathRelationsSetId } from "@/server/auto-seed-math";
+import { ensureBio2Content, isBio2SetId } from "@/server/auto-seed-bio2";
 import { ENGLISH_FUTURE_QUESTIONS_DATA } from "@/data/english-future-questions";
 import { ENGLISH_FUTURE_STUDY_GUIDE_MD } from "@/data/english-future-study-guide";
 import type { SafeQuestionSet } from "@/lib/types";
@@ -37,6 +38,9 @@ export default async function QuizPage({
   }
   if (isMathRelationsSetId(setId)) {
     await ensureMathRelationsContent();
+  }
+  if (isBio2SetId(setId)) {
+    await ensureBio2Content();
   }
 
   let set = await questionSetService.getForPlay(setId);

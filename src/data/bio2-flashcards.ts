@@ -1,0 +1,457 @@
+// แฟลชการ์ด ชีววิทยา 2 บทที่ 1 — วิชา ว32241
+// ใช้ในหน้า /subjects/ว32241/flashcards
+import type { Flashcard } from "@/data/english-future-flashcards";
+import type { FlashcardCategoryOption } from "@/components/flashcards/flashcard-deck";
+
+export const BIO2_FLASHCARD_CATEGORIES: FlashcardCategoryOption[] = [
+  { label: "ทั้งหมด", value: "All" },
+  { label: "โครโมโซม", value: "โครโมโซม" },
+  { label: "DNA", value: "DNA" },
+  { label: "RNA & แปลรหัส", value: "RNA & แปลรหัส" },
+  { label: "มิวเทชัน", value: "มิวเทชัน" },
+  { label: "คำศัพท์", value: "คำศัพท์" },
+];
+
+export const BIO2_FLASHCARDS: Flashcard[] = [
+  {
+    id: "fc-bio2-heredity",
+    title: "พันธุกรรม (Heredity)",
+    category: "คำศัพท์",
+    front: { prompt: "พันธุกรรม คืออะไร", badge: "บทที่ 1" },
+    back: {
+      rule: "การถ่ายทอดลักษณะจากรุ่นหนึ่งไปยังอีกรุ่นหนึ่ง หรือจากบรรพบุรุษสู่ลูกหลาน",
+      keywords: ["ถ่ายทอด", "รุ่นสู่รุ่น"],
+      example: "ลูกมีหมู่เลือดเหมือนพ่อ เพราะได้รับยีนจากพ่อและแม่มาอย่างละครึ่ง",
+    },
+  },
+  {
+    id: "fc-bio2-genetics",
+    title: "พันธุศาสตร์ (Genetics)",
+    category: "คำศัพท์",
+    front: { prompt: "พันธุศาสตร์ ศึกษาอะไร" },
+    back: {
+      rule: "วิชาที่ศึกษาเกี่ยวกับยีน การถ่ายทอดลักษณะ และความหลากหลายทางพันธุกรรม",
+      keywords: ["ยีน", "การถ่ายทอด"],
+      example: "การอธิบายว่าทำไมตาสีน้ำตาลจึงเกิดจากพ่อแม่ตาสีน้ำตาล คือเนื้อหาพันธุศาสตร์",
+    },
+  },
+  {
+    id: "fc-bio2-gene",
+    title: "ยีน (Gene)",
+    category: "คำศัพท์",
+    front: { prompt: "ยีน คืออะไร อยู่ที่ไหน" },
+    back: {
+      rule: "หน่วยควบคุมลักษณะพันธุกรรม เป็นช่วงหนึ่งของ DNA",
+      keywords: ["DNA", "หน่วยควบคุมลักษณะ"],
+      example: "ยีนกำหนดสีตา สีผม และหมู่เลือดของเรา",
+    },
+  },
+  {
+    id: "fc-bio2-allele",
+    title: "แอลลีล (Allele)",
+    category: "คำศัพท์",
+    front: { prompt: "แอลลีล ต่างจากยีนอย่างไร" },
+    back: {
+      rule: "รูปแบบต่าง ๆ ของยีนเดียวกัน ที่อยู่ตำแหน่งเดียวกันบนโครโมโซมคู่เหมือน",
+      keywords: ["ตำแหน่งเดียวกัน", "คู่เหมือน"],
+      example: "ยีนสีดอกมีแอลลีล A (แดง) และ a (ขาว) อยู่ตำแหน่งเดียวกัน",
+    },
+  },
+  {
+    id: "fc-bio2-genotype",
+    title: "จีโนไทป์ (Genotype)",
+    category: "คำศัพท์",
+    front: { prompt: "จีโนไทป์ เขียนอย่างไร" },
+    back: {
+      rule: "รูปแบบของยีนหรือแอลลีลที่เข้าคู่กัน เช่น AA, Aa, aa",
+      keywords: ["AA", "Aa", "aa"],
+      example: "ต้นถั่วสูงพันธุ์แท้มีจีโนไทป์ TT ส่วนพันธุ์ทางมี Tt",
+    },
+  },
+  {
+    id: "fc-bio2-phenotype",
+    title: "ฟีโนไทป์ (Phenotype)",
+    category: "คำศัพท์",
+    front: { prompt: "ฟีโนไทป์ คืออะไร" },
+    back: {
+      rule: "ลักษณะที่ปรากฏออกมาให้เห็น เช่น สีตา สีผิว ความสูง การมีลักยิ้ม",
+      keywords: ["ลักษณะที่ปรากฏ"],
+      example: "จีโนไทป์ Tt แสดงฟีโนไทป์ต้นสูง",
+    },
+  },
+  {
+    id: "fc-bio2-dominant",
+    title: "ลักษณะเด่น (Dominant)",
+    category: "คำศัพท์",
+    front: { prompt: "ลักษณะเด่น แสดงออกเมื่อไร" },
+    back: {
+      rule: "ลักษณะที่ปรากฏในรุ่นลูกเสมอเมื่อมีแอลลีลเด่นอย่างน้อย 1 ตัว",
+      keywords: ["แสดงเสมอ", "Tt ก็แสดง"],
+      example: "ถนัดขวา หนังตาสองชั้น ลักยิ้ม มักเป็นลักษณะเด่น",
+    },
+  },
+  {
+    id: "fc-bio2-recessive",
+    title: "ลักษณะด้อย (Recessive)",
+    category: "คำศัพท์",
+    front: { prompt: "ลักษณะด้อย จะเห็นเมื่อไร" },
+    back: {
+      rule: "ลักษณะที่แฝงอยู่และถูกข่มโดยยีนเด่น จะปรากฏเมื่อเป็นโฮโมไซกัสด้อยเท่านั้น",
+      keywords: ["ถูกข่ม", "tt"],
+      example: "ติ่งหูติดกับใบหูจะเห็นเมื่อได้ยีน tt ทั้งคู่",
+    },
+  },
+  {
+    id: "fc-bio2-homozygous",
+    title: "โฮโมไซกัส (Homozygous)",
+    category: "คำศัพท์",
+    front: { prompt: "โฮโมไซกัส หมายถึงอะไร" },
+    back: {
+      rule: "ยีนคู่เหมือนกัน เช่น TT, tt, AA, bb",
+      keywords: ["คู่เหมือน"],
+      example: "AA และ aa ต่างเป็นโฮโมไซกัสทั้งคู่",
+    },
+  },
+  {
+    id: "fc-bio2-heterozygous",
+    title: "เฮเทอโรไซกัส (Heterozygous)",
+    category: "คำศัพท์",
+    front: { prompt: "เฮเทอโรไซกัส หมายถึงอะไร" },
+    back: {
+      rule: "ยีนคู่ต่างกัน เช่น Bb, Aa",
+      keywords: ["คู่ต่าง"],
+      example: "Aa แสดงลักษณะเด่น แต่ยังมียีนด้อยซ่อนอยู่",
+    },
+  },
+  {
+    id: "fc-bio2-purebred",
+    title: "พันธุ์แท้",
+    category: "คำศัพท์",
+    front: { prompt: "พันธุ์แท้ ตรงกับจีโนไทป์แบบใด" },
+    back: {
+      rule: "โฮโมไซกัสจีโนไทป์ เช่น GG, AA, BB",
+      keywords: ["โฮโมไซกัส"],
+      example: "ต้นสูงพันธุ์แท้ TT ผสมกับตัวเองได้ลูกสูงทั้งหมด",
+    },
+  },
+  {
+    id: "fc-bio2-hybrid",
+    title: "พันธุ์ทาง",
+    category: "คำศัพท์",
+    front: { prompt: "พันธุ์ทาง ตรงกับจีโนไทป์แบบใด" },
+    back: {
+      rule: "เฮเทอโรไซกัสจีโนไทป์ เช่น Gg, Aa",
+      keywords: ["เฮเทอโรไซกัส"],
+      example: "Tt ผสมกันได้ลูก 3 สูง : 1 เตี้ย",
+    },
+  },
+  {
+    id: "fc-bio2-gamete",
+    title: "เซลล์สืบพันธุ์ (Gamete)",
+    category: "คำศัพท์",
+    front: { prompt: "เซลล์สืบพันธุ์ คืออะไร มีโครโมโซมกี่แท่ง" },
+    back: {
+      rule: "ไข่หรือสเปิร์ม บรรจุสารพันธุกรรมสำหรับถ่ายทอดเมื่อปฏิสนธิ มีโครโมโซม n = 23 แท่ง",
+      keywords: ["ไข่", "สเปิร์ม", "n = 23"],
+      example: "สเปิร์ม 23 + ไข่ 23 = ไซโกต 46 แท่ง",
+    },
+  },
+  {
+    id: "fc-bio2-dna",
+    title: "DNA",
+    category: "DNA",
+    front: { prompt: "DNA ประกอบด้วยอะไรบ้าง" },
+    back: {
+      rule: "กรดนิวคลีอิกเก็บข้อมูลพันธุกรรม ประกอบด้วยเบส น้ำตาลดีออกซีไรโบส และหมู่ฟอสเฟต",
+      keywords: ["ดีออกซีไรโบส", "A T G C", "เกลียวคู่"],
+      example: "DNA 1 นิวคลีโอไทด์ = ฟอสเฟต + ดีออกซีไรโบส + เบส 1 ตัว",
+    },
+  },
+  {
+    id: "fc-bio2-nucleosome",
+    title: "นิวคลีโอโซม",
+    category: "โครโมโซม",
+    front: { prompt: "นิวคลีโอโซม คืออะไร" },
+    back: {
+      rule: "DNA พันรอบฮิสโตน 8 โมเลกุล เป็นหน่วยย่อยของโครมาทิน",
+      keywords: ["ฮิสโตน 8", "โครมาทิน"],
+      example: "DNA + ฮิสโตน → นิวคลีโอโซม → โครมาทิน → โครโมโซม",
+    },
+  },
+  {
+    id: "fc-bio2-karyotype",
+    title: "คาริโอไทป์",
+    category: "โครโมโซม",
+    front: { prompt: "คาริโอไทป์ เรียงอย่างไร" },
+    back: {
+      rule: "ภาพรวมโครโมโซมทั้งชุด เรียงคู่ 1–22 ตามขนาดใหญ่ไปเล็กและตำแหน่งเซนโทรเมียร์ แล้วปิดท้ายด้วยคู่เพศ",
+      keywords: ["23 คู่", "46 แท่ง", "XY / XX"],
+      example: "46, XY = ชาย · 46, XX = หญิง",
+    },
+  },
+  {
+    id: "fc-bio2-criduchat",
+    title: "คริดูชาต์",
+    category: "โครโมโซม",
+    front: { prompt: "คริดูชาต์ เกิดจากความผิดปกติใด" },
+    back: {
+      rule: "แขนสั้นของโครโมโซมคู่ที่ 5 ขาดหาย (5p−) เป็นการกลายพันธุ์ระดับโครโมโซม",
+      keywords: ["5p−", "deletion", "ร้องเหมือนแมว"],
+      example: "ทารกศีรษะเล็ก พัฒนาการช้า และร้องเสียงแหลมคล้ายแมว",
+    },
+  },
+  {
+    id: "fc-bio2-transformation",
+    title: "Transformation",
+    category: "DNA",
+    front: { prompt: "Transformation จากการทดลองกริฟฟิท คืออะไร" },
+    back: {
+      rule: "การเปลี่ยนสายพันธุ์แบคทีเรียโดยรับ DNA จากภายนอก",
+      keywords: ["กริฟฟิท", "R → S"],
+      example: "S ตายด้วยความร้อน + R ที่ยังมีชีวิต → หนูตาย เพราะ R กลายเป็น S",
+    },
+  },
+  {
+    id: "fc-bio2-polymerase",
+    title: "DNA polymerase",
+    category: "DNA",
+    front: { prompt: "DNA polymerase ทำอะไร และไปทิศใด" },
+    back: {
+      rule: "ต่อนิวคลีโอไทด์เข้าสู่สายใหม่ สร้างพันธะฟอสโฟไดเอสเทอร์ ทิศ 5′→3′",
+      keywords: ["5′→3′", "พันธะฟอสโฟไดเอสเทอร์"],
+      example: "ปิดช่องว่างระหว่างเบสด้วยการต่อนิวคลีโอไทด์ตัวถัดไปเข้าที่ 3′ OH",
+    },
+  },
+  {
+    id: "fc-bio2-ligase",
+    title: "DNA ligase",
+    category: "DNA",
+    front: { prompt: "DNA ligase เชื่อมอะไร" },
+    back: {
+      rule: "เชื่อมชิ้นส่วน DNA เช่น Okazaki fragment ให้เป็นสายเดียว",
+      keywords: ["Okazaki", "เชื่อมสาย"],
+      example: "สาย lagging เกิดเป็นชิ้นสั้น ๆ แล้ว ligase มาเชื่อมให้ต่อกัน",
+    },
+  },
+  {
+    id: "fc-bio2-helicase",
+    title: "Helicase",
+    category: "DNA",
+    front: { prompt: "Helicase ทำอะไร" },
+    back: {
+      rule: "คลายเกลียว DNA โดยตัดพันธะไฮโดรเจนระหว่างคู่เบส",
+      keywords: ["คลายเกลียว", "พันธะไฮโดรเจน"],
+      example: "Helicase เปิดสายแม่แบบให้ polymerase เข้าไปต่อสายใหม่ได้",
+    },
+  },
+  {
+    id: "fc-bio2-phosphodiester",
+    title: "พันธะฟอสโฟไดเอสเทอร์",
+    category: "DNA",
+    front: { prompt: "พันธะฟอสโฟไดเอสเทอร์ เกิดระหว่างอะไร" },
+    back: {
+      rule: "ระหว่างหมู่ฟอสเฟตกับ OH ที่คาร์บอน 3′ ของน้ำตาลตัวถัดไป",
+      keywords: ["ฟอสเฟต + 3′ OH", "โควาเลนต์"],
+      example: "เป็นพันธะที่ทำให้สาย DNA ต่อกันเป็นเส้นยาว ส่วนพันธะไฮโดรเจนแค่ยึดสองสายเข้าคู่กัน",
+    },
+  },
+  {
+    id: "fc-bio2-semiconservative",
+    title: "การจำลอง DNA กึ่งอนุรักษ์",
+    category: "DNA",
+    front: { prompt: "กึ่งอนุรักษ์ หมายความว่าอย่างไร" },
+    back: {
+      rule: "โมเลกุลลูกมีสายเก่า 1 สาย + สายใหม่ 1 สาย",
+      keywords: ["15N", "Meselson–Stahl"],
+      example: "จำลอง 1 รอบได้ 2 โมเลกุล และทั้งคู่เป็น hybrid",
+    },
+  },
+  {
+    id: "fc-bio2-mrna",
+    title: "mRNA",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "mRNA ทำหน้าที่อะไร" },
+    back: {
+      rule: "messenger RNA พาโคดอนจาก DNA ไปยังไรโบโซม",
+      keywords: ["โคดอน", "ผู้ส่งสาร"],
+      example: "mRNA 5′-AUG UAC-3′ ถูกอ่านเป็น 2 โคดอนที่ไรโบโซม",
+    },
+  },
+  {
+    id: "fc-bio2-trna",
+    title: "tRNA",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "tRNA มีอะไรพิเศษ" },
+    back: {
+      rule: "transfer RNA มีแอนติโคดอน พากรดอะมิโนมาสร้างโปรตีน",
+      keywords: ["แอนติโคดอน", "พากรดอะมิโน"],
+      example: "tRNA ที่มีแอนติโคดอน UAC จะพาเมไทโอนีนมาจับโคดอน AUG",
+    },
+  },
+  {
+    id: "fc-bio2-rrna",
+    title: "rRNA",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "rRNA อยู่ที่ไหน ทำอะไร" },
+    back: {
+      rule: "ribosomal RNA เป็นองค์ประกอบของไรโบโซม เร่งการสร้างพันธะเพปไทด์",
+      keywords: ["ไรโบโซม", "เร่งปฏิกิริยา"],
+      example: "ถ้าไม่มี rRNA ไรโบโซมก็ต่อกรดอะมิโนเป็นสายโปรตีนไม่ได้",
+    },
+  },
+  {
+    id: "fc-bio2-codon",
+    title: "โคดอน (Codon)",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "โคดอน คืออะไร" },
+    back: {
+      rule: "เบส 3 ตัวบน mRNA ที่กำหนดกรดอะมิโน 1 ตัว",
+      keywords: ["3 เบส", "1 กรดอะมิโน"],
+      example: "GGC เป็นโคดอนของไกลซีน",
+    },
+  },
+  {
+    id: "fc-bio2-anticodon",
+    title: "แอนติโคดอน",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "แอนติโคดอน อยู่ที่ไหน จับกับอะไร" },
+    back: {
+      rule: "เบส 3 ตัวบน tRNA ที่เป็นคู่สมกับโคดอนของ mRNA",
+      keywords: ["tRNA", "เบสคู่สม"],
+      example: "โคดอน AUG จับกับแอนติโคดอน UAC",
+    },
+  },
+  {
+    id: "fc-bio2-start",
+    title: "รหัสเริ่มต้น",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "รหัสเริ่มต้น คือโคดอนใด และได้กรดอะมิโนอะไร" },
+    back: {
+      rule: "AUG ได้เมไทโอนีน (Met)",
+      keywords: ["AUG", "Met"],
+      example: "การแปลรหัสเริ่มนับโคดอนแรกที่ AUG เสมอ",
+    },
+  },
+  {
+    id: "fc-bio2-stop",
+    title: "รหัสหยุด",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "รหัสหยุด มี 3 โคดอน อะไรบ้าง" },
+    back: {
+      rule: "UAA, UAG, UGA",
+      keywords: ["UAA", "UAG", "UGA"],
+      example: "พอไรโบโซมเจอ UGA จะปล่อยสายโปรตีนออกมา",
+    },
+  },
+  {
+    id: "fc-bio2-transcription",
+    title: "ทรานสคริปชัน",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "ทรานสคริปชัน เกิดที่ไหน ได้อะไร" },
+    back: {
+      rule: "ถอดรหัส DNA เป็น mRNA เกิดในนิวเคลียส",
+      keywords: ["นิวเคลียส", "DNA → mRNA"],
+      example: "DNA สายแม่แบบ 3′-TAC-5′ ถอดได้ mRNA 5′-AUG-3′",
+    },
+  },
+  {
+    id: "fc-bio2-translation",
+    title: "ทรานสเลชัน",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "ทรานสเลชัน เกิดที่ไหน ได้อะไร" },
+    back: {
+      rule: "แปลรหัส mRNA เป็นสายเพปไทด์ เกิดที่ไรโบโซม",
+      keywords: ["ไรโบโซม", "mRNA → โปรตีน"],
+      example: "mRNA 4 โคดอน → กรดอะมิโน 3 ตัว + รหัสหยุด 1 โคดอน",
+    },
+  },
+  {
+    id: "fc-bio2-peptide",
+    title: "พันธะเพปไทด์",
+    category: "RNA & แปลรหัส",
+    front: { prompt: "พันธะเพปไทด์ เกิดระหว่างอะไร" },
+    back: {
+      rule: "หมู่คาร์บอกซิลของกรดอะมิโนตัวก่อน + หมู่อะมิโนของตัวถัดไป เร่งโดย rRNA",
+      keywords: ["คาร์บอกซิล", "หมู่อะมิโน"],
+      example: "กรดอะมิโน 3 ตัวต่อกันด้วยพันธะเพปไทด์ 2 พันธะ",
+    },
+  },
+  {
+    id: "fc-bio2-mutation",
+    title: "มิวเทชัน",
+    category: "มิวเทชัน",
+    front: { prompt: "มิวเทชัน คืออะไร" },
+    back: {
+      rule: "การเปลี่ยนแปลงลำดับเบสหรือโครงสร้างของโครโมโซม",
+      keywords: ["ระดับยีน", "ระดับโครโมโซม"],
+      example: "เบสเปลี่ยน 1 ตัวในยีน ก็ถือเป็นมิวเทชันระดับยีน",
+    },
+  },
+  {
+    id: "fc-bio2-frameshift",
+    title: "Frameshift",
+    category: "มิวเทชัน",
+    front: { prompt: "Frameshift เกิดขึ้นได้อย่างไร" },
+    back: {
+      rule: "การเพิ่มหรือขาดนิวคลีโอไทด์ ทำให้อ่านรหัสเลื่อนตั้งแต่จุดนั้น",
+      keywords: ["เพิ่มเบส", "ขาดเบส", "อ่านเลื่อน"],
+      example: "เพิ่ม A 1 ตัวหลัง AUG ทำให้ทุกโคดอนหลังจากนั้นเปลี่ยนไป",
+    },
+  },
+  {
+    id: "fc-bio2-point-types",
+    title: "Silent / Missense / Nonsense",
+    category: "มิวเทชัน",
+    front: { prompt: "แทนที่เบส 1 ตัว แล้วเกิดอะไรได้บ้าง" },
+    back: {
+      rule: "Silent = กรดอะมิโนเดิม · Missense = ได้กรดอะมิโนใหม่ · Nonsense = กลายเป็นรหัสหยุด",
+      keywords: ["silent", "missense", "nonsense"],
+      example: "UUU → UUC ยังเป็น Phe (silent) แต่ GGA → UGA กลายเป็นหยุด (nonsense)",
+    },
+  },
+  {
+    id: "fc-bio2-centromere",
+    title: "เซนโทรเมียร์",
+    category: "โครโมโซม",
+    front: { prompt: "เซนโทรเมียร์ อยู่ตรงไหน ทำอะไร" },
+    back: {
+      rule: "รอยคอดที่โครมาทิด 2 แท่งยึดกัน เป็นจุดเกาะของเส้นใยสปินเดิลตอนแบ่งเซลล์",
+      keywords: ["รอยคอด", "สปินเดิล"],
+      example: "โครโมโซมที่มีเซนโทรเมียร์กลางพอดี เรียกว่าเมทาเซนทริก",
+    },
+  },
+  {
+    id: "fc-bio2-telomere",
+    title: "เทโลเมียร์",
+    category: "โครโมโซม",
+    front: { prompt: "เทโลเมียร์ อยู่ตรงไหน ทำอะไร" },
+    back: {
+      rule: "ปลายโครโมโซม ป้องกันปลาย DNA ไม่ให้สึกหรอหรือเชื่อมติดกัน",
+      keywords: ["ปลายโครโมโซม", "ป้องกันการสึกหรอ"],
+      example: "เทโลเมียร์สั้นลงเมื่อเซลล์แบ่งตัวหลายครั้ง",
+    },
+  },
+  {
+    id: "fc-bio2-arms",
+    title: "แขนสั้น p / แขนยาว q",
+    category: "โครโมโซม",
+    front: { prompt: "แขน p กับแขน q ต่างกันตรงไหน" },
+    back: {
+      rule: "แขนเหนือเซนโทรเมียร์ = p (สั้น) · ใต้เซนโทรเมียร์ = q (ยาว)",
+      keywords: ["p", "q", "5p−"],
+      example: "คริดูชาต์คือแขนสั้นของคู่ที่ 5 ขาด จึงเขียนว่า 5p−",
+    },
+  },
+  {
+    id: "fc-bio2-read-sequence",
+    title: "อ่านโจทย์ลำดับเบส",
+    category: "มิวเทชัน",
+    front: { prompt: "เจอโจทย์ลำดับเบสก่อน–หลัง ให้ดูอะไรก่อน" },
+    back: {
+      rule: "ดูว่าเปลี่ยนเบสกี่ตัว ถ้า 1 ตัวให้เทียบกรดอะมิโน ถ้าเพิ่ม/ขาดไม่ครบ 3 ตัวคือ frameshift",
+      keywords: ["แทนที่", "เพิ่ม/ขาด", "เทียบ codon"],
+      example: "AUG UUU GGG UAA → AUG UUC GGG UAA เปลี่ยน 1 เบส แต่ aa เดิม = silent",
+      examTip: "อ่านเป็นกลุ่มละ 3 เบสจาก AUG เสมอ อย่าอ่านทีละเบส",
+    },
+  },
+];

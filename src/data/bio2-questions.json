@@ -1,0 +1,2111 @@
+{
+  "version": 1,
+  "title": {
+    "th": "ชีววิทยา 2 บทที่ 1 · ชุดติวเก็บคะแนน",
+    "en": "Biology 2 Ch.1 practice set"
+  },
+  "description": "รวม 77 ข้อตามแนวข้อสอบเก็บคะแนน บทที่ 1 สารพันธุกรรม โครโมโซม DNA การแปลรหัส และมิวเทชัน",
+  "recommendedMinutes": 30,
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "prompt": "การจัดเรียงคาริโอไทป์ (karyotype) ทำอย่างไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "เรียงคู่โครโมโซมจากขนาดใหญ่ไปเล็ก แล้วแยกคู่เพศไว้ท้ายสุด"
+        },
+        {
+          "key": "B",
+          "text": "เรียงตามจำนวนยีนจากมากไปน้อย"
+        },
+        {
+          "key": "C",
+          "text": "เรียงเฉพาะโครโมโซมที่ผิดปกติไว้ข้างหน้า"
+        },
+        {
+          "key": "D",
+          "text": "เรียงตามตัวอักษร A ถึง Z"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "คาริโอไทป์เรียงคู่โฮโมโลกัส 1–22 ตามขนาดและตำแหน่งเซนโทรเมียร์ แล้วจึงคู่เพศ (XX/XY)",
+      "points": 1,
+      "sortOrder": 1
+    },
+    {
+      "prompt": "เซลล์ร่างกายมนุษย์มีโครโมโซมกี่คู่",
+      "options": [
+        {
+          "key": "A",
+          "text": "23 คู่"
+        },
+        {
+          "key": "B",
+          "text": "22 คู่"
+        },
+        {
+          "key": "C",
+          "text": "24 คู่"
+        },
+        {
+          "key": "D",
+          "text": "46 คู่"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "23 คู่ = 46 แท่ง (22 คู่ออโทโซม + 1 คู่โครโมโซมเพศ)",
+      "points": 1,
+      "sortOrder": 2
+    },
+    {
+      "prompt": "คาริโอไทป์ 46, XY เป็นของเพศใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "เพศชาย"
+        },
+        {
+          "key": "B",
+          "text": "เพศหญิง"
+        },
+        {
+          "key": "C",
+          "text": "ผู้ป่วยดาวน์ซินโดรม"
+        },
+        {
+          "key": "D",
+          "text": "ผู้ป่วยคริดูชาต์"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "XY = ชาย, XX = หญิง",
+      "points": 1,
+      "sortOrder": 3
+    },
+    {
+      "prompt": "โครโมโซมที่มีเซนโทรเมียร์อยู่กลางพอดี เรียกว่าแบบใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "เทโลเซนทริก"
+        },
+        {
+          "key": "B",
+          "text": "เมทาเซนทริก"
+        },
+        {
+          "key": "C",
+          "text": "อะโครเซนทริก"
+        },
+        {
+          "key": "D",
+          "text": "ซับเมทาเซนทริก"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "เมทาเซนทริก = เซนโทรเมียร์กลาง, อะโครเซนทริก = ใกล้ปลาย, เทโลเซนทริก = ที่ปลาย",
+      "points": 1,
+      "sortOrder": 4
+    },
+    {
+      "prompt": "โรคที่เกิดจากโครโมโซมคู่ที่ 5 แขนสั้นขาดหาย คือโรคใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "กลุ่มอาการเทอร์เนอร์"
+        },
+        {
+          "key": "B",
+          "text": "กลุ่มอาการคริดูชาต์"
+        },
+        {
+          "key": "C",
+          "text": "กลุ่มอาการไคลน์เฟลเตอร์"
+        },
+        {
+          "key": "D",
+          "text": "กลุ่มอาการดาวน์"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "คริดูชาต์ (Cri-du-chat) เกิดจาก 5p− คือแขนสั้นของโครโมโซมคู่ที่ 5 ขาดหาย",
+      "points": 1,
+      "sortOrder": 5
+    },
+    {
+      "prompt": "อาการเด่นของผู้ป่วยกลุ่มอาการคริดูชาต์ คือข้อใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "เสียงปกติแต่ตัวสูงผิดปกติ"
+        },
+        {
+          "key": "B",
+          "text": "มีโครโมโซม 47 แท่ง"
+        },
+        {
+          "key": "C",
+          "text": "ร้องเสียงแหลมคล้ายแมว"
+        },
+        {
+          "key": "D",
+          "text": "ตัวเตี้ย คอเป็นพังผืด"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "cri du chat แปลว่าร้องเหมือนแมว ผู้ป่วยจึงมีเสียงร้องแหลมคล้ายแมว",
+      "points": 1,
+      "sortOrder": 6
+    },
+    {
+      "prompt": "คริดูชาต์จัดเป็นการกลายพันธุ์ระดับใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "ระดับยีน (แทนที่เบส)"
+        },
+        {
+          "key": "B",
+          "text": "ระดับยีน (เพิ่มเบส)"
+        },
+        {
+          "key": "C",
+          "text": "ไม่ใช่การกลายพันธุ์"
+        },
+        {
+          "key": "D",
+          "text": "ระดับโครโมโซม (ขาดหาย)"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "เป็นการขาดหายของชิ้นโครโมโซม ไม่ใช่การเปลี่ยนลำดับเบส",
+      "points": 1,
+      "sortOrder": 7
+    },
+    {
+      "prompt": "การบรรจุ DNA จนเป็นโครโมโซม เรียงลำดับใดถูกต้อง",
+      "options": [
+        {
+          "key": "A",
+          "text": "โครมาทิน → DNA → นิวคลีโอโซม → โครโมโซม"
+        },
+        {
+          "key": "B",
+          "text": "โครโมโซม → นิวคลีโอโซม → DNA → ฮิสโตน"
+        },
+        {
+          "key": "C",
+          "text": "ฮิสโตน → โครโมโซม → DNA → นิวคลีโอโซม"
+        },
+        {
+          "key": "D",
+          "text": "DNA + ฮิสโตน → นิวคลีโอโซม → โครมาทิน → ห่วงโดเมน → โครโมโซม"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "DNA พันรอบฮิสโตนเป็นนิวคลีโอโซม → ม้วนเป็นเส้นโครมาทิน → จัดเป็นห่วง → ขดแน่นเป็นโครโมโซม",
+      "points": 1,
+      "sortOrder": 8
+    },
+    {
+      "prompt": "นิวคลีโอโซม (nucleosome) คืออะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "เยื่อหุ้มนิวเคลียส"
+        },
+        {
+          "key": "B",
+          "text": "DNA พันรอบฮิสโตน 8 โมเลกุล"
+        },
+        {
+          "key": "C",
+          "text": "โปรตีนพันรอบ RNA"
+        },
+        {
+          "key": "D",
+          "text": "จุดเชื่อมโครมาทิดสองแท่ง"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "ฮิสโตน 8 โมเลกุล (histone octamer) มี DNA พันอยู่ประมาณ 147 คู่เบส",
+      "points": 1,
+      "sortOrder": 9
+    },
+    {
+      "prompt": "โครมาทิด 2 แท่งเชื่อมกันที่ตำแหน่งใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "แขนสั้น"
+        },
+        {
+          "key": "B",
+          "text": "เทโลเมียร์"
+        },
+        {
+          "key": "C",
+          "text": "เซนโทรเมียร์"
+        },
+        {
+          "key": "D",
+          "text": "นิวคลีโอโซม"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "เซนโทรเมียร์เป็นจุดเชื่อมโครมาทิด sisters และเป็นที่เกาะของเส้นใยสปินเดิล",
+      "points": 1,
+      "sortOrder": 10
+    },
+    {
+      "prompt": "การทดลองของกริฟฟิทใช้แบคทีเรียชนิดใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "Streptococcus pneumoniae"
+        },
+        {
+          "key": "B",
+          "text": "Bacillus subtilis"
+        },
+        {
+          "key": "C",
+          "text": "Escherichia coli"
+        },
+        {
+          "key": "D",
+          "text": "Vibrio cholerae"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "ใช้ S. pneumoniae สายพันธุ์ S (มีแคปซูล) และ R (ไม่มีแคปซูล)",
+      "points": 1,
+      "sortOrder": 11
+    },
+    {
+      "prompt": "การฉีดแบบใดทำให้หนูตายในการทดลองของกริฟฟิท",
+      "options": [
+        {
+          "key": "A",
+          "text": "ฉีดน้ำเกลือ"
+        },
+        {
+          "key": "B",
+          "text": "ฉีด R ที่ยังมีชีวิตอย่างเดียว"
+        },
+        {
+          "key": "C",
+          "text": "ฉีด S ที่ตายด้วยความร้อนอย่างเดียว"
+        },
+        {
+          "key": "D",
+          "text": "ฉีด S ที่ตายด้วยความร้อน + R ที่ยังมีชีวิต"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "R รับ DNA จาก S ที่ตายแล้ว เปลี่ยนเป็น S ที่มีแคปซูล หนูจึงตาย",
+      "points": 1,
+      "sortOrder": 12
+    },
+    {
+      "prompt": "กริฟฟิทสรุปว่าอะไรทำให้ R เปลี่ยนเป็น S",
+      "options": [
+        {
+          "key": "A",
+          "text": "มีสารบางอย่างจาก S ถ่ายทอดให้ R (transformation)"
+        },
+        {
+          "key": "B",
+          "text": "หนูสร้างแคปซูลให้แบคทีเรีย"
+        },
+        {
+          "key": "C",
+          "text": "ความร้อนทำให้ R แข็งแรงขึ้น"
+        },
+        {
+          "key": "D",
+          "text": "R กลายพันธุ์เองตามธรรมชาติ"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "เรียกว่า transforming principle ซึ่งต่อมาแอเวอรี่พิสูจน์ว่าเป็น DNA",
+      "points": 1,
+      "sortOrder": 13
+    },
+    {
+      "prompt": "การทดลองของแอเวอรี่และคณะพิสูจน์ว่าสารพันธุกรรมคืออะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "โปรตีน"
+        },
+        {
+          "key": "B",
+          "text": "คาร์โบไฮเดรต"
+        },
+        {
+          "key": "C",
+          "text": "DNA"
+        },
+        {
+          "key": "D",
+          "text": "ไขมัน"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "เมื่อย่อย DNA ด้วย DNase การ transformation หายไป แต่ย่อยโปรตีนแล้วยังเกิด",
+      "points": 1,
+      "sortOrder": 14
+    },
+    {
+      "prompt": "เฮอร์ชีและเชสใช้สารกัมมันตรังสีใดติดตาม DNA ของฟาจ",
+      "options": [
+        {
+          "key": "A",
+          "text": "14C"
+        },
+        {
+          "key": "B",
+          "text": "32P"
+        },
+        {
+          "key": "C",
+          "text": "15N"
+        },
+        {
+          "key": "D",
+          "text": "35S"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "32P ติด DNA (ฟอสฟอรัส) ส่วน 35S ติดโปรตีน (กำมะถัน)",
+      "points": 1,
+      "sortOrder": 15
+    },
+    {
+      "prompt": "DNA สายคู่มีเบส A 30% เบสที่เหลือมีอัตราส่วนเท่าไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "T 30%, G 30%, C 10%"
+        },
+        {
+          "key": "B",
+          "text": "T 30%, G 20%, C 20%"
+        },
+        {
+          "key": "C",
+          "text": "T 40%, G 10%, C 20%"
+        },
+        {
+          "key": "D",
+          "text": "T 20%, G 30%, C 20%"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "A=T=30% รวม 60% เหลือ 40% แบ่ง G=C=20%",
+      "points": 1,
+      "sortOrder": 16
+    },
+    {
+      "prompt": "DNA สายคู่มี G 22% จงหาปริมาณ A",
+      "options": [
+        {
+          "key": "A",
+          "text": "44%"
+        },
+        {
+          "key": "B",
+          "text": "28%"
+        },
+        {
+          "key": "C",
+          "text": "22%"
+        },
+        {
+          "key": "D",
+          "text": "56%"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "G=C=22% รวม 44% เหลือ 56% แบ่ง A=T=28%",
+      "points": 1,
+      "sortOrder": 17
+    },
+    {
+      "prompt": "ความสัมพันธ์ของเบสใน DNA ข้อใดถูกต้อง",
+      "options": [
+        {
+          "key": "A",
+          "text": "A + T = G + C"
+        },
+        {
+          "key": "B",
+          "text": "A + C = 50%"
+        },
+        {
+          "key": "C",
+          "text": "A + G = T + C"
+        },
+        {
+          "key": "D",
+          "text": "G = T"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "พิวรีน (A+G) = ไพริมิดีน (T+C) = 50% ของเบสทั้งหมด",
+      "points": 1,
+      "sortOrder": 18
+    },
+    {
+      "prompt": "DNA มีเบสทั้งหมด 600 เบส และ A = 20% จะมี G กี่เบส",
+      "options": [
+        {
+          "key": "A",
+          "text": "120 เบส"
+        },
+        {
+          "key": "B",
+          "text": "180 เบส"
+        },
+        {
+          "key": "C",
+          "text": "300 เบส"
+        },
+        {
+          "key": "D",
+          "text": "240 เบส"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "G = 30% ของ 600 = 180 เบส",
+      "points": 1,
+      "sortOrder": 19
+    },
+    {
+      "prompt": "คู่เบสใดมีพันธะไฮโดรเจน 3 พันธะ",
+      "options": [
+        {
+          "key": "A",
+          "text": "A–U"
+        },
+        {
+          "key": "B",
+          "text": "G–T"
+        },
+        {
+          "key": "C",
+          "text": "G–C"
+        },
+        {
+          "key": "D",
+          "text": "A–T"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "G≡C มี 3 พันธะ, A=T มี 2 พันธะ",
+      "points": 1,
+      "sortOrder": 20
+    },
+    {
+      "prompt": "การแทนที่คู่เบสแบบใดทำให้เกิดรหัสหยุดก่อนกำหนด",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frameshift mutation"
+        },
+        {
+          "key": "B",
+          "text": "Missense mutation"
+        },
+        {
+          "key": "C",
+          "text": "Silent mutation"
+        },
+        {
+          "key": "D",
+          "text": "Nonsense mutation"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "nonsense = เปลี่ยนเป็น stop codon ทำให้โปรตีนสั้นลง",
+      "points": 1,
+      "sortOrder": 21
+    },
+    {
+      "prompt": "แทนที่เบสแล้วกรดอะมิโนยังเป็นตัวเดิม เรียกว่าอะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "Silent mutation"
+        },
+        {
+          "key": "B",
+          "text": "Missense mutation"
+        },
+        {
+          "key": "C",
+          "text": "Deletion"
+        },
+        {
+          "key": "D",
+          "text": "Nonsense mutation"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "silent = รหัสเปลี่ยนแต่ยังได้กรดอะมิโนตัวเดิม",
+      "points": 1,
+      "sortOrder": 22
+    },
+    {
+      "prompt": "แทนที่เบสแล้วได้กรดอะมิโนตัวใหม่ เรียกว่าอะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nonsense mutation"
+        },
+        {
+          "key": "B",
+          "text": "Silent mutation"
+        },
+        {
+          "key": "C",
+          "text": "Missense mutation"
+        },
+        {
+          "key": "D",
+          "text": "Inversion"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "missense = เปลี่ยนกรดอะมิโนหนึ่งตัว อาจทำให้โปรตีนทำงานผิดปกติ",
+      "points": 1,
+      "sortOrder": 23
+    },
+    {
+      "prompt": "เพิ่มนิวคลีโอไทด์ 1 คู่เข้าไปในยีน ผลที่เกิดขึ้นคืออะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "อ่านรหัสผิดตั้งแต่จุดนั้นเป็นต้นไป (frameshift)"
+        },
+        {
+          "key": "B",
+          "text": "DNA ขาดหายทั้งเส้น"
+        },
+        {
+          "key": "C",
+          "text": "ไม่มีผล เพราะเกินมาแค่ 1 ตัว"
+        },
+        {
+          "key": "D",
+          "text": "เกิดรหัสหยุดทันทีทุกกรณี"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "การเพิ่มหรือขาดนิวคลีโอไทด์ทำให้กรอบการอ่านเลื่อน (frameshift)",
+      "points": 1,
+      "sortOrder": 24
+    },
+    {
+      "prompt": "การขาดหรือเพิ่มนิวคลีโอไทด์ทำให้เกิดการกลายพันธุ์แบบใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "Translocation"
+        },
+        {
+          "key": "B",
+          "text": "Inversion"
+        },
+        {
+          "key": "C",
+          "text": "Silent mutation"
+        },
+        {
+          "key": "D",
+          "text": "Frameshift mutation"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "frameshift = อ่านโคดอนเลื่อนทั้งเส้นตั้งแต่จุดที่เกิด mutation",
+      "points": 1,
+      "sortOrder": 25
+    },
+    {
+      "prompt": "DNA เกลียวคู่กว้างประมาณเท่าไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.2 นาโนเมตร"
+        },
+        {
+          "key": "B",
+          "text": "3.4 นาโนเมตร"
+        },
+        {
+          "key": "C",
+          "text": "2 นาโนเมตร"
+        },
+        {
+          "key": "D",
+          "text": "20 นาโนเมตร"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "เส้นผ่านศูนย์กลางเกลียวคู่ประมาณ 2 nm",
+      "points": 1,
+      "sortOrder": 26
+    },
+    {
+      "prompt": "DNA 1 รอบเกลียวมี 10 คู่เบส คิดเป็นความยาวเท่าไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 นาโนเมตร"
+        },
+        {
+          "key": "B",
+          "text": "3.4 นาโนเมตร"
+        },
+        {
+          "key": "C",
+          "text": "0.34 นาโนเมตร"
+        },
+        {
+          "key": "D",
+          "text": "34 นาโนเมตร"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "1 รอบเกลียว = 10 คู่เบส = 3.4 nm",
+      "points": 1,
+      "sortOrder": 27
+    },
+    {
+      "prompt": "สาย DNA สองสายมีทิศทางอย่างไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "ไม่มีทิศทาง"
+        },
+        {
+          "key": "B",
+          "text": "ขนานทิศเดียวกัน"
+        },
+        {
+          "key": "C",
+          "text": "ตั้งฉากกัน"
+        },
+        {
+          "key": "D",
+          "text": "สวนทางกัน (antiparallel)"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "สายหนึ่ง 5′→3′ อีกสาย 3′→5′ จึงเรียกว่า antiparallel",
+      "points": 1,
+      "sortOrder": 28
+    },
+    {
+      "prompt": "น้ำตาลที่เป็นองค์ประกอบของ DNA คืออะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "กลูโคส"
+        },
+        {
+          "key": "B",
+          "text": "ดีออกซีไรโบส"
+        },
+        {
+          "key": "C",
+          "text": "ไรโบส"
+        },
+        {
+          "key": "D",
+          "text": "ฟรุกโตส"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "DNA มีดีออกซีไรโบส ส่วน RNA มีไรโบส",
+      "points": 1,
+      "sortOrder": 29
+    },
+    {
+      "prompt": "ข้อใดไม่ใช่เบสที่พบใน DNA",
+      "options": [
+        {
+          "key": "A",
+          "text": "ไซโทซีน (C)"
+        },
+        {
+          "key": "B",
+          "text": "ไทมีน (T)"
+        },
+        {
+          "key": "C",
+          "text": "ยูราซิล (U)"
+        },
+        {
+          "key": "D",
+          "text": "อะดีนีน (A)"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "DNA มี A T G C ส่วน U พบใน RNA",
+      "points": 1,
+      "sortOrder": 30
+    },
+    {
+      "prompt": "การจำลอง DNA แบบกึ่งอนุรักษ์ (semiconservative) ให้ผลอย่างไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "โมเลกุลลูกเป็นสายใหม่ทั้งสองสาย"
+        },
+        {
+          "key": "B",
+          "text": "โมเลกุลลูกมีสายเก่า 1 สาย + สายใหม่ 1 สาย"
+        },
+        {
+          "key": "C",
+          "text": "สายเก่าและใหม่สลับกันแบบสุ่ม"
+        },
+        {
+          "key": "D",
+          "text": "โมเลกุลลูกเป็นสายเก่าทั้งสองสาย"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "แต่ละโมเลกุลลูกเก็บสายแม่แบบไว้ 1 สาย และสร้างสายใหม่ 1 สาย",
+      "points": 1,
+      "sortOrder": 31
+    },
+    {
+      "prompt": "การทดลองของ Meselson และ Stahl ใช้ไอโซโทปใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "15N"
+        },
+        {
+          "key": "B",
+          "text": "35S"
+        },
+        {
+          "key": "C",
+          "text": "14C"
+        },
+        {
+          "key": "D",
+          "text": "32P"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "ใช้ 15N (หนัก) กับ 14N (เบา) ติดตามสาย DNA ด้วยการปั่นเหวี่ยง",
+      "points": 1,
+      "sortOrder": 32
+    },
+    {
+      "prompt": "DNA 1 โมเลกุลจำลองตัวเอง 1 รอบ จะได้กี่โมเลกุล และเป็นแบบใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 โมเลกุล"
+        },
+        {
+          "key": "B",
+          "text": "1 โมเลกุล"
+        },
+        {
+          "key": "C",
+          "text": "2 โมเลกุล เป็นแบบผสมทั้งคู่"
+        },
+        {
+          "key": "D",
+          "text": "2 โมเลกุล เป็นสายใหม่ทั้งคู่"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "ได้ 2 โมเลกุล แต่ละโมเลกุลมีสายเก่า 1 + สายใหม่ 1 (hybrid)",
+      "points": 1,
+      "sortOrder": 33
+    },
+    {
+      "prompt": "พันธะฟอสโฟไดเอสเทอร์เกิดระหว่างอะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "เบสสองเบส"
+        },
+        {
+          "key": "B",
+          "text": "น้ำตาลกับน้ำตาล"
+        },
+        {
+          "key": "C",
+          "text": "หมู่ฟอสเฟตกับ OH ที่คาร์บอน 3′ ของน้ำตาลตัวถัดไป"
+        },
+        {
+          "key": "D",
+          "text": "เบสกับน้ำตาล"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "เชื่อมนิวคลีโอไทด์ต่อกันเป็นสาย เป็นพันธะโควาเลนต์ที่แข็งแรง",
+      "points": 1,
+      "sortOrder": 34
+    },
+    {
+      "prompt": "เอนไซม์ใดต่อนิวคลีโอไทด์เข้าสู่สายใหม่ระหว่างการจำลอง DNA",
+      "options": [
+        {
+          "key": "A",
+          "text": "Primase"
+        },
+        {
+          "key": "B",
+          "text": "DNA ligase"
+        },
+        {
+          "key": "C",
+          "text": "Helicase"
+        },
+        {
+          "key": "D",
+          "text": "DNA polymerase"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "DNA polymerase ต่อนิวคลีโอไทด์เข้าสาย ส่วน ligase เชื่อมชิ้นส่วน Okazaki ให้ติดกัน",
+      "points": 1,
+      "sortOrder": 35
+    },
+    {
+      "prompt": "DNA polymerase สังเคราะห์สายใหม่ในทิศทางใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "ไม่มีทิศทาง"
+        },
+        {
+          "key": "B",
+          "text": "3′ ไป 5′"
+        },
+        {
+          "key": "C",
+          "text": "5′ ไป 3′"
+        },
+        {
+          "key": "D",
+          "text": "ทั้งสองทิศพร้อมกัน"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "สังเคราะห์ได้ทิศ 5′→3′ เท่านั้น สาย lagging จึงต้องสร้างเป็นชิ้นสั้น",
+      "points": 1,
+      "sortOrder": 36
+    },
+    {
+      "prompt": "โคดอน AUG กำหนดกรดอะมิโนใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "ฟีนิลอะลานีน (Phe)"
+        },
+        {
+          "key": "B",
+          "text": "ไลซีน (Lys)"
+        },
+        {
+          "key": "C",
+          "text": "โพรลีน (Pro)"
+        },
+        {
+          "key": "D",
+          "text": "เมไทโอนีน (Met)"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "AUG = Met และยังเป็นรหัสเริ่มต้น (start codon)",
+      "points": 1,
+      "sortOrder": 37
+    },
+    {
+      "prompt": "โคดอน UUU กำหนดกรดอะมิโนใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "ลิวซีน (Leu)"
+        },
+        {
+          "key": "B",
+          "text": "ซีรีน (Ser)"
+        },
+        {
+          "key": "C",
+          "text": "ฟีนิลอะลานีน (Phe)"
+        },
+        {
+          "key": "D",
+          "text": "ไทโรซีน (Tyr)"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "UUU และ UUC = Phe",
+      "points": 1,
+      "sortOrder": 38
+    },
+    {
+      "prompt": "โคดอน CCC กำหนดกรดอะมิโนใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "โพรลีน (Pro)"
+        },
+        {
+          "key": "B",
+          "text": "อาร์จินีน (Arg)"
+        },
+        {
+          "key": "C",
+          "text": "อะลานีน (Ala)"
+        },
+        {
+          "key": "D",
+          "text": "กลูตามีน (Gln)"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "CCU CCC CCA CCG = Pro",
+      "points": 1,
+      "sortOrder": 39
+    },
+    {
+      "prompt": "mRNA 5′-AUG UUU UAA-3′ แปลได้กรดอะมิโนกี่ตัว",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 ตัว"
+        },
+        {
+          "key": "B",
+          "text": "0 ตัว"
+        },
+        {
+          "key": "C",
+          "text": "2 ตัว"
+        },
+        {
+          "key": "D",
+          "text": "1 ตัว"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "AUG = Met, UUU = Phe, UAA = หยุด จึงได้ 2 ตัว",
+      "points": 1,
+      "sortOrder": 40
+    },
+    {
+      "prompt": "รหัสหยุด (stop codon) มีอะไรบ้าง",
+      "options": [
+        {
+          "key": "A",
+          "text": "UGA UGG UUU"
+        },
+        {
+          "key": "B",
+          "text": "AAA CCC GGG"
+        },
+        {
+          "key": "C",
+          "text": "AUG UAA UAG"
+        },
+        {
+          "key": "D",
+          "text": "UAA UAG UGA"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "มี 3 รหัส คือ UAA, UAG, UGA ไม่มี tRNA มารับ จึงสิ้นสุดการแปลรหัส",
+      "points": 1,
+      "sortOrder": 41
+    },
+    {
+      "prompt": "การแปลรหัสเริ่มต้นที่โคดอนใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "UUU"
+        },
+        {
+          "key": "B",
+          "text": "AUG"
+        },
+        {
+          "key": "C",
+          "text": "UAA"
+        },
+        {
+          "key": "D",
+          "text": "CCC"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "เริ่มที่ AUG (Met) บน mRNA",
+      "points": 1,
+      "sortOrder": 42
+    },
+    {
+      "prompt": "พันธะเพปไทด์เชื่อมระหว่างอะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "เบส A กับ T"
+        },
+        {
+          "key": "B",
+          "text": "หมู่คาร์บอกซิลของกรดอะมิโนตัวก่อน กับหมู่อะมิโนของตัวถัดไป"
+        },
+        {
+          "key": "C",
+          "text": "ไรโบโซมกับ mRNA"
+        },
+        {
+          "key": "D",
+          "text": "หมู่ฟอสเฟตกับน้ำตาล"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "พันธะเพปไทด์เกิดระหว่างกรดอะมิโนสองตัวที่อยู่ติดกัน",
+      "points": 1,
+      "sortOrder": 43
+    },
+    {
+      "prompt": "องค์ประกอบใดในไรโบโซมเร่งการสร้างพันธะเพปไทด์",
+      "options": [
+        {
+          "key": "A",
+          "text": "DNA"
+        },
+        {
+          "key": "B",
+          "text": "mRNA"
+        },
+        {
+          "key": "C",
+          "text": "tRNA"
+        },
+        {
+          "key": "D",
+          "text": "rRNA"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "rRNA ทำหน้าที่เป็นเอนไซม์ (ribozyme) เร่งการเกิดพันธะเพปไทด์",
+      "points": 1,
+      "sortOrder": 44
+    },
+    {
+      "prompt": "tRNA จับคู่กับ mRNA ด้วยส่วนใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "ฟอสเฟตกับเบส"
+        },
+        {
+          "key": "B",
+          "text": "เบสกับน้ำตาล"
+        },
+        {
+          "key": "C",
+          "text": "แอนติโคดอนกับโคดอน"
+        },
+        {
+          "key": "D",
+          "text": "ฮิสโตนกับ DNA"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "แอนติโคดอนของ tRNA เป็นคู่สมกับโคดอนของ mRNA",
+      "points": 1,
+      "sortOrder": 45
+    },
+    {
+      "prompt": "RNA มีกี่ชนิด",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 ชนิด: mRNA, tRNA, rRNA"
+        },
+        {
+          "key": "B",
+          "text": "2 ชนิด: mRNA, tRNA"
+        },
+        {
+          "key": "C",
+          "text": "1 ชนิด: mRNA"
+        },
+        {
+          "key": "D",
+          "text": "4 ชนิด: A, U, G, C"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "RNA 3 ชนิดหลัก คือ messenger, transfer และ ribosomal RNA",
+      "points": 1,
+      "sortOrder": 46
+    },
+    {
+      "prompt": "tRNA ทำหน้าที่อะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "เป็นองค์ประกอบของไรโบโซม"
+        },
+        {
+          "key": "B",
+          "text": "เก็บข้อมูลพันธุกรรมในนิวเคลียส"
+        },
+        {
+          "key": "C",
+          "text": "พากรดอะมิโนเข้าสู่ไรโบโซมตามรหัส"
+        },
+        {
+          "key": "D",
+          "text": "เป็นแม่แบบสร้างโปรตีน"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "tRNA มีแอนติโคดอนจับโคดอน และพากรดอะมิโนที่ตรงกันมาสร้างสายเพปไทด์",
+      "points": 1,
+      "sortOrder": 47
+    },
+    {
+      "prompt": "ข้อใดไม่ใช่องค์ประกอบของนิวคลีโอไทด์ RNA",
+      "options": [
+        {
+          "key": "A",
+          "text": "หมู่ฟอสเฟต"
+        },
+        {
+          "key": "B",
+          "text": "กวานีน (G)"
+        },
+        {
+          "key": "C",
+          "text": "ไทมีน (T)"
+        },
+        {
+          "key": "D",
+          "text": "ไรโบส"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "RNA ใช้ยูราซิล (U) แทนไทมีน (T)",
+      "points": 1,
+      "sortOrder": 48
+    },
+    {
+      "prompt": "mRNA 5′-AUG UAC-3′ สาย DNA แม่แบบคือข้อใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "3′-TAC ATG-5′"
+        },
+        {
+          "key": "B",
+          "text": "5′-AUG UAC-3′"
+        },
+        {
+          "key": "C",
+          "text": "3′-AUG UAC-5′"
+        },
+        {
+          "key": "D",
+          "text": "5′-TAC ATG-3′"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "ใช้เบสคู่สมแบบ DNA (A↔T, U↔A, G↔C) และกลับทิศ 5′/3′",
+      "points": 1,
+      "sortOrder": 49
+    },
+    {
+      "prompt": "DNA สายที่มีลำดับเหมือน mRNA (แต่ใช้ T แทน U) เรียกว่าอะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "สาย lagging"
+        },
+        {
+          "key": "B",
+          "text": "ชิ้นส่วน Okazaki"
+        },
+        {
+          "key": "C",
+          "text": "สายแม่แบบ"
+        },
+        {
+          "key": "D",
+          "text": "สาย coding (สายไม่เป็นแม่แบบ)"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "สาย coding มีลำดับเหมือน mRNA เปลี่ยน U เป็น T",
+      "points": 1,
+      "sortOrder": 50
+    },
+    {
+      "prompt": "DNA สายแม่แบบ 3′-TAC ATG-5′ จะได้ mRNA ใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "5′-TAC ATG-3′"
+        },
+        {
+          "key": "B",
+          "text": "5′-ATG TAC-3′"
+        },
+        {
+          "key": "C",
+          "text": "5′-AUG UAC-3′"
+        },
+        {
+          "key": "D",
+          "text": "5′-UAC GUA-3′"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "T→A, A→U, C→G, A→U, T→A, G→C ได้ AUG UAC",
+      "points": 1,
+      "sortOrder": 51
+    },
+    {
+      "prompt": "ข้อใดไม่ใช่การกลายพันธุ์ระดับโครโมโซม",
+      "options": [
+        {
+          "key": "A",
+          "text": "การกลับด้าน (inversion)"
+        },
+        {
+          "key": "B",
+          "text": "การย้ายที่ (translocation)"
+        },
+        {
+          "key": "C",
+          "text": "การขาดหาย (deletion)"
+        },
+        {
+          "key": "D",
+          "text": "การแทนที่คู่เบส"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "การแทนที่คู่เบสเป็นการกลายพันธุ์ระดับยีน (point mutation)",
+      "points": 1,
+      "sortOrder": 52
+    },
+    {
+      "prompt": "การกลับด้านของชิ้นโครโมโซม เรียกว่าอะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "Translocation"
+        },
+        {
+          "key": "B",
+          "text": "Duplication"
+        },
+        {
+          "key": "C",
+          "text": "Inversion"
+        },
+        {
+          "key": "D",
+          "text": "Deletion"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "inversion = ชิ้นโครโมโซมหลุดแล้วกลับไปติดในทิศทางกลับกัน",
+      "points": 1,
+      "sortOrder": 53
+    },
+    {
+      "prompt": "คริดูชาต์เกิดจากการกลายพันธุ์แบบใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deletion (ขาดหาย)"
+        },
+        {
+          "key": "B",
+          "text": "Inversion (กลับด้าน)"
+        },
+        {
+          "key": "C",
+          "text": "Duplication (ซ้ำ)"
+        },
+        {
+          "key": "D",
+          "text": "Substitution (แทนที่)"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "แขนสั้นของโครโมโซม 5 ขาดหายไป (5p−)",
+      "points": 1,
+      "sortOrder": 54
+    },
+    {
+      "prompt": "DNA สายแม่แบบ 3′-TAC TTG GGG-5′ จะถอดรหัสได้ mRNA ลำดับใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "5′-ATG AAG GGG-3′"
+        },
+        {
+          "key": "B",
+          "text": "5′-AUG TTG GGG-3′"
+        },
+        {
+          "key": "C",
+          "text": "5′-AUG AAC CCC-3′"
+        },
+        {
+          "key": "D",
+          "text": "5′-UAC UUG GGG-3′"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "ใช้เบสคู่สม DNA→RNA: T→A, A→U, C→G, G→C แล้วเขียนทิศ 5′→3′ ได้ AUG AAC CCC",
+      "points": 1,
+      "sortOrder": 55
+    },
+    {
+      "prompt": "จากภาพ หมายเลข ① ชี้ส่วนใดของโครโมโซม",
+      "options": [
+        {
+          "key": "A",
+          "text": "เทโลเมียร์"
+        },
+        {
+          "key": "B",
+          "text": "แขนสั้น (p)"
+        },
+        {
+          "key": "C",
+          "text": "เซนโทรเมียร์"
+        },
+        {
+          "key": "D",
+          "text": "โครมาทิด"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "① คือเซนโทรเมียร์ บริเวณที่โครมาทิดสองแท่งยึดติดกัน และเป็นจุดเกาะของเส้นใยสปินเดิล",
+      "points": 1,
+      "sortOrder": 56,
+      "imageKey": "public/quiz-figs/chrom.svg"
+    },
+    {
+      "prompt": "จากภาพ หมายเลข ② ชี้ส่วนใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "เทโลเมียร์ (ปลายโครโมโซม)"
+        },
+        {
+          "key": "B",
+          "text": "นิวคลีโอโซม"
+        },
+        {
+          "key": "C",
+          "text": "เซนโทรเมียร์"
+        },
+        {
+          "key": "D",
+          "text": "แขนยาว (q)"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "② คือเทโลเมียร์ ปลายโครโมโซม ช่วยป้องกันปลาย DNA ไม่ให้สึกหรอหรือเชื่อมติดกัน",
+      "points": 1,
+      "sortOrder": 57,
+      "imageKey": "public/quiz-figs/chrom.svg"
+    },
+    {
+      "prompt": "จากภาพ หมายเลข ③ คือแขนข้างใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "แขนยาว (q)"
+        },
+        {
+          "key": "B",
+          "text": "แขนข้างเคียง"
+        },
+        {
+          "key": "C",
+          "text": "แขนสั้น (p)"
+        },
+        {
+          "key": "D",
+          "text": "แขนส่วนกลาง"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "③ อยู่เหนือเซนโทรเมียร์ เรียกว่าแขนสั้น (p arm) ส่วน④ ใต้เซนโทรเมียร์คือแขนยาว (q arm)",
+      "points": 1,
+      "sortOrder": 58,
+      "imageKey": "public/quiz-figs/chrom.svg"
+    },
+    {
+      "prompt": "จากภาพ หมายเลข ④ คือแขนข้างใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "แขนยาว (q)"
+        },
+        {
+          "key": "B",
+          "text": "เทโลเมียร์"
+        },
+        {
+          "key": "C",
+          "text": "แขนสั้น (p)"
+        },
+        {
+          "key": "D",
+          "text": "เซนโทรเมียร์"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "④ อยู่ใต้เซนโทรเมียร์ เรียกว่าแขนยาว (q arm)",
+      "points": 1,
+      "sortOrder": 59,
+      "imageKey": "public/quiz-figs/chrom.svg"
+    },
+    {
+      "prompt": "จากภาพ หมายเลข ⑤ ชี้โครงสร้างใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "เซนโทรเมียร์"
+        },
+        {
+          "key": "B",
+          "text": "นิวคลีโอโซม"
+        },
+        {
+          "key": "C",
+          "text": "โครมาทิด 1 ใน 2 แท่ง"
+        },
+        {
+          "key": "D",
+          "text": "เทโลเมียร์"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "⑤ คือโครมาทิด โครโมโซมหนึ่งแท่งก่อนแบ่งเซลล์ประกอบด้วย 2 โครมาทิดที่เหมือนกัน",
+      "points": 1,
+      "sortOrder": 60,
+      "imageKey": "public/quiz-figs/chrom.svg"
+    },
+    {
+      "prompt": "ถ้าแขนสั้น (③) ของโครโมโซมคู่ที่ 5 ขาดหายไป จะเกิดกลุ่มอาการใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "คริดูชาต์"
+        },
+        {
+          "key": "B",
+          "text": "เทอร์เนอร์"
+        },
+        {
+          "key": "C",
+          "text": "ดาวน์ซินโดรม"
+        },
+        {
+          "key": "D",
+          "text": "ไคลน์เฟลเตอร์"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "5p− = แขนสั้นของโครโมโซมคู่ที่ 5 ขาด → กลุ่มอาการคริดูชาต์ (Cri-du-chat)",
+      "points": 1,
+      "sortOrder": 61,
+      "imageKey": "public/quiz-figs/chrom.svg"
+    },
+    {
+      "prompt": "จากภาพ คู่ที่ 5 (กรอบสีแดง) มีความผิดปกติอย่างไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "แขนยาวขาดหาย"
+        },
+        {
+          "key": "B",
+          "text": "โครโมโซมย้ายที่ทั้งแท่ง"
+        },
+        {
+          "key": "C",
+          "text": "แขนสั้นขาดหาย (5p−)"
+        },
+        {
+          "key": "D",
+          "text": "มีโครโมโซมเกินมา 1 แท่ง"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "ภาพแสดงคู่ที่ 5 แท่งขวาสั้นกว่าแท่งซ้ายชัดเจน = แขนสั้นขาด (5p−) โรคคริดูชาต์",
+      "points": 1,
+      "sortOrder": 62,
+      "imageKey": "public/quiz-figs/karyo.svg"
+    },
+    {
+      "prompt": "ภาพคาริโอไทป์นี้เรียงคู่โครโมโซมตามเกณฑ์ใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "ลำดับตัวอักษรของชื่อโรค"
+        },
+        {
+          "key": "B",
+          "text": "ความเข้มของสีโครมาทิน"
+        },
+        {
+          "key": "C",
+          "text": "จำนวนยีนจากมากไปน้อย"
+        },
+        {
+          "key": "D",
+          "text": "ขนาดใหญ่ไปเล็ก และตำแหน่งเซนโทรเมียร์"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "คาริโอไทป์เรียงคู่โฮโมโลกัส 1–22 ตามขนาดและตำแหน่งเซนโทรเมียร์ แล้วปิดท้ายด้วยคู่เพศ",
+      "points": 1,
+      "sortOrder": 63,
+      "imageKey": "public/quiz-figs/karyo.svg"
+    },
+    {
+      "prompt": "คู่ที่ 23 ในภาพเป็น XY แสดงว่าเป็นเพศใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "บอกไม่ได้"
+        },
+        {
+          "key": "B",
+          "text": "โครโมโซมผิดปกติ"
+        },
+        {
+          "key": "C",
+          "text": "หญิง"
+        },
+        {
+          "key": "D",
+          "text": "ชาย"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "XY = เพศชาย ส่วน XX = เพศหญิง",
+      "points": 1,
+      "sortOrder": 64,
+      "imageKey": "public/quiz-figs/karyo.svg"
+    },
+    {
+      "prompt": "ถ้าเขียนคาริโอไทป์ว่า 47, +21 ผู้ป่วยเป็นกลุ่มอาการใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "เทอร์เนอร์"
+        },
+        {
+          "key": "B",
+          "text": "คริดูชาต์"
+        },
+        {
+          "key": "C",
+          "text": "ดาวน์ซินโดรม"
+        },
+        {
+          "key": "D",
+          "text": "ไคลน์เฟลเตอร์"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "47,+21 = มีโครโมโซมคู่ที่ 21 เกินมา 1 แท่ง → ดาวน์ซินโดรม",
+      "points": 1,
+      "sortOrder": 65
+    },
+    {
+      "prompt": "จากภาพ หมายเลข ② ชี้โมเลกุลใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "tRNA"
+        },
+        {
+          "key": "B",
+          "text": "mRNA"
+        },
+        {
+          "key": "C",
+          "text": "rRNA"
+        },
+        {
+          "key": "D",
+          "text": "DNA"
+        }
+      ],
+      "answer": {
+        "correctKey": "A"
+      },
+      "explanation": "② คือ tRNA ทำหน้าที่พากรดอะมิโนมาที่ไรโบโซมตามรหัสบน mRNA",
+      "points": 1,
+      "sortOrder": 66,
+      "imageKey": "public/quiz-figs/transl.svg"
+    },
+    {
+      "prompt": "เบส 3 ตัวที่ปลายล่างของ tRNA (เช่น UAC ในภาพ) เรียกว่าอะไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "โคดอน"
+        },
+        {
+          "key": "B",
+          "text": "รหัสเริ่มต้น"
+        },
+        {
+          "key": "C",
+          "text": "แอนติโคดอน"
+        },
+        {
+          "key": "D",
+          "text": "อินทรอน"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "เบส 3 ตัวบน tRNA = แอนติโคดอน จับคู่เบสคู่สมกับโคดอนบน mRNA",
+      "points": 1,
+      "sortOrder": 67,
+      "imageKey": "public/quiz-figs/transl.svg"
+    },
+    {
+      "prompt": "พันธะ ④ ที่เชื่อมกรดอะมิโนสองตัวเข้าด้วยกันคือพันธะใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "พันธะไฮโดรเจน"
+        },
+        {
+          "key": "B",
+          "text": "พันธะเพปไทด์"
+        },
+        {
+          "key": "C",
+          "text": "พันธะไอออนิก"
+        },
+        {
+          "key": "D",
+          "text": "พันธะฟอสโฟไดเอสเทอร์"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "พันธะเพปไทด์เกิดระหว่างหมู่คาร์บอกซิลของกรดอะมิโนตัวก่อนกับหมู่อะมิโนของตัวถัดไป",
+      "points": 1,
+      "sortOrder": 68,
+      "imageKey": "public/quiz-figs/transl.svg"
+    },
+    {
+      "prompt": "ไรโบโซม (③) ใช้ RNA ชนิดใดเร่งการสร้างพันธะเพปไทด์",
+      "options": [
+        {
+          "key": "A",
+          "text": "mRNA"
+        },
+        {
+          "key": "B",
+          "text": "DNA"
+        },
+        {
+          "key": "C",
+          "text": "rRNA"
+        },
+        {
+          "key": "D",
+          "text": "tRNA"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "rRNA เป็นองค์ประกอบของไรโบโซมและทำหน้าที่เร่งปฏิกิริยาสร้างพันธะเพปไทด์",
+      "points": 1,
+      "sortOrder": 69,
+      "imageKey": "public/quiz-figs/transl.svg"
+    },
+    {
+      "prompt": "จากภาพ mRNA มีลำดับ AUG UAC GGC UAA จะได้กรดอะมิโนกี่ตัว (ไม่นับรหัสหยุด)",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 ตัว"
+        },
+        {
+          "key": "B",
+          "text": "2 ตัว"
+        },
+        {
+          "key": "C",
+          "text": "1 ตัว"
+        },
+        {
+          "key": "D",
+          "text": "3 ตัว"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "AUG = Met, UAC = Tyr, GGC = Gly รวม 3 ตัว แล้ว UAA เป็นรหัสหยุดจึงหยุดแปลรหัส",
+      "points": 1,
+      "sortOrder": 70,
+      "imageKey": "public/quiz-figs/transl.svg"
+    },
+    {
+      "prompt": "ทำไม tRNA ตัวแรกในภาพจึงมีแอนติโคดอน UAC",
+      "options": [
+        {
+          "key": "A",
+          "text": "เพราะ AUG เป็นรหัสหยุด"
+        },
+        {
+          "key": "B",
+          "text": "เพราะต้องจับคู่กับโคดอน AUG แบบเบสคู่สม"
+        },
+        {
+          "key": "C",
+          "text": "เพราะ tRNA ทุกตัวมี UAC เหมือนกัน"
+        },
+        {
+          "key": "D",
+          "text": "เพราะไรโบโซมสุ่มลำดับเอง"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "โคดอน AUG จับกับแอนติโคดอน UAC (A↔U, U↔A, G↔C) และ tRNA ตัวนั้นพาเมไทโอนีนมา",
+      "points": 1,
+      "sortOrder": 71,
+      "imageKey": "public/quiz-figs/transl.svg"
+    },
+    {
+      "prompt": "จากภาพ mRNA เปลี่ยน UUU เป็น UUC แต่ยังได้ฟีนิลอะลานีนเหมือนเดิม การกลายพันธุ์นี้เป็นแบบใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "Missense"
+        },
+        {
+          "key": "B",
+          "text": "Frameshift"
+        },
+        {
+          "key": "C",
+          "text": "Silent (ไม่เปลี่ยนกรดอะมิโน)"
+        },
+        {
+          "key": "D",
+          "text": "Nonsense"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "UUU และ UUC ต่างเป็นฟีนิลอะลานีน จึงไม่เปลี่ยนโปรตีน = silent mutation",
+      "points": 1,
+      "sortOrder": 72,
+      "imageKey": "public/quiz-figs/seq-silent.svg"
+    },
+    {
+      "prompt": "จากภาพ mRNA เปลี่ยน UUU เป็น UCU ทำให้ได้ซีรีนแทนฟีนิลอะลานีน เป็นแบบใด",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frameshift"
+        },
+        {
+          "key": "B",
+          "text": "Missense (เปลี่ยนกรดอะมิโน 1 ตัว)"
+        },
+        {
+          "key": "C",
+          "text": "Nonsense"
+        },
+        {
+          "key": "D",
+          "text": "Silent"
+        }
+      ],
+      "answer": {
+        "correctKey": "B"
+      },
+      "explanation": "กรดอะมิโนเปลี่ยนจาก Phe เป็น Ser เพียงตัวเดียว = missense mutation",
+      "points": 1,
+      "sortOrder": 73,
+      "imageKey": "public/quiz-figs/seq-missense.svg"
+    },
+    {
+      "prompt": "จากภาพ GGA เปลี่ยนเป็น UGA เกิดอะไรขึ้น",
+      "options": [
+        {
+          "key": "A",
+          "text": "ยังได้กรดอะมิโนเดิม (silent)"
+        },
+        {
+          "key": "B",
+          "text": "กรอบอ่านเลื่อน (frameshift)"
+        },
+        {
+          "key": "C",
+          "text": "ได้รหัสหยุด โปรตีนสั้นลง (nonsense)"
+        },
+        {
+          "key": "D",
+          "text": "ได้กรดอะมิโนใหม่ 1 ตัว (missense)"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "UGA เป็นรหัสหยุด การแปลรหัสจึงหยุดก่อนกำหนด ได้โปรตีนสั้นลง = nonsense mutation",
+      "points": 1,
+      "sortOrder": 74,
+      "imageKey": "public/quiz-figs/seq-nonsense.svg"
+    },
+    {
+      "prompt": "จากภาพ การเพิ่ม A 1 ตัวหลัง AUG ส่งผลอย่างไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "เปลี่ยนกรดอะมิโนตัวเดียว"
+        },
+        {
+          "key": "B",
+          "text": "โครโมโซมขาดทั้งแขน"
+        },
+        {
+          "key": "C",
+          "text": "ไม่เปลี่ยนกรดอะมิโน"
+        },
+        {
+          "key": "D",
+          "text": "กรอบอ่านเลื่อนทั้งสาย (frameshift)"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "เพิ่มหรือขาดนิวคลีโอไทด์ที่ไม่เป็นจำนวนเต็มของ 3 ทำให้อ่านโคดอนเลื่อนทั้งสาย = frameshift",
+      "points": 1,
+      "sortOrder": 75,
+      "imageKey": "public/quiz-figs/seq-insert.svg"
+    },
+    {
+      "prompt": "จากภาพ การขาด U 1 ตัวหลัง AUG ส่งผลอย่างไร",
+      "options": [
+        {
+          "key": "A",
+          "text": "เกิดโครโมโซมซ้ำ"
+        },
+        {
+          "key": "B",
+          "text": "ได้โปรตีนเหมือนเดิม"
+        },
+        {
+          "key": "C",
+          "text": "กรอบอ่านเลื่อนทั้งสาย (frameshift)"
+        },
+        {
+          "key": "D",
+          "text": "เกิดรหัสหยุดทันทีทุกกรณี"
+        }
+      ],
+      "answer": {
+        "correctKey": "C"
+      },
+      "explanation": "ขาด 1 นิวคลีโอไทด์ทำให้จุดแบ่งโคดอนเลื่อนไปทั้งเส้น = frameshift",
+      "points": 1,
+      "sortOrder": 76,
+      "imageKey": "public/quiz-figs/seq-delete.svg"
+    },
+    {
+      "prompt": "มิวเทชันชนิดใดทำให้โปรตีนสั้นลง เพราะเกิดรหัสหยุดเร็วขึ้น",
+      "options": [
+        {
+          "key": "A",
+          "text": "Missense"
+        },
+        {
+          "key": "B",
+          "text": "Silent"
+        },
+        {
+          "key": "C",
+          "text": "Frameshift"
+        },
+        {
+          "key": "D",
+          "text": "Nonsense"
+        }
+      ],
+      "answer": {
+        "correctKey": "D"
+      },
+      "explanation": "Nonsense = แทนที่เบสแล้วกลายเป็นรหัสหยุด (UAA/UAG/UGA) การแปลรหัสจึงหยุดก่อนกำหนด",
+      "points": 1,
+      "sortOrder": 77
+    }
+  ]
+}

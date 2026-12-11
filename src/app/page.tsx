@@ -240,32 +240,6 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      {/* ชุดติวสำเร็จรูป */}
-      <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24">
-        <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-card p-6 shadow-soft md:p-8">
-          <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-emerald-500 to-sky-500" aria-hidden />
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-col gap-2">
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden /> ชุดติวสำเร็จรูป · เปิดได้ทันที
-              </span>
-              <h2 id="featured-heading" className="text-xl font-bold tracking-tight md:text-2xl">
-                ชีววิทยา 2 บทที่ 1 · 77 ข้อ + แฟลชการ์ด 40 ใบ
-              </h2>
-              <p className="max-w-2xl text-sm text-muted-foreground">
-                สรุปครบ 15 หัวข้อตามแนวข้อสอบเก็บคะแนน พร้อมแผนภาพโครโมโซม การแปลรหัส และโจทย์วิเคราะห์ลำดับเบส
-              </p>
-            </div>
-            <a
-              href="/bio2"
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-soft transition-opacity hover:opacity-90"
-            >
-              เปิดชุดติว Bio 2 <ArrowRight className="h-4 w-4" aria-hidden />
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* วิชาที่มี */}
       {subjects.length > 0 && (
         <section id="subjects" aria-labelledby="subjects-heading" className="flex scroll-mt-24 flex-col gap-5">

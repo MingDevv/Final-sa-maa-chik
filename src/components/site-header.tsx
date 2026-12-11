@@ -7,7 +7,6 @@ import { GraduationCap } from "lucide-react";
 const NAV: { href: string; label: string; external?: boolean }[] = [
   { href: "/", label: "หน้าแรก" },
   { href: "/home", label: "เริ่มเรียน" },
-  { href: "/bio2", label: "ติว Bio 2", external: true },
   { href: "/flashcards", label: "การ์ดจำ" },
   { href: "/review", label: "ทบทวน" },
   { href: "/archive", label: "คลังข้อสอบ" },
@@ -39,9 +38,6 @@ export function SiteHeader() {
               <Link href="#subjects" className="rounded-lg px-3 py-2 text-foreground/75 hover:bg-secondary hover:text-foreground">
                 วิชาที่เปิดติว
               </Link>
-              <a href="/bio2" className="rounded-lg px-3 py-2 font-medium text-primary hover:bg-secondary">
-                ติว Bio 2
-              </a>
             </nav>
             <Link
               href="/home"

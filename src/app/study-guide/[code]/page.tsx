@@ -14,6 +14,7 @@ import {
   ENGLISH_QUESTION_SET_ID,
 } from "@/server/auto-seed-english";
 import { ensureMathRelationsContent, MATH_SUBJECT_CODE, MATH_RELATIONS_SETS } from "@/server/auto-seed-math";
+import { ensureBio2Content, BIO2_SUBJECT_CODE } from "@/server/auto-seed-bio2";
 import { ENGLISH_FUTURE_STUDY_GUIDE_MD } from "@/data/english-future-study-guide";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,9 @@ export default async function StudyGuidePage({
   }
   if (decodedCode === MATH_SUBJECT_CODE) {
     await ensureMathRelationsContent();
+  }
+  if (decodedCode === BIO2_SUBJECT_CODE) {
+    await ensureBio2Content();
   }
 
   let subject = await db.subject.findUnique({

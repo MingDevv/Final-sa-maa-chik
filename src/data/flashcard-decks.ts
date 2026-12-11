@@ -5,6 +5,7 @@ import {
   MATH_RELATIONS_FLASHCARDS,
   MATH_RELATIONS_FLASHCARD_CATEGORIES,
 } from "@/data/math-relations-flashcards";
+import { BIO2_FLASHCARDS, BIO2_FLASHCARD_CATEGORIES } from "@/data/bio2-flashcards";
 import type { FlashcardCategoryOption } from "@/components/flashcards/flashcard-deck";
 
 export type FlashcardDeckConfig = {
@@ -21,6 +22,13 @@ const DECKS: Record<string, FlashcardDeckConfig> = {
     variant: "english",
     topicLabel: "Future Tense",
     tagline: "การ์ดสรุปสูตร & ทริคลับเตรียมสอบ 20 ข้อคาบหน้า ทบทวนจำขึ้นใจ!",
+  },
+  "ว32241": {
+    cards: BIO2_FLASHCARDS,
+    categories: BIO2_FLASHCARD_CATEGORIES,
+    variant: "math",
+    topicLabel: "ชีววิทยา 2 บทที่ 1",
+    tagline: "การ์ดสรุปโครโมโซม DNA การแปลรหัส และมิวเทชัน พลิกทวนก่อนเข้าห้องสอบ!",
   },
   "ค31201": {
     cards: MATH_RELATIONS_FLASHCARDS,

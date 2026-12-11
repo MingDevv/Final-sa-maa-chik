@@ -15,6 +15,7 @@ import {
   ENGLISH_SUBJECT_CODE,
 } from "@/server/auto-seed-english";
 import { ensureMathRelationsContent, MATH_SUBJECT_CODE } from "@/server/auto-seed-math";
+import { ensureBio2Content, BIO2_SUBJECT_CODE } from "@/server/auto-seed-bio2";
 import { getFlashcardDeck } from "@/data/flashcard-decks";
 import { sheetService } from "@/server/factory/sheet-service";
 import { isAdminViewer } from "@/server/factory/viewer";
@@ -36,6 +37,9 @@ export default async function SubjectPage({
   }
   if (decodedCode === MATH_SUBJECT_CODE) {
     await ensureMathRelationsContent();
+  }
+  if (decodedCode === BIO2_SUBJECT_CODE) {
+    await ensureBio2Content();
   }
 
   let subject = await subjectService.getSubjectByCode(decodedCode);

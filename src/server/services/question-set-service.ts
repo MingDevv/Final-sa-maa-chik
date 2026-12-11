@@ -1,4 +1,4 @@
-import { getStorage } from "@/server/storage";
+import { resolveImageUrl } from "@/server/storage/image-url";
 import { localizedToString, type SafeQuestion, type SafeQuestionSet } from "@/lib/types";
 import type { QuestionRow, QuestionSetRow } from "@/server/repositories/question-set-repository";
 import { questionSetRepository } from "@/server/repositories/question-set-repository";
@@ -23,7 +23,7 @@ export const toSafeQuestion = (
     id: q.id,
     type: q.type,
     prompt: q.prompt,
-    imageUrl: q.imageKey ? getStorage().getUrl(q.imageKey) : null,
+    imageUrl: resolveImageUrl(q.imageKey),
     options,
     points: q.points,
     sortOrder: q.sortOrder,

@@ -3,6 +3,7 @@ import { handleApiError, ok } from "@/server/api-helpers";
 import { getSession } from "@/server/session";
 import { startAttemptSchema } from "@/lib/validation";
 import { ensureEnglishContent, ENGLISH_QUESTION_SET_ID } from "@/server/auto-seed-english";
+import { ensureBio2Content, isBio2SetId } from "@/server/auto-seed-bio2";
 
 export async function POST(request: Request) {
   try {
@@ -11,6 +12,9 @@ export async function POST(request: Request) {
 
     if (body.setId === ENGLISH_QUESTION_SET_ID || body.setId.includes("english")) {
       await ensureEnglishContent();
+    }
+    if (isBio2SetId(body.setId)) {
+      await ensureBio2Content();
     }
 
     let attemptId = await attemptService.start({

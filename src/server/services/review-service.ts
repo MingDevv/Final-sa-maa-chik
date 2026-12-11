@@ -1,5 +1,5 @@
+import { resolveImageUrl } from "@/server/storage/image-url";
 import { db } from "@/lib/db";
-import { getStorage } from "@/server/storage";
 import { checkMcqAnswer, checkShortAnswer } from "@/lib/exam/answer-checking";
 import {
   daysUntilExam,
@@ -118,8 +118,7 @@ export const reviewService = {
         },
       },
     });
-    const storage = getStorage();
-    return cards.map((c) => ({
+        return cards.map((c) => ({
       cardId: c.id,
       box: c.box,
       confidentWrong: c.confidentWrong,
@@ -127,7 +126,7 @@ export const reviewService = {
         id: c.question.id,
         type: c.question.type as "MCQ" | "SHORT_ANSWER",
         prompt: c.question.prompt,
-        imageUrl: c.question.imageKey ? storage.getUrl(c.question.imageKey) : null,
+        imageUrl: resolveImageUrl(c.question.imageKey),
         options: (c.question.options as { key: string; text: string }[] | null)?.map((o) => ({
           key: o.key,
           text: o.text,
