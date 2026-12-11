@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GraduationCap } from "lucide-react";
 
-const NAV = [
+const NAV: { href: string; label: string; external?: boolean }[] = [
   { href: "/", label: "หน้าแรก" },
   { href: "/home", label: "เริ่มเรียน" },
+  { href: "/bio2", label: "ติว Bio 2", external: true },
   { href: "/flashcards", label: "การ์ดจำ" },
   { href: "/review", label: "ทบทวน" },
   { href: "/archive", label: "คลังข้อสอบ" },
@@ -74,16 +75,24 @@ export function SiteHeader() {
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
+              const cls = `shrink-0 whitespace-nowrap rounded-lg px-2 py-2 transition-colors sm:px-3 hover:bg-secondary ${
+                active
+                  ? "bg-secondary font-semibold text-primary"
+                  : "text-foreground/75 hover:text-foreground"
+              }`;
+              if (item.external) {
+                return (
+                  <a key={item.href} href={item.href} className={cls}>
+                    {item.label}
+                  </a>
+                );
+              }
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`shrink-0 whitespace-nowrap rounded-lg px-2 py-2 transition-colors sm:px-3 hover:bg-secondary ${
-                    active
-                      ? "bg-secondary font-semibold text-primary"
-                      : "text-foreground/75 hover:text-foreground"
-                  }`}
+                  className={cls}
                 >
                   {item.label}
                 </Link>

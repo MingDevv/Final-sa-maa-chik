@@ -260,3 +260,7 @@ kbd{font-family:ui-monospace,Menlo,monospace; font-size:12px; background:#eef2fa
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important; transition:none !important}
 }
+
+.foot-link{margin-top:6px;font-size:13.5px}
+.foot-link a{color:var(--brand);text-decoration:none}
+.foot-link a:hover{text-decoration:underline}
