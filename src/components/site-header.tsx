@@ -39,6 +39,9 @@ export function SiteHeader() {
               <Link href="#subjects" className="rounded-lg px-3 py-2 text-foreground/75 hover:bg-secondary hover:text-foreground">
                 วิชาที่เปิดติว
               </Link>
+              <a href="/bio2" className="rounded-lg px-3 py-2 font-medium text-primary hover:bg-secondary">
+                ติว Bio 2
+              </a>
             </nav>
             <Link
               href="/home"
