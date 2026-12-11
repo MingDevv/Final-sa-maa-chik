@@ -16,6 +16,7 @@ import {
 import { ensureMathRelationsContent, MATH_SUBJECT_CODE, MATH_RELATIONS_SETS } from "@/server/auto-seed-math";
 import { ensureBio2Content, BIO2_SUBJECT_CODE } from "@/server/auto-seed-bio2";
 import { ENGLISH_FUTURE_STUDY_GUIDE_MD } from "@/data/english-future-study-guide";
+import { isHiddenSubject } from "@/data/hidden-subjects";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +54,7 @@ export default async function StudyGuidePage({
   }
 
   if (!subject) notFound();
+  if (isHiddenSubject(subject.code)) notFound();
 
   // กำหนดเนื้อหาชีตสรุป (ถ้า DB ยังไม่มี ให้ fallback ไปที่ไฟล์ชุดข้อมูลที่แพ็กเกจไว้ทันที)
   let content = subject.studyGuide?.content;

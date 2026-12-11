@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { HIDDEN_SUBJECT_CODES } from "@/data/hidden-subjects";
 import type { Prisma } from "@prisma/client";
 
 /** cast ค่าที่จะเก็บลงคอลัมน์ JSON ให้พิมพ์ถูกต้อง */
@@ -21,7 +22,7 @@ export interface SubjectWithStats {
 export const subjectRepository = {
   async listPublished(): Promise<SubjectWithStats[]> {
     const subjects = await db.subject.findMany({
-      where: { status: "PUBLISHED" },
+      where: { status: "PUBLISHED", code: { notIn: [...HIDDEN_SUBJECT_CODES] } },
       orderBy: { sortOrder: "asc" },
       include: {
         _count: {

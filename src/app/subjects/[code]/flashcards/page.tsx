@@ -9,6 +9,7 @@ import { subjectService } from "@/server/services/subject-service";
 import { db } from "@/lib/db";
 import { localizedToString } from "@/lib/types";
 import { getFlashcardDeck } from "@/data/flashcard-decks";
+import { isHiddenSubject } from "@/data/hidden-subjects";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,8 @@ export async function generateMetadata({ params }: FlashcardPageProps) {
 export default async function FlashcardsPage({ params }: FlashcardPageProps) {
   const { code } = await params;
   const decodedCode = decodeURIComponent(code);
+
+  if (isHiddenSubject(decodedCode)) notFound();
 
   // Fetch subject from DB or fallback
   let subject: {

@@ -17,6 +17,7 @@ import { ensureMathRelationsContent, isMathRelationsSetId } from "@/server/auto-
 import { ensureBio2Content, isBio2SetId } from "@/server/auto-seed-bio2";
 import { ENGLISH_FUTURE_QUESTIONS_DATA } from "@/data/english-future-questions";
 import { ENGLISH_FUTURE_STUDY_GUIDE_MD } from "@/data/english-future-study-guide";
+import { isHiddenSubject } from "@/data/hidden-subjects";
 import type { SafeQuestionSet } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -84,6 +85,7 @@ export default async function QuizPage({
   }
 
   if (!set) notFound();
+  if (isHiddenSubject(set.subjectCode)) notFound();
 
   // โหมดฝึกซ้ำ: ตรวจสิทธิ์เจ้าของและจำกัดเฉพาะข้อใน RetrySession (ข้อที่ผิด/ข้ามจาก attempt ต้นทาง)
   let retryQuestionIds: string[] | null = null;

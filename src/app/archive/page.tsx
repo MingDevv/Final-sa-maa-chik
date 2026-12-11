@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BackButton } from "@/components/back-button";
 import { db } from "@/lib/db";
 import { localizedToString } from "@/lib/types";
+import { HIDDEN_SUBJECT_CODES } from "@/data/hidden-subjects";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "คลังข้อสอบที่ผ่านมา" };
@@ -18,7 +19,7 @@ export default async function ArchivePage() {
       include: { _count: { select: { questionSets: true } } },
     }),
     db.subject.findMany({
-      where: { status: "ARCHIVED" },
+      where: { status: "ARCHIVED", code: { notIn: [...HIDDEN_SUBJECT_CODES] } },
       orderBy: { sortOrder: "asc" },
       include: { _count: { select: { questionSets: true } } },
     }),

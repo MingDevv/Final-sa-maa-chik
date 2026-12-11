@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { handleApiError, ok } from "@/server/api-helpers";
 import { localizedToString } from "@/lib/types";
+import { HIDDEN_SUBJECT_CODES } from "@/data/hidden-subjects";
 
 /** GET /api/archive — รอบสอบที่ ARCHIVED พร้อมวิชาและชุดข้อสอบของแต่ละรอบ */
 export async function GET() {
@@ -13,7 +14,7 @@ export async function GET() {
       },
     });
     const subjects = await db.subject.findMany({
-      where: { status: "ARCHIVED" },
+      where: { status: "ARCHIVED", code: { notIn: [...HIDDEN_SUBJECT_CODES] } },
       orderBy: { sortOrder: "asc" },
       include: { _count: { select: { questionSets: true } } },
     });

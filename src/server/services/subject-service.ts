@@ -1,4 +1,5 @@
 import { localizedToString, type LocalizedText } from "@/lib/types";
+import { isHiddenSubject } from "@/data/hidden-subjects";
 import type { SubjectWithStats } from "@/server/repositories/subject-repository";
 import {
   subjectRepository,
@@ -72,6 +73,7 @@ export const subjectService = {
   async getSubjectByCode(code: string) {
     const subject = await subjectRepository.findByCode(code);
     if (!subject || (subject.status !== "PUBLISHED" && subject.status !== "ARCHIVED")) return null;
+    if (isHiddenSubject(subject.code)) return null;
     const topics = subject.topics
       .filter((t) => t.status === "PUBLISHED")
       .map(toTopicDto);
