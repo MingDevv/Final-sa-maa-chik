@@ -1,5 +1,6 @@
 
 <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="การแปลรหัสที่ไรโบโซม">
+  <rect x="0" y="0" width="100%" height="100%" fill="#ffffff"/>
   <ellipse cx="225" cy="150" rx="118" ry="60" fill="#c7d2fe" opacity=".7"/>
   <ellipse cx="225" cy="196" rx="124" ry="26" fill="#a5b4fc" opacity=".9"/>
 
