@@ -1,0 +1,4417 @@
+{
+  "meta": {
+    "title": "Unit Test 1 · English",
+    "subtitle": "Vocabulary · Writing · Reading",
+    "exam": "Unit Test 1st",
+    "sourceNotes": [
+      "แนวข้อสอบและจำนวนข้อจากแผ่นแนวข้อสอบของครู (ภาพที่แนบ)",
+      "หลักไวยากรณ์และแบบฝึกหัด 3.1 จากชีท Sentences บทที่ 3",
+      "คลังคำศัพท์ 85 คำจาก Unit 6+U7 Reading 1",
+      "บทอ่าน Unseen Reading ในเว็บเป็นบทอ่านฝึกที่เขียนขึ้นใหม่ ไม่ใช่ข้อสอบจริงในห้อง"
+    ],
+    "practiceCounts": {
+      "vocab": [
+        10,
+        20,
+        30,
+        "all"
+      ],
+      "sentences": [
+        10,
+        15,
+        20,
+        "all"
+      ],
+      "connectors": [
+        10,
+        15,
+        "all"
+      ],
+      "reading": [
+        5,
+        10,
+        "all"
+      ]
+    },
+    "counts": {
+      "questions": 117,
+      "flashcards": 105,
+      "matchPairs": 105,
+      "vocabCards": 85,
+      "writingCards": 20,
+      "passages": 3
+    }
+  },
+  "topics": [
+    {
+      "id": "vocab",
+      "th": "Vocabulary",
+      "en": "Text Completion",
+      "realCount": 20,
+      "bankCount": 44,
+      "color": "#3d5ccc",
+      "blurb": "คำศัพท์ U6+U7 Reading 1 · เติมคำในบริบท"
+    },
+    {
+      "id": "sentences",
+      "th": "Sentence Types",
+      "en": "Writing Skill",
+      "realCount": null,
+      "bankCount": 34,
+      "color": "#7a4bd6",
+      "blurb": "Simple · Compound · Complex · Compound-Complex"
+    },
+    {
+      "id": "connectors",
+      "th": "Connectors",
+      "en": "Writing Skill",
+      "realCount": null,
+      "bankCount": 24,
+      "color": "#0d8f7b",
+      "blurb": "Although · so · because · otherwise"
+    },
+    {
+      "id": "reading",
+      "th": "Unseen Reading",
+      "en": "Reading Skill",
+      "realCount": 5,
+      "bankCount": 15,
+      "color": "#c47a12",
+      "blurb": "บทอ่านใหม่ 3 เรื่อง · เรื่องละ 5 ข้อ"
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper1",
+      "label": "Paper 1",
+      "title": "Vocabulary · Text Completion",
+      "subtitle": "คำศัพท์ U6+U7 Reading 1",
+      "desc": "สุ่ม 20 ข้อจากคลังคำศัพท์ 44 ข้อ (3 หมวดคำศัพท์)",
+      "count": 20,
+      "minutes": 20,
+      "parts": [
+        {
+          "topic": "vocab",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "paper2",
+      "label": "Paper 2",
+      "title": "Writing + Reading",
+      "subtitle": "Writing Skill 15 ข้อ + Unseen Reading 5 ข้อ",
+      "desc": "ชุดฝึกแบ่ง Sentence Types 8 + Connectors 7 + Unseen Reading 5 · ข้อสอบจริง Writing รวม 15 ข้อ",
+      "count": 20,
+      "minutes": 25,
+      "parts": [
+        {
+          "topic": "sentences",
+          "count": 8
+        },
+        {
+          "topic": "connectors",
+          "count": 7
+        },
+        {
+          "topic": "reading",
+          "count": 5,
+          "onePassage": true
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "id": "blueprint",
+      "nav": "ภาพรวมข้อสอบ",
+      "title": "แนวข้อสอบ Unit Test 1st",
+      "html": "\n<div class=\"blueprint-head\">\n  <div>\n    <p class=\"eyebrow\">แนวข้อสอบจากครู</p>\n    <h3>สอบอะไรบ้างใน Unit Test 1st</h3>\n    <p class=\"lead\">รวม 40 ข้อ แบ่งเป็น 2 ฉบับ ฉบับละ 20 ข้อ · ฉบับละ 10 คะแนน</p>\n  </div>\n  <div class=\"blueprint-badges\" aria-label=\"สรุปจำนวนข้อ\">\n    <span class=\"stat-badge\"><b>20</b><small>ข้อ / ฉบับ</small></span>\n    <span class=\"stat-badge\"><b>10</b><small>คะแนน / ฉบับ</small></span>\n    <span class=\"stat-badge gold\"><b>40</b><small>ข้อรวม</small></span>\n  </div>\n</div>\n\n<div class=\"table-wrap\">\n  <table class=\"table\">\n    <thead><tr><th>Part</th><th>หัวข้อที่ออก</th><th>รูปแบบ</th><th class=\"num\">จำนวน</th></tr></thead>\n    <tbody>\n      <tr><td><span class=\"dot blue\"></span><b>Vocabulary</b></td><td>U6+U7 Reading 1</td><td>Text Completion · เลือกคำตอบที่ดีที่สุด</td><td class=\"num\"><b>20</b></td></tr>\n      <tr><td><span class=\"dot purple\"></span><b>Writing Skill</b></td><td>Types of Sentence: Simple, Compound, Complex, Compound-Complex<br>Connectors: Although, so, because, otherwise</td><td>ปรนัยเลือกคำตอบ</td><td class=\"num\"><b>15</b></td></tr>\n      <tr><td><span class=\"dot amber\"></span><b>Reading Skill</b></td><td>Unseen Reading</td><td>อ่านบทอ่านใหม่แล้วตอบคำถาม</td><td class=\"num\"><b>5</b></td></tr>\n    </tbody>\n  </table>\n</div>\n\n<div class=\"callout gold\">\n  <div class=\"callout-icon\">÷2</div>\n  <div>\n    <b>คิดคะแนนอย่างไร:</b> จากหมายเหตุในแผ่นแนวข้อสอบ ข้อสอบแต่ละฉบับมี 20 ข้อ คะแนนจึงหาร 2 เพื่อให้ได้ 10 คะแนนต่อฉบับ\n    <span class=\"nowrap\">เช่น ถูก 18 ข้อ = 9 คะแนน · ถูก 16 ข้อ = 8 คะแนน</span>\n  </div>\n</div>\n\n<div class=\"quick-grid\">\n  <button class=\"quick-card\" type=\"button\" data-goto=\"quiz\" data-quiz-preset=\"paper1\">\n    <span class=\"quick-icon blue\">Aa</span>\n    <span><b>Paper 1 · Vocabulary</b><small>Text Completion 20 ข้อ</small></span>\n    <span class=\"quick-arrow\">→</span>\n  </button>\n  <button class=\"quick-card\" type=\"button\" data-goto=\"quiz\" data-quiz-preset=\"paper2\">\n    <span class=\"quick-icon purple\">Wr</span>\n    <span><b>Paper 2 · Writing + Reading</b><small>Writing 15 ข้อ + Reading 5 ข้อ</small></span>\n    <span class=\"quick-arrow\">→</span>\n  </button>\n  <button class=\"quick-card\" type=\"button\" data-goto=\"cards\" data-deck-preset=\"vocab\">\n    <span class=\"quick-icon green\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"14\" height=\"14\" rx=\"2.5\"/><path d=\"M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17\"/></svg></span>\n    <span><b>แฟลชการ์ดคำศัพท์</b><small>85 คำ พร้อมคำอ่านและคำใบ้</small></span>\n    <span class=\"quick-arrow\">→</span>\n  </button>\n  <button class=\"quick-card\" type=\"button\" data-goto=\"match\" data-match-preset=\"vocab\">\n    <span class=\"quick-icon amber\">⇄</span>\n    <span><b>เกมจับคู่</b><small>จับคู่คำศัพท์และหลักไวยากรณ์</small></span>\n    <span class=\"quick-arrow\">→</span>\n  </button>\n</div>\n\n<div class=\"summary-stats\">\n  <div><b>{{Q_COUNT}}</b><span>ข้อในคลังข้อสอบ</span></div>\n  <div><b>{{CARD_COUNT}}</b><span>แฟลชการ์ด</span></div>\n  <div><b>{{PAIR_COUNT}}</b><span>คู่ในเกมจับคู่</span></div>\n  <div><b>{{PASSAGE_COUNT}}</b><span>บทอ่าน Unseen</span></div>\n</div>\n\n<details class=\"original-sheet\">\n  <summary>ดูแผ่นแนวข้อสอบต้นฉบับจากครู</summary>\n  <figure>\n    <img src=\"assets/blueprint.png\" alt=\"แผ่นแนวข้อสอบ Unit Test 1st: Vocabulary 20 ข้อ, Writing Skill 15 ข้อ, Reading Skill 5 ข้อ\" loading=\"lazy\" width=\"255\" height=\"360\">\n    <figcaption>ข้อความในเว็บสรุปจากแผ่นนี้และชีท Sentences บทที่ 3 · บทอ่าน Unseen ในเว็บเป็นบทอ่านฝึกเขียนใหม่ ไม่ใช่ข้อสอบจริงในห้อง</figcaption>\n  </figure>\n</details>\n\n<div class=\"callout\">\n  <div class=\"callout-icon\">i</div>\n  <div><b>เว็บนี้คือชุดฝึกตามแนวข้อสอบ</b> ไม่ใช่ข้อความจากข้อสอบจริงในห้องเรียน · ข้อสอบในเว็บสุ่มข้อและสลับตัวเลือกใหม่ทุกครั้งที่เริ่มทำ</div>\n</div>\n"
+    },
+    {
+      "id": "vocab",
+      "nav": "Vocabulary",
+      "title": "Vocabulary · Text Completion",
+      "html": "\n<p class=\"lead\">โจทย์แบบเติมคำในช่องว่างไม่ได้วัดแค่ว่าจำความหมายได้ แต่ต้องเลือกคำที่ <b>ถูกชนิดคำ</b> และ <b>เข้ากับบริบท</b> ของประโยค</p>\n\n<div class=\"step-grid four\">\n  <div class=\"step\"><span class=\"step-n\">1</span><b>อ่านทั้งประโยคก่อน</b><p>อย่าเพิ่งดูตัวเลือก จับใจความว่าเป็นเหตุ ผล ตัวอย่าง ความขัดแย้ง หรือการเปรียบเทียบ</p></div>\n  <div class=\"step\"><span class=\"step-n\">2</span><b>ดูชนิดคำที่ช่องว่างต้องการ</b><p>หลัง <code>a/an/the</code> มักเป็นคำนาม · หลัง <code>be</code> หรือหน้าคำนามมักเป็นคำคุณศัพท์ · ขยายกริยาหรือคำคุณศัพท์มักเป็นคำวิเศษณ์</p></div>\n  <div class=\"step\"><span class=\"step-n\">3</span><b>หาคำบอกใบ้</b><p>คำอย่าง <code>although</code>, <code>because</code>, <code>instead</code>, <code>only</code>, <code>so</code> และคำซ้ำความหมายในประโยคช่วยชี้คำตอบ</p></div>\n  <div class=\"step\"><span class=\"step-n\">4</span><b>แทนกลับแล้วตรวจอีกครั้ง</b><p>ตัดตัวเลือกที่ผิดชนิดคำหรือทำให้ความหมายเพี้ยน หากเหลือสองตัวให้เลือกคำที่เข้ากับบริบทชัดเจนที่สุด</p></div>\n</div>\n\n<h4 class=\"subhead\">กลุ่มคำที่ควรแยกให้ออก (Word Family)</h4>\n<div class=\"table-wrap\">\n  <table class=\"table compact\">\n    <thead><tr><th>กลุ่มคำ</th><th>คำที่ควรรู้</th><th>จุดสังเกต</th></tr></thead>\n    <tbody>\n      <tr><td><b>การเมือง</b></td><td>politics (n.) → political (adj.) → <b>politically</b> (adv.)</td><td><code>politically sensitive</code> = อ่อนไหวทางการเมือง</td></tr>\n      <tr><td><b>ปรัชญา</b></td><td>philosophy (n.) → <b>philosophical</b> (adj.)</td><td>เชิงปรัชญา ตรงข้ามกับ <b>pragmatic</b> = เน้นปฏิบัติจริง</td></tr>\n      <tr><td><b>กฎหมาย</b></td><td>legal (adj.) → <b>legally</b> (adv.)</td><td><code>legally binding</code> = ผูกพันตามกฎหมาย</td></tr>\n      <tr><td><b>ท้องถิ่น</b></td><td>local (adj.) → <b>locally</b> (adv.)</td><td>ในท้องถิ่น/เฉพาะพื้นที่</td></tr>\n      <tr><td><b>กิจวัตร</b></td><td>routine (n.) → <b>routinely</b> (adv.)</td><td>เป็นประจำ/อย่างสม่ำเสมอ</td></tr>\n      <tr><td><b>เวลา</b></td><td>temporary (adj.) → <b>temporarily</b> (adv.)</td><td>ชั่วคราว ไม่ถาวร</td></tr>\n      <tr><td><b>เศรษฐกิจ</b></td><td>economy (n.) → <b>economic</b> (adj.)</td><td>เกี่ยวกับเศรษฐกิจ · <b>monetary</b> = เกี่ยวกับเงินตรา/การเงิน</td></tr>\n    </tbody>\n  </table>\n</div>\n\n<h4 class=\"subhead\">คำที่หน้าตาคล้ายกัน แต่ความหมายไม่เหมือนกัน</h4>\n<div class=\"confuse-grid\">\n  <div class=\"confuse\"><b>Execution</b><span>การประหารชีวิต / การดำเนินการ (n.)</span><em>vs</em><b>Executed</b><span>ถูกประหารชีวิต (v. ช่อง 2/3)</span></div>\n  <div class=\"confuse\"><b>Arrest</b><span>จับกุมตามกฎหมาย</span><em>vs</em><b>Convicted</b><span>ถูกตัดสินว่ามีความผิดแล้ว</span></div>\n  <div class=\"confuse\"><b>Guilty</b><span>มีความผิด (ตามคำตัดสิน)</span><em>vs</em><b>Accused</b><span>ผู้ถูกกล่าวหา ยังไม่ได้ตัดสิน</span></div>\n  <div class=\"confuse\"><b>Fee</b><span>ค่าธรรมเนียม/ค่าบริการ</span><em>vs</em><b>Penalty</b><span>บทลงโทษ</span></div>\n  <div class=\"confuse\"><b>Affordable</b><span>ราคาจับต้องได้ (เงิน)</span><em>vs</em><b>Viable</b><span>แผนหรือทางเลือกที่ทำได้จริง</span></div>\n  <div class=\"confuse\"><b>Current</b><span>ปัจจุบัน/ที่เป็นอยู่ในขณะนี้</span><em>vs</em><b>Several</b><span>หลาย/จำนวนหนึ่ง</span></div>\n</div>\n\n<h4 class=\"subhead\">ทริคจัดกลุ่มคำจากเนื้อเรื่อง</h4>\n<div class=\"tag-groups\">\n  <div><b>กระบวนการยุติธรรม</b><span class=\"tag\">arrest</span><span class=\"tag\">charge</span><span class=\"tag\">bail</span><span class=\"tag\">fugitive</span><span class=\"tag\">convicted</span><span class=\"tag\">appeal</span><span class=\"tag\">death row</span><span class=\"tag\">execution</span><span class=\"tag\">enforcement</span></div>\n  <div><b>คนและบทบาท</b><span class=\"tag\">counterfeiter</span><span class=\"tag\">fugitive</span><span class=\"tag\">governor</span><span class=\"tag\">pilgrim</span><span class=\"tag\">accused</span><span class=\"tag\">opponents</span><span class=\"tag\">authorities</span><span class=\"tag\">burglars</span><span class=\"tag\">minor</span></div>\n  <div><b>คำคุณศัพท์อธิบายสิ่งต่าง ๆ</b><span class=\"tag\">pragmatic</span><span class=\"tag\">nominal</span><span class=\"tag\">viable</span><span class=\"tag\">conservative</span><span class=\"tag\">affordable</span><span class=\"tag\">strict</span><span class=\"tag\">first-degree</span><span class=\"tag\">wealthier</span></div>\n</div>\n\n<div class=\"callout\" id=\"summaryGlossary\">\n  <div class=\"callout-icon\">Aa</div>\n  <div><b>กำลังโหลดคลังคำศัพท์ 85 คำ…</b></div>\n</div>\n"
+    },
+    {
+      "id": "sentences",
+      "nav": "Sentence Types",
+      "title": "Writing · Types of Sentence",
+      "html": "\n<p class=\"lead\">หัวใจของการนับชนิดประโยคคือ <b>นับ Independent Clause (IC)</b> กับ <b>Dependent Clause (DC)</b> ไม่ได้ดูที่ความยาวของประโยค</p>\n\n<div class=\"formula-row\">\n  <div class=\"formula-chip\"><small>ประโยคสมบูรณ์</small><b>ประธาน (Subject) + กริยา (Verb)</b><span>She runs. · The cat sleeps.</span></div>\n  <div class=\"formula-chip\"><small>Phrase (วลี)</small><b>ไม่มีประธาน + กริยาครบ</b><span>in the morning · after reviewing all her notes</span></div>\n  <div class=\"formula-chip\"><small>Clause (อนุประโยค)</small><b>มีประธาน + กริยา</b><span>when she arrives home · I love chocolate.</span></div>\n</div>\n\n<div class=\"table-wrap\">\n  <table class=\"table compact\">\n    <thead><tr><th>ชนิด Clause</th><th>ลักษณะ</th><th>ตัวอย่าง</th></tr></thead>\n    <tbody>\n      <tr><td><b>Independent Clause (IC)</b><br><span class=\"muted\">มหาอนุประโยค</span></td><td>มีประธานและกริยา ครบ และ<b>ยืนเป็นประโยคเดี่ยวได้</b></td><td>I love chocolate.<br>The weather is beautiful today.</td></tr>\n      <tr><td><b>Dependent Clause (DC)</b><br><span class=\"muted\">อนุประโยคย่อย</span></td><td>มีประธานและกริยา แต่ขึ้นต้นด้วยคำเชื่อมซับซ้อนหรือคำเชื่อม Relative จึง<b>ยืนเดี่ยวไม่ได้</b></td><td>because it was raining<br>when she arrives home<br>if you study hard</td></tr>\n    </tbody>\n  </table>\n</div>\n\n<h4 class=\"subhead\">ตารางเปรียบเทียบ 4 โครงสร้างประโยค</h4>\n<div class=\"table-wrap\">\n  <table class=\"table\">\n    <thead><tr><th>ชนิดประโยค</th><th>สูตรโครงสร้าง</th><th>คำเชื่อมเด่น</th><th>ตัวอย่าง</th></tr></thead>\n    <tbody>\n      <tr><td><span class=\"type-pill simple\">Simple (S)</span><br><span class=\"muted\">ประโยคความเดียว</span></td><td><b>1 IC</b></td><td>ไม่ใช้คำเชื่อมเชื่อมสองประโยค</td><td>Tom reads books.<br>My dog barks loudly.</td></tr>\n      <tr><td><span class=\"type-pill compound\">Compound (Cp)</span><br><span class=\"muted\">ประโยคความรวม</span></td><td><b>2+ IC</b></td><td>FANBOYS หรือ <code>;</code></td><td>Tom reads, and Mary writes.<br>She loves math, and her sister enjoys art.</td></tr>\n      <tr><td><span class=\"type-pill complex\">Complex (Cx)</span><br><span class=\"muted\">ประโยคความซ้อน</span></td><td><b>1 IC + 1+ DC</b></td><td>although, because, when, if, since, while, until, who/which/that</td><td>When Tom reads, he learns.<br>Although she was tired, she finished her homework.</td></tr>\n      <tr><td><span class=\"type-pill cxplain\">Compound-Complex (CxP)</span><br><span class=\"muted\">ความรวมผสมความซ้อน</span></td><td><b>2+ IC + 1+ DC</b></td><td>ทั้ง FANBOYS และคำเชื่อมซับซ้อน</td><td>When Tom reads, he learns, and Mary studies too.</td></tr>\n    </tbody>\n  </table>\n</div>\n\n<h4 class=\"subhead\">FANBOYS · คำเชื่อมแบบเท่าเทียม 7 ตัว</h4>\n<div class=\"fanboys\">\n  <div><b>For</b><span>เพราะ / เนื่องจาก</span></div>\n  <div><b>And</b><span>และ</span></div>\n  <div><b>Nor</b><span>ก็ไม่</span></div>\n  <div><b>But</b><span>แต่</span></div>\n  <div><b>Or</b><span>หรือ</span></div>\n  <div><b>Yet</b><span>แต่ / อย่างไรก็ตาม</span></div>\n  <div><b>So</b><span>ดังนั้น / จึง</span></div>\n</div>\n<p class=\"mini-note\">FANBOYS ใช้เชื่อม <b>IC + IC</b> เช่น <code>He didn’t study, yet he passed.</code> · ระวัง: <code>for</code> ในที่นี้เป็นคำเชื่อม ไม่ใช่บุพบท และ <code>nor</code> ถ้าเชื่อมคำนามอย่างเดียวไม่ได้ทำให้เป็น Compound</p>\n\n<div class=\"flow-diagram\" role=\"img\" aria-label=\"แผนภาพวิธีตัดสินชนิดประโยค: นับ Independent Clause และ Dependent Clause\">\n  <div class=\"flow-title\">วิธีนับชนิดประโยคในข้อสอบ</div>\n  <div class=\"flow-row\">\n    <div class=\"flow-box start\"><b>1. หากริยาแท้ทุกตัว</b><span>ดูว่ามีประธานของตัวเองไหม</span></div>\n    <div class=\"flow-arrow\">→</div>\n    <div class=\"flow-box\"><b>2. นับ IC และ DC</b><span>IC = ยืนเดี่ยวได้ · DC = มีคำเชื่อมซับซ้อน/relative</span></div>\n  </div>\n  <div class=\"flow-split\">\n    <div class=\"flow-branch\">\n      <div class=\"flow-q\">ไม่มี DC เลย</div>\n      <div class=\"flow-answer\"><b>IC 1 ตัว</b> → Simple (S)</div>\n      <div class=\"flow-answer\"><b>IC 2 ตัวขึ้นไป</b> → Compound (Cp)</div>\n    </div>\n    <div class=\"flow-branch accent\">\n      <div class=\"flow-q\">มี DC อย่างน้อย 1 ตัว</div>\n      <div class=\"flow-answer\"><b>IC 1 ตัว</b> → Complex (Cx)</div>\n      <div class=\"flow-answer\"><b>IC 2 ตัวขึ้นไป</b> → Compound-Complex (CxP)</div>\n    </div>\n  </div>\n  <p class=\"flow-foot\">กับดักที่ออกบ่อย: <code>after reviewing all her notes</code> ไม่มีประธาน+กริยาแท้ จึงเป็นวลี ไม่ใช่ DC</p>\n</div>\n\n<h4 class=\"subhead\">ข้อผิดพลาดที่พบบ่อย</h4>\n<div class=\"error-grid\">\n  <div class=\"error-card\"><span class=\"x\">✗</span><div><b>Comma splice</b><p><s>I like coffee, she likes tea.</s><br><span class=\"ok\">I like coffee, and she likes tea.</span></p></div></div>\n  <div class=\"error-card\"><span class=\"x\">✗</span><div><b> although + but</b><p><s>Although she was tired, but she finished her work.</s><br><span class=\"ok\">Although she was tired, she finished her work.</span></p></div></div>\n  <div class=\"error-card\"><span class=\"x\">✗</span><div><b>because + so</b><p><s>Because she was sick, so she stayed home.</s><br><span class=\"ok\">Because she was sick, she stayed home.</span></p></div></div>\n  <div class=\"error-card\"><span class=\"x\">✗</span><div><b>ประโยคขาดประธาน</b><p><s>Is very beautiful.</s><br><span class=\"ok\">The view is very beautiful.</span></p></div></div>\n</div>\n\n<div class=\"callout green\">\n  <div class=\"callout-icon\">✓</div>\n  <div><b>แบบฝึกหัด 3.1 ในชีท Sentences ทั้ง 20 ข้ออยู่ในคลังข้อสอบแล้ว</b> พร้อมคำอธิบายการนับ IC/DC ทุกข้อ · ลองทำโหมด “Sentence Types” เพื่อเช็กว่าข้อไหนยังพลาด</div>\n</div>\n"
+    },
+    {
+      "id": "connectors",
+      "nav": "Connectors",
+      "title": "Writing · Connectors",
+      "html": "\n<p class=\"lead\">ออกสอบ 4 ตัวนี้เป็นหลัก: <b>Although</b> (ขัดแย้ง) · <b>so</b> (ผล) · <b>because</b> (เหตุ) · <b>otherwise</b> (มิฉะนั้น) — ดูความหมายแล้วดูว่าเชื่อมอะไรกับอะไร</p>\n\n<div class=\"connector-cards\">\n  <div class=\"connector-card\" style=\"--c:#7a4bd6\">\n    <div class=\"connector-head\"><b>Although</b><span>แม้ว่า / ถึงแม้</span></div>\n    <p><b>สูตร:</b> Although + DC, IC</p>\n    <p class=\"ex\">Although it rained, we went out.</p>\n    <p class=\"trap\">กับดัก: ห้ามใส่ <code>but</code> ในประโยคเดียวกัน</p>\n  </div>\n  <div class=\"connector-card\" style=\"--c:#3d5ccc\">\n    <div class=\"connector-head\"><b>so</b><span>ดังนั้น / จึง</span></div>\n    <p><b>สูตร:</b> IC, so + IC</p>\n    <p class=\"ex\">It was late, so we went home.</p>\n    <p class=\"trap\">กับดัก: so เป็น FANBOYS เชื่อม IC สองตัว ไม่ได้ทำให้เป็น Complex</p>\n  </div>\n  <div class=\"connector-card\" style=\"--c:#0d8f7b\">\n    <div class=\"connector-head\"><b>because</b><span>เพราะ / เนื่องจาก</span></div>\n    <p><b>สูตร:</b> IC + because + DC<br>หรือ Because + DC, IC</p>\n    <p class=\"ex\">She stayed home because she was sick.</p>\n    <p class=\"trap\">กับดัก: ห้ามใช้ <code>because … so …</code> ในประโยคเดียวกัน</p>\n  </div>\n  <div class=\"connector-card\" style=\"--c:#c47a12\">\n    <div class=\"connector-head\"><b>otherwise</b><span>มิฉะนั้น / ไม่อย่างนั้น</span></div>\n    <p><b>สูตร:</b> Clause; otherwise, Clause</p>\n    <p class=\"ex\">Study now; otherwise, you may fail.</p>\n    <p class=\"trap\">กับดัก: ใช้ <code>;</code> หรือ <code>.</code> นำหน้า ไม่ใช้ comma เชื่อมตรง ๆ</p>\n  </div>\n</div>\n\n<div class=\"table-wrap\">\n  <table class=\"table compact\">\n    <thead><tr><th>คำเชื่อม</th><th>ความสัมพันธ์</th><th>โครงสร้าง</th><th>ตัวอย่าง</th><th>กับดักที่ออกบ่อย</th></tr></thead>\n    <tbody>\n      <tr><td><b>Although</b></td><td>ขัดแย้ง (แม้ว่า…แต่)</td><td><code>Although + DC, IC</code></td><td>Although he was tired, he kept working.</td><td>ไม่ใช้ <code>but</code> ซ้ำ</td></tr>\n      <tr><td><b>so</b></td><td>ผลลัพธ์ (ดังนั้น/จึง)</td><td><code>IC, so + IC</code></td><td>The restaurant was full, so we ordered online.</td><td>ไม่ใช้คู่กับ <code>because</code></td></tr>\n      <tr><td><b>because</b></td><td>สาเหตุ (เพราะ)</td><td><code>IC + because + DC</code></td><td>She stayed home because she was ill.</td><td>ไม่ใช้คู่กับ <code>so</code> · <code>because of</code> ต้องตามด้วยคำนาม</td></tr>\n      <tr><td><b>otherwise</b></td><td>ถ้าไม่ทำอย่างนั้นจะเกิดผล…</td><td><code>Clause; otherwise, Clause</code></td><td>Hurry up; otherwise, we’ll miss the bus.</td><td>ใช้ <code>;</code> หรือ <code>.</code> นำหน้า</td></tr>\n    </tbody>\n  </table>\n</div>\n\n<div class=\"meaning-strip\">\n  <div><span class=\"m-arrow\">A</span><b>Although</b><span class=\"m-arrow\">≠</span><span class=\"m-arrow\">B</span><small>ขัดแย้งกัน</small></div>\n  <div><span class=\"m-arrow\">A</span><b>so</b><span class=\"m-arrow\">→</span><span class=\"m-arrow\">B</span><small>A จึงเกิด B</small></div>\n  <div><span class=\"m-arrow\">B</span><b>because</b><span class=\"m-arrow\">←</span><span class=\"m-arrow\">A</span><small>B เกิดเพราะ A</small></div>\n  <div><span class=\"m-arrow\">ทำ A</span><b>otherwise</b><span class=\"m-arrow\">!</span><span class=\"m-arrow\">ไม่ทำ → แย่</span><small>คำเตือน/ทางเลือก</small></div>\n</div>\n\n<div class=\"callout gold\">\n  <div class=\"callout-icon\">!</div>\n  <div><b>สูตรจำเร็ว:</b> เห็นช่องว่างหน้าประโยคแล้วมี comma ตามหลัง → คิดถึง <code>Although</code> หรือ <code>Because</code> · เห็นสองประโยคเต็มคั่นด้วยคำเชื่อม → คิดถึง FANBOYS เช่น <code>so</code> · เห็นคำเตือนว่า “ถ้าไม่ทำ…จะ…” → <code>otherwise</code></div>\n</div>\n"
+    },
+    {
+      "id": "reading",
+      "nav": "Unseen Reading",
+      "title": "Reading · Unseen Reading",
+      "html": "\n<p class=\"lead\">Unseen Reading คือบทอ่านใหม่ที่ไม่ได้เห็นมาก่อนในห้อง ข้อสอบจึงวัดว่าหาข้อมูลจากเรื่องได้เร็วและไม่หลงตัวเลือกที่ดูคุ้นเคยแค่ไหน</p>\n\n<div class=\"step-grid four\">\n  <div class=\"step\"><span class=\"step-n\">1</span><b>Skim หาใจความรวม</b><p>อ่านชื่อเรื่อง ประโยคแรก และประโยคท้ายของแต่ละย่อหน้าใน 45 วินาที อย่าเพิ่งแปลทุกคำ</p></div>\n  <div class=\"step\"><span class=\"step-n\">2</span><b>อ่านคำถามก่อน</b><p>ขีดคำสำคัญในคำถาม เช่น main idea, infer, closest in meaning, according to the passage</p></div>\n  <div class=\"step\"><span class=\"step-n\">3</span><b>Scan หาคำหรือคำพ้อง</b><p>บทอ่านมักไม่ใช้คำเดียวกับคำถาม ให้มองคำที่มีความหมายใกล้เคียงหรือชื่อเฉพาะ/ตัวเลข</p></div>\n  <div class=\"step\"><span class=\"step-n\">4</span><b>ตัดตัวเลือกสุดขั้ว</b><p>ระวังคำว่า always, never, all, only และตัวเลือกที่เกินจากที่บทอ่านบอก · คำตอบที่ถูกต้องอ้างอิงจากเนื้อเรื่องได้</p></div>\n</div>\n\n<div class=\"table-wrap\">\n  <table class=\"table compact\">\n    <thead><tr><th>ประเภทคำถาม</th><th>คำถามมักขึ้นต้นว่า</th><th>วิธีหาคำตอบ</th></tr></thead>\n    <tbody>\n      <tr><td><b>Main idea</b></td><td>What is the main idea / main purpose of the passage?</td><td>ดูทั้งเรื่อง โดยเฉพาะประโยคแรกและประโยคสรุปท้ายเรื่อง</td></tr>\n      <tr><td><b>Detail</b></td><td>According to the passage, … / What did … do?</td><td>Scan หาคำสำคัญในบทอ่าน แล้วเทียบกับตัวเลือกอย่างละเอียด</td></tr>\n      <tr><td><b>Inference</b></td><td>What can be inferred about …? / The author suggests that …</td><td>คำตอบต้องต่อยอดจากข้อความโดยตรง ไม่ใช่เดาเกินเรื่อง</td></tr>\n      <tr><td><b>Vocabulary in context</b></td><td>The word “…” is closest in meaning to …</td><td>อ่านประโยคที่คำนั้นอยู่ แล้วแทนคำแปลแต่ละตัวเลือกกลับเข้าไป</td></tr>\n      <tr><td><b>Attitude / Agreement</b></td><td>Which statement would the author most likely agree with?</td><td>ดูน้ำเสียงและจุดยืนของผู้เขียน เช่น supporters / critics / however</td></tr>\n    </tbody>\n  </table>\n</div>\n\n<div class=\"passage-cards\">\n  <div class=\"passage-card\"><span class=\"p-tag\">บทอ่านที่ 1</span><b>A Second Chance</b><small>ความยุติธรรมเชิงสมานฉันท์กับเยาวชน · 5 ข้อ</small></div>\n  <div class=\"passage-card\"><span class=\"p-tag blue\">บทอ่านที่ 2</span><b>The Price of a Click</b><small>รีวิวปลอมกับผู้ซื้อออนไลน์ · 5 ข้อ</small></div>\n  <div class=\"passage-card\"><span class=\"p-tag amber\">บทอ่านที่ 3</span><b>The City That Banned Cars</b><small>เมืองปลอดรถกับผลกระทบต่อร้านค้า · 5 ข้อ</small></div>\n</div>\n\n<div class=\"callout\">\n  <div class=\"callout-icon\">i</div>\n  <div><b>จัดการเวลา:</b> Reading 5 ข้อควรใช้ประมาณ 8–10 นาที · ถ้าติดข้อไหนเกิน 2 นาที ให้ข้ามไปทำข้ออื่นก่อนแล้วค่อยกลับมา · บทอ่านทั้ง 3 เรื่องในเว็บเป็นบทอ่านฝึกเขียนใหม่ตามแนว ไม่ใช่บทอ่านจริงในข้อสอบ</div>\n</div>\n"
+    },
+    {
+      "id": "plan",
+      "nav": "แผนอ่านคืนนี้",
+      "title": "แผนทบทวนคืนนี้",
+      "html": "\n<p class=\"lead\">ถ้าเหลือเวลาคืนเดียว อย่าเพิ่งท่องทุกอย่างพร้อมกัน ให้เริ่มจากส่วนที่ออกแน่ ๆ และเก็บคะแนนง่ายก่อน</p>\n\n<div class=\"plan-list\">\n  <div class=\"plan-item\"><span class=\"plan-time\">20 นาที</span><div><b>1. แฟลชการ์ดคำศัพท์ 85 คำ</b><p>เริ่มจากหมวด “คำศัพท์ประจำบท” 18 คำก่อน แล้วค่อยไปเพิ่มเติมและเนื้อเรื่อง · กดดูคำใบ้เมื่อนึกไม่ออก และอ่านคำอธิบายใต้การ์ด</p></div></div>\n  <div class=\"plan-item\"><span class=\"plan-time\">15 นาที</span><div><b>2. อ่านสรุป Writing + ทำ Exercise 3.1</b><p>ท่องสูตร 4 ชนิดประโยคและตาราง Connectors · ทำโหมด Sentence Types และ Connectors ในเว็บเพื่อเช็กว่าพลาดข้อไหน</p></div></div>\n  <div class=\"plan-item\"><span class=\"plan-time\">40 นาที</span><div><b>3. ทำ Paper 1 และ Paper 2 จับเวลา</b><p>Paper 1 Vocabulary 20 ข้อ (ประมาณ 20 นาที) · Paper 2 Writing + Reading 20 ข้อ (ประมาณ 25 นาที) · พักสั้น ๆ ระหว่างฉบับ</p></div></div>\n  <div class=\"plan-item\"><span class=\"plan-time\">10 นาที</span><div><b>4. ทบทวนเฉพาะข้อที่ผิด</b><p>ใช้ปุ่ม “ทบทวนข้อที่ผิด” ในหน้าสรุปคะแนน และดูหัวข้อที่แถบความแม่นยำต่ำกว่า 60%</p></div></div>\n</div>\n\n<h4 class=\"subhead\">ตารางเทียบคะแนน (ฉบับละ 20 ข้อ)</h4>\n<div class=\"table-wrap\">\n  <table class=\"table compact score-table\">\n    <thead><tr><th>ตอบถูก (ข้อ)</th><th>20</th><th>18</th><th>16</th><th>14</th><th>12</th><th>10</th><th>8</th><th>6</th></tr></thead>\n    <tbody><tr><td><b>คะแนน (เต็ม 10)</b></td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td></tr></tbody>\n  </table>\n</div>\n<p class=\"mini-note\">สูตรจากหมายเหตุในแผ่นแนวข้อสอบ: <b>คะแนน = จำนวนข้อถูก ÷ 2</b> (เมื่อทำครบ 20 ข้อ)</p>\n\n<div class=\"cheat-grid\">\n  <div class=\"cheat-card\"><b>ก่อนเข้าห้องสอบ</b><ul><li>เช็กเวลาและจำนวนข้อของแต่ละฉบับ</li><li>อ่านคำสั่งให้ครบก่อนเริ่ม</li><li>เริ่มจากข้อที่มั่นใจก่อน</li></ul></div>\n  <div class=\"cheat-card\"><b>ตอนทำข้อสอบ</b><ul><li>ขีดคำสำคัญในโจทย์ โดยเฉพาะ although, because, so, otherwise</li><li>ระวังตัวเลือกที่ผิดชนิดคำ</li><li>อย่าทิ้งช่องว่าง ถ้าหมดเวลาให้เดาจากบริบท</li></ul></div>\n  <div class=\"cheat-card\"><b>Writing จำให้ขึ้นใจ</b><ul><li>IC 1 = Simple · IC 2+ = Compound</li><li>มี DC: IC 1 = Complex · IC 2+ = Compound-Complex</li><li>Although ไม่มี but · Because ไม่มี so</li></ul></div>\n</div>\n"
+    }
+  ],
+  "passages": [
+    {
+      "id": "r1",
+      "title": "A Second Chance",
+      "thaiTitle": "โอกาสครั้งที่สอง",
+      "text": "When sixteen-year-old Maya was caught spraying graffiti on the wall of a local library, she expected to be taken to a police station. Instead, a police officer sent her to a community justice program. The program brings together young offenders, their victims, and trained volunteers.\n\nAt Maya’s first meeting, she had to listen to the librarian explain how much time and money the library had spent cleaning the wall. Maya then apologized and agreed to help repaint the wall and organize a weekend reading club for younger children.\n\n“At first I thought it was just an easier punishment,” Maya says. “But when I saw the librarian’s face, I realized my actions had real consequences for someone else.”\n\nRestorative justice programs like this one are now used in many countries. Supporters argue that they reduce the number of young people who commit crimes again because offenders understand the harm they caused and take responsibility for repairing it. Critics, however, worry that such programs may be too soft on serious crimes. For minor offenses, most experts agree that giving teenagers a chance to make things right can be more effective than sending them to court."
+    },
+    {
+      "id": "r2",
+      "title": "The Price of a Click",
+      "thaiTitle": "ราคาของการคลิกหนึ่งครั้ง",
+      "text": "Before buying a product online, most people check customer reviews. A recent survey found that nearly nine out of ten shoppers read reviews before deciding what to buy. However, not all reviews are written by real customers. Some companies pay people to write positive reviews for their own products, or negative reviews for their competitors’. These fake reviews can be difficult to recognize because they often sound enthusiastic and include details that seem real.\n\nTo help shoppers, several online marketplaces now use computer programs to detect suspicious reviews. The programs look for patterns, such as dozens of five-star reviews posted on the same day or accounts that review the same products again and again. Some sites have also started showing a “verified purchase” label next to reviews written by people who actually bought the item.\n\nExperts say these measures help, but they warn that shoppers should still think critically. A single glowing review is less reliable than a pattern of balanced opinions from many buyers. Comparing prices, checking the seller’s return policy, and reading reviews of the product on more than one website are simple habits that can protect consumers from clever advertising."
+    },
+    {
+      "id": "r3",
+      "title": "The City That Banned Cars",
+      "thaiTitle": "เมืองที่ห้ามรถเข้าเมือง",
+      "text": "In 2023, the city of Pontevedra in Spain celebrated twenty-four years without cars in its historic center. The change began in 1999, when the mayor decided to close the old town to most traffic. At first, many shop owners were angry. They feared that customers would stop coming if they could not park outside the shops. The city responded by improving bus services and building parking areas on the edge of the center, with short walking routes to the shops.\n\nToday, the results are surprising. Air pollution in the center has fallen sharply, and traffic accidents involving pedestrians have almost disappeared. Sales in local shops have increased because people walk more slowly, stop more often, and spend more time in the area.\n\nNot every city can copy Pontevedra’s model easily. Its historic center is small and has a mild climate, so walking is comfortable for most of the year. In cities spread over a much larger area, public transport must be excellent before cars can be restricted. Still, Pontevedra’s experience suggests that a city center designed for people rather than vehicles can be both healthier and more profitable for local businesses."
+    }
+  ],
+  "questions": [
+    {
+      "id": "v01",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The doctor gave the patient an ________ of medicine to reduce the pain.",
+      "choices": [
+        "discrimination",
+        "injection",
+        "execution",
+        "rehabilitation"
+      ],
+      "answerIndex": 1,
+      "explanation": "injection = การฉีดยา โดยเฉพาะการฉีดเข้าสู่ร่างกาย • execution = การประหารชีวิต/การดำเนินการ • rehabilitation = การฟื้นฟู • discrimination = การเลือกปฏิบัติ"
+    },
+    {
+      "id": "v02",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "Although the plan sounded good in theory, the manager wanted a more ________ solution that could actually be done with the limited budget.",
+      "choices": [
+        "philosophical",
+        "physical",
+        "pragmatic",
+        "monetary"
+      ],
+      "answerIndex": 2,
+      "explanation": "pragmatic = เน้นการปฏิบัติจริง ตรงข้ามกับแนวคิดเชิงทฤษฎี • philosophical = เกี่ยวกับปรัชญา • monetary = เกี่ยวกับเงินตรา • physical = ทางร่างกาย/กายภาพ"
+    },
+    {
+      "id": "v03",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The decision to raise taxes was ________ sensitive because many voters opposed it.",
+      "choices": [
+        "locally",
+        "politically",
+        "spiritually",
+        "physically"
+      ],
+      "answerIndex": 1,
+      "explanation": "politically sensitive = อ่อนไหวทางการเมือง • locally = ในท้องถิ่น • physically = ทางร่างกาย • spiritually = ทางจิตวิญญาณ"
+    },
+    {
+      "id": "v04",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "After the court found the prisoner guilty, the judge ordered his ________ the following morning.",
+      "choices": [
+        "rehabilitation",
+        "execution",
+        "constitution",
+        "discrimination"
+      ],
+      "answerIndex": 1,
+      "explanation": "execution = การประหารชีวิต (ในบริบทกฎหมาย) • rehabilitation = การฟื้นฟู/บำบัด • constitution = รัฐธรรมนูญ • discrimination = การเลือกปฏิบัติ"
+    },
+    {
+      "id": "v05",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The prison offers education and job training as part of its ________ program, so inmates can rebuild their lives after release.",
+      "choices": [
+        "rehabilitation",
+        "injection",
+        "segregation",
+        "execution"
+      ],
+      "answerIndex": 0,
+      "explanation": "rehabilitation = การฟื้นฟูสมรรถภาพ/การปรับปรุงความประพฤติ • execution = การประหารชีวิต • injection = การฉีด • segregation = การแบ่งแยกเชื้อชาติหรือสีผิว"
+    },
+    {
+      "id": "v06",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The professor’s question was too ________; instead of discussing abstract ideas, we should focus on practical choices.",
+      "choices": [
+        "pragmatic",
+        "philosophical",
+        "monetary",
+        "nominal"
+      ],
+      "answerIndex": 1,
+      "explanation": "philosophical = เชิงปรัชญา/เกี่ยวกับแนวคิดนามธรรม • pragmatic = เน้นการปฏิบัติจริง (ตรงข้ามกับบริบทนี้) • monetary = เกี่ยวกับเงินตรา • nominal = เพียงเล็กน้อย/ในนาม"
+    },
+    {
+      "id": "v07",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The government introduced a new system ________ citizens can report local problems online.",
+      "choices": [
+        "otherwise",
+        "whereby",
+        "because",
+        "although"
+      ],
+      "answerIndex": 1,
+      "explanation": "whereby = โดยวิธีที่/ซึ่งโดยสิ่งนั้น ใช้ขยายคำนามเช่น system เพื่อบอกว่าระบบนั้นทำงานอย่างไร • although = แม้ว่า • otherwise = มิฉะนั้น • because = เพราะ"
+    },
+    {
+      "id": "v08",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The court imposed a ________ fine of only 100 baht, which critics said was too small to deter anyone.",
+      "choices": [
+        "conservative",
+        "physical",
+        "nominal",
+        "monetary"
+      ],
+      "answerIndex": 2,
+      "explanation": "nominal = เพียงเล็กน้อย (มักใช้กับจำนวนเงิน) • monetary = เกี่ยวกับเงินตรา/ทางการเงิน • physical = ทางร่างกาย • conservative = อนุรักษนิยม"
+    },
+    {
+      "id": "v09",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "Under the country’s ________, all citizens are guaranteed equal rights before the law.",
+      "choices": [
+        "character",
+        "constitution",
+        "republic",
+        "gravity"
+      ],
+      "answerIndex": 1,
+      "explanation": "constitution = รัฐธรรมนูญ กฎหมายสูงสุดของประเทศ • republic = สาธารณรัฐ (รูปแบบการปกครอง) • character = อุปนิสัย • gravity = ความรุนแรง"
+    },
+    {
+      "id": "v10",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The jury was shocked by the ________ of the crime and gave the defendant the maximum sentence.",
+      "choices": [
+        "fee",
+        "character",
+        "gravity",
+        "rehabilitation"
+      ],
+      "answerIndex": 2,
+      "explanation": "gravity = ความรุนแรง/ความร้ายแรง (ของสถานการณ์หรือความผิด) • character = อุปนิสัย • rehabilitation = การฟื้นฟู • fee = ค่าธรรมเนียม"
+    },
+    {
+      "id": "v11",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The suspect tried to ________ bail and leave the country before his trial.",
+      "choices": [
+        "arrest",
+        "capture",
+        "verify",
+        "skip"
+      ],
+      "answerIndex": 3,
+      "explanation": "skip bail = หนีประกัน • arrest = จับกุม • capture = จับกุม/ยึดครอง • verify = ตรวจสอบยืนยัน"
+    },
+    {
+      "id": "v12",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์ประจำบท",
+      "format": "text-completion",
+      "prompt": "The new restaurant is popular ________, but it has not yet attracted visitors from other provinces.",
+      "choices": [
+        "legally",
+        "politically",
+        "locally",
+        "spiritually"
+      ],
+      "answerIndex": 2,
+      "explanation": "locally = ในท้องถิ่น/เฉพาะพื้นที่ • politically = ทางการเมือง • spiritually = ทางจิตวิญญาณ • legally = อย่างถูกต้องตามกฎหมาย"
+    },
+    {
+      "id": "v13",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The defendant was charged with ________ murder because the killing had been carefully planned.",
+      "choices": [
+        "physical",
+        "first-degree",
+        "monetary",
+        "nominal"
+      ],
+      "answerIndex": 1,
+      "explanation": "first-degree murder = ฆาตกรรมขั้นร้ายแรงที่สุด (ไตร่ตรองไว้ก่อน) • monetary = ทางการเงิน • physical = ทางร่างกาย • nominal = เพียงเล็กน้อย"
+    },
+    {
+      "id": "v14",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "He would never ________ his best friend by sharing the secret with others.",
+      "choices": [
+        "capture",
+        "verify",
+        "betray",
+        "operate"
+      ],
+      "answerIndex": 2,
+      "explanation": "betray = ทรยศ/หักหลัง • verify = ตรวจสอบยืนยัน • capture = จับกุม • operate = ดำเนินการ/ใช้งาน"
+    },
+    {
+      "id": "v15",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The police ________ patrol the city center every Friday night to prevent crime.",
+      "choices": [
+        "temporarily",
+        "routinely",
+        "spiritually",
+        "conservatively"
+      ],
+      "answerIndex": 1,
+      "explanation": "routinely = เป็นประจำ/อย่างสม่ำเสมอ • temporarily = ชั่วคราว • spiritually = ทางจิตวิญญาณ • conservatively = อย่างอนุรักษนิยม"
+    },
+    {
+      "id": "v16",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The ________ was caught with $10,000 in fake banknotes.",
+      "choices": [
+        "pilgrim",
+        "counterfeiter",
+        "fugitive",
+        "governor"
+      ],
+      "answerIndex": 1,
+      "explanation": "counterfeiter = นักปลอมแปลง (เช่น ปลอมเงิน) • fugitive = ผู้หลบหนีคดี • pilgrim = ผู้แสวงบุญ • governor = ผู้ว่าการรัฐ"
+    },
+    {
+      "id": "v17",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The government hopes that heavier fines will act as a ________ and stop factories from dumping waste into the river.",
+      "choices": [
+        "deterrent",
+        "fee",
+        "rehabilitation",
+        "pilgrim"
+      ],
+      "answerIndex": 0,
+      "explanation": "deterrent = สิ่งที่ใช้ยับยั้ง/ป้องปรามไม่ให้ทำผิด • rehabilitation = การฟื้นฟู • fee = ค่าธรรมเนียม • pilgrim = ผู้แสวงบุญ"
+    },
+    {
+      "id": "v18",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "Solar power is now a ________ option for many families because the cost of panels has fallen.",
+      "choices": [
+        "viable",
+        "spiritual",
+        "monetary",
+        "conservative"
+      ],
+      "answerIndex": 0,
+      "explanation": "viable = เป็นไปได้/สามารถนำไปปฏิบัติได้จริง • conservative = อนุรักษนิยม • monetary = เกี่ยวกับเงินตรา • spiritual = ทางจิตวิญญาณ"
+    },
+    {
+      "id": "v19",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The committee took a ________ approach, rejecting the new plan and keeping the old rules.",
+      "choices": [
+        "wealthy",
+        "affordable",
+        "conservative",
+        "pragmatic"
+      ],
+      "answerIndex": 2,
+      "explanation": "conservative = อนุรักษนิยม/ยึดขนบเดิม ไม่ชอบการเปลี่ยนแปลง • pragmatic = เน้นการปฏิบัติจริง • wealthy = ร่ำรวย • affordable = ราคาจับต้องได้"
+    },
+    {
+      "id": "v20",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "Please ________ the spelling of your name before you sign the official document.",
+      "choices": [
+        "flee",
+        "verify",
+        "operate",
+        "abolish"
+      ],
+      "answerIndex": 1,
+      "explanation": "verify = ตรวจสอบยืนยันความถูกต้อง • abolish = ยกเลิก/ล้มล้าง • flee = หลบหนี • operate = ดำเนินการ/ใช้งาน"
+    },
+    {
+      "id": "v21",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The prisoner spent ten years on ________ while lawyers appealed his case.",
+      "choices": [
+        "fee",
+        "ghetto",
+        "death row",
+        "bail"
+      ],
+      "answerIndex": 2,
+      "explanation": "death row = แดนประหาร ส่วนของเรือนจำที่ขังนักโทษรอการประหาร • bail = การประกันตัว • fee = ค่าธรรมเนียม • ghetto = ย่านเสื่อมโทรม"
+    },
+    {
+      "id": "v22",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "Some countries have decided to ________ the death penalty completely because they believe it is cruel.",
+      "choices": [
+        "abolish",
+        "capture",
+        "verify",
+        "arrest"
+      ],
+      "answerIndex": 0,
+      "explanation": "abolish = ยกเลิก/ล้มล้างอย่างเป็นทางการ • arrest = จับกุม • capture = จับกุม/ยึดครอง • verify = ตรวจสอบยืนยัน"
+    },
+    {
+      "id": "v23",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The convicted man decided to ________ his sentence, arguing that the trial had been unfair.",
+      "choices": [
+        "appeal",
+        "charge",
+        "skip",
+        "operate"
+      ],
+      "answerIndex": 0,
+      "explanation": "appeal = ยื่นอุทธรณ์/ขอให้ศาลสูงทบทวนคำตัดสิน • operate = ดำเนินการ • skip = ข้าม/หลบหนี • charge = ตั้งข้อหา/เรียกเก็บเงิน"
+    },
+    {
+      "id": "v24",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The ________ was arrested at the airport two days after escaping from prison.",
+      "choices": [
+        "fugitive",
+        "governor",
+        "pilgrim",
+        "counterfeiter"
+      ],
+      "answerIndex": 0,
+      "explanation": "fugitive = ผู้หลบหนีคดี/นักโทษหนีคุก • counterfeiter = นักปลอมแปลง • governor = ผู้ว่าการรัฐ • pilgrim = ผู้แสวงบุญ"
+    },
+    {
+      "id": "v25",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The police tried to ________ the escaped prisoner, but he disappeared into the crowd.",
+      "choices": [
+        "capture",
+        "verify",
+        "appeal",
+        "abolish"
+      ],
+      "answerIndex": 0,
+      "explanation": "capture = จับกุม/ยึดครอง • abolish = ยกเลิก • verify = ตรวจสอบยืนยัน • appeal = ยื่นอุทธรณ์"
+    },
+    {
+      "id": "v26",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "Only trained staff are allowed to ________ this machine.",
+      "choices": [
+        "abolish",
+        "arrest",
+        "appeal",
+        "operate"
+      ],
+      "answerIndex": 3,
+      "explanation": "operate = ใช้งาน/เดินเครื่อง/ดำเนินการ • arrest = จับกุม • abolish = ยกเลิก • appeal = ยื่นอุทธรณ์"
+    },
+    {
+      "id": "v27",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "The museum will ________ close one gallery for two weeks while the roof is repaired.",
+      "choices": [
+        "politically",
+        "conservatively",
+        "temporarily",
+        "spiritually"
+      ],
+      "answerIndex": 2,
+      "explanation": "temporarily = ชั่วคราว (สองสัปดาห์แล้วเปิดอีก) • politically = ทางการเมือง • spiritually = ทางจิตวิญญาณ • conservatively = อย่างอนุรักษนิยม"
+    },
+    {
+      "id": "v28",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์เพิ่มเติม",
+      "format": "text-completion",
+      "prompt": "As a symbol of humility, the monk gave up his possessions and lived a simple, ________ life.",
+      "choices": [
+        "physical",
+        "monetary",
+        "first-degree",
+        "spiritual"
+      ],
+      "answerIndex": 3,
+      "explanation": "spiritual = ทางจิตวิญญาณ/เกี่ยวกับศาสนา • monetary = ทางการเงิน • physical = ทางร่างกาย • first-degree = ขั้นร้ายแรงที่สุด"
+    },
+    {
+      "id": "v29",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The judge found the defendant ________ of stealing the money and sentenced him to two years in prison.",
+      "choices": [
+        "strict",
+        "guilty",
+        "affordable",
+        "current"
+      ],
+      "answerIndex": 1,
+      "explanation": "guilty = มีความผิด (ตามคำตัดสิน) • affordable = ราคาจับต้องได้ • current = ปัจจุบัน • strict = เข้มงวด"
+    },
+    {
+      "id": "v30",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "________ broke into the house while the family was away and stole all their electronics.",
+      "choices": [
+        "Jurisdictions",
+        "Burglars",
+        "Authorities",
+        "Opponents"
+      ],
+      "answerIndex": 1,
+      "explanation": "burglars = โจรย่องเบา/ขโมยงัดแงะบ้าน • authorities = เจ้าหน้าที่ผู้มีอำนาจ • opponents = ฝ่ายตรงข้าม/ผู้คัดค้าน • jurisdictions = เขตอำนาจศาล/เขตการปกครอง"
+    },
+    {
+      "id": "v31",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The government is worried about the weak ________ growth and is looking for ways to create more jobs.",
+      "choices": [
+        "physical",
+        "economic",
+        "legal",
+        "spiritual"
+      ],
+      "answerIndex": 1,
+      "explanation": "economic growth = การเติบโตทางเศรษฐกิจ • legal = เกี่ยวกับกฎหมาย • spiritual = ทางจิตวิญญาณ • physical = ทางร่างกาย"
+    },
+    {
+      "id": "v32",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "After the murderer was ________, many people gathered outside the prison to protest against the death penalty.",
+      "choices": [
+        "preferred",
+        "executed",
+        "considered",
+        "described"
+      ],
+      "answerIndex": 1,
+      "explanation": "executed = ถูกประหารชีวิต (กริยาช่อง 2/3 ของ execute) • preferred = ชอบมากกว่า • described = อธิบาย/บรรยาย • considered = ถูกพิจารณา/ถือว่าเป็น"
+    },
+    {
+      "id": "v33",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The small apartment is ________ for a student who works part-time and cannot pay high rent.",
+      "choices": [
+        "several",
+        "wealthier",
+        "affordable",
+        "current"
+      ],
+      "answerIndex": 2,
+      "explanation": "affordable = ราคาพอจ่ายไหว/ไม่แพงเกินไป • wealthier = ร่ำรวยกว่า • current = ปัจจุบัน • several = หลาย"
+    },
+    {
+      "id": "v34",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "Although the man was ________ of fraud last year, he still insists that he is innocent.",
+      "choices": [
+        "executed",
+        "convicted",
+        "preferred",
+        "described"
+      ],
+      "answerIndex": 1,
+      "explanation": "be convicted of = ถูกตัดสินว่ามีความผิดในข้อหา... • executed = ถูกประหารชีวิต • preferred = ชอบมากกว่า • described = อธิบาย/บรรยาย"
+    },
+    {
+      "id": "v35",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The ________ of the town gathered to discuss whether the old school should be closed.",
+      "choices": [
+        "fee",
+        "penalty",
+        "majority",
+        "boundary"
+      ],
+      "answerIndex": 2,
+      "explanation": "the majority of = คนส่วนใหญ่/เสียงส่วนใหญ่ • penalty = บทลงโทษ • boundary = เขตแดน/ขอบเขต • fee = ค่าธรรมเนียม"
+    },
+    {
+      "id": "v36",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The ________ denied the charges and said he would fight the case in court.",
+      "choices": [
+        "accused",
+        "governor",
+        "pilgrim",
+        "counterfeiter"
+      ],
+      "answerIndex": 0,
+      "explanation": "the accused = ผู้ถูกกล่าวหา • governor = ผู้ว่าการรัฐ • pilgrim = ผู้แสวงบุญ • counterfeiter = นักปลอมแปลง"
+    },
+    {
+      "id": "v37",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The suspect was released on ________ after paying 50,000 baht while waiting for his trial.",
+      "choices": [
+        "fee",
+        "bail",
+        "enforcement",
+        "death row"
+      ],
+      "answerIndex": 1,
+      "explanation": "be released on bail = ได้รับการประกันตัว • death row = แดนประหาร • fee = ค่าธรรมเนียม • enforcement = การบังคับใช้กฎหมาย"
+    },
+    {
+      "id": "v38",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "Whether a person can own a gun ________ largely on the laws of the state where they live.",
+      "choices": [
+        "prefers",
+        "depends",
+        "describes",
+        "considers"
+      ],
+      "answerIndex": 1,
+      "explanation": "depend on = ขึ้นอยู่กับ • ประธานคืออนุประโยค “Whether a person can own a gun” ซึ่งถือเป็นเอกพจน์ กริยาจึงเติม -s • prefers = ชอบมากกว่า • describes = อธิบาย • considers = พิจารณา"
+    },
+    {
+      "id": "v39",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The police are responsible for the ________ of traffic laws, while the courts decide punishments.",
+      "choices": [
+        "opinion",
+        "penalty",
+        "enforcement",
+        "entertainment"
+      ],
+      "answerIndex": 2,
+      "explanation": "enforcement = การบังคับใช้ (กฎหมาย) • entertainment = ความบันเทิง • opinion = ความคิดเห็น • penalty = บทลงโทษ"
+    },
+    {
+      "id": "v40",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "Each state has its own laws, so the same crime may be punished differently in different ________.",
+      "choices": [
+        "fees",
+        "entertainment",
+        "opinions",
+        "jurisdictions"
+      ],
+      "answerIndex": 3,
+      "explanation": "jurisdictions = เขตอำนาจศาล/เขตการปกครอง (พหูพจน์) • entertainment = ความบันเทิง • fees = ค่าธรรมเนียม • opinions = ความคิดเห็น"
+    },
+    {
+      "id": "v41",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "In many countries, a ________ is anyone under the age of 18 and is not allowed to buy alcohol.",
+      "choices": [
+        "minor",
+        "counterfeiter",
+        "governor",
+        "opponent"
+      ],
+      "answerIndex": 0,
+      "explanation": "minor = ผู้เยาว์ (อายุไม่ถึงเกณฑ์) • governor = ผู้ว่าการรัฐ • opponent = ฝ่ายตรงข้าม • counterfeiter = นักปลอมแปลง"
+    },
+    {
+      "id": "v42",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "Although the two states share a border, the exact ________ between them is marked by a river.",
+      "choices": [
+        "fee",
+        "opinion",
+        "boundary",
+        "penalty"
+      ],
+      "answerIndex": 2,
+      "explanation": "boundary = เขตแดน/ขอบเขต (พหูพจน์: boundaries) • penalty = บทลงโทษ • opinion = ความคิดเห็น • fee = ค่าธรรมเนียม"
+    },
+    {
+      "id": "v43",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The new law is ________ binding, so companies that break it can be taken to court.",
+      "choices": [
+        "spiritually",
+        "legally",
+        "routinely",
+        "interestingly"
+      ],
+      "answerIndex": 1,
+      "explanation": "legally binding = ผูกพันตามกฎหมาย • interestingly = อย่างน่าสนใจ • spiritually = ทางจิตวิญญาณ • routinely = เป็นประจำ"
+    },
+    {
+      "id": "v44",
+      "topic": "vocab",
+      "subtopic": "คำศัพท์จากเนื้อเรื่อง",
+      "format": "text-completion",
+      "prompt": "The school has very ________ rules about mobile phones; students cannot use them at all during class.",
+      "choices": [
+        "wealthier",
+        "strict",
+        "current",
+        "affordable"
+      ],
+      "answerIndex": 1,
+      "explanation": "strict = เข้มงวด/เคร่งครัด • affordable = ราคาจับต้องได้ • wealthier = ร่ำรวยกว่า • current = ปัจจุบัน"
+    },
+    {
+      "id": "s01",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Compound-Complex (CxP)",
+        "Compound (Cp)",
+        "Complex (Cx)"
+      ],
+      "answerIndex": 3,
+      "explanation": "DC: Although he was tired • IC: he continued working on the project → IC 1 + DC 1 = Complex (Cx) ไม่มี IC ตัวที่สอง จึงไม่ใช่ Compound-Complex",
+      "quote": "Although he was tired, he continued working on the project."
+    },
+    {
+      "id": "s02",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Complex (Cx)",
+        "Simple (S)",
+        "Compound (Cp)"
+      ],
+      "answerIndex": 2,
+      "explanation": "มีประธาน + กริยาหลักชุดเดียว: The garden is... • “blooming” เป็นคำขยาย flowers ไม่ได้ทำให้เกิดอีกอนุประโยค → Simple (S)",
+      "quote": "The garden is full of blooming flowers."
+    },
+    {
+      "id": "s03",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 0,
+      "explanation": "IC: She couldn’t attend the meeting • DC: because she had another commitment → IC 1 + DC 1 = Complex (Cx)",
+      "quote": "She couldn’t attend the meeting because she had another commitment."
+    },
+    {
+      "id": "s04",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)"
+      ],
+      "answerIndex": 0,
+      "explanation": "IC 1: The teacher asked us to present our projects • IC 2: we postponed it • DC: since half the class was absent • “but” เชื่อม IC สองตัว → Compound-Complex (CxP)",
+      "quote": "The teacher asked us to present our projects, but since half the class was absent, we postponed it."
+    },
+    {
+      "id": "s05",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 2,
+      "explanation": "ประธาน + กริยาหลักชุดเดียว: The students read • “quietly in the library” เป็นส่วนขยาย → Simple (S)",
+      "quote": "The students read quietly in the library."
+    },
+    {
+      "id": "s06",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)"
+      ],
+      "answerIndex": 2,
+      "explanation": "IC 1: We could go to the beach • IC 2: we could visit the zoo instead • “or” เป็น FANBOYS → Compound (Cp)",
+      "quote": "We could go to the beach, or we could visit the zoo instead."
+    },
+    {
+      "id": "s07",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Simple (S)",
+        "Compound (Cp)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 0,
+      "explanation": "DC: When the rain started • IC: everyone ran inside → IC 1 + DC 1 = Complex (Cx)",
+      "quote": "When the rain started, everyone ran inside."
+    },
+    {
+      "id": "s08",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 1,
+      "explanation": "IC 1: She wanted to join the soccer team • IC 2: she didn’t have enough time • “but” เป็น FANBOYS → Compound (Cp)",
+      "quote": "She wanted to join the soccer team, but she didn’t have enough time."
+    },
+    {
+      "id": "s09",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound-Complex (CxP)",
+        "Simple (S)",
+        "Compound (Cp)"
+      ],
+      "answerIndex": 2,
+      "explanation": "ประธาน + กริยาหลักชุดเดียว: I enjoy • “painting landscapes” เป็นวลีที่ทำหน้าที่กรรม (gerund phrase) ไม่มีประธาน+กริยาของตัวเอง → Simple (S)",
+      "quote": "I enjoy painting landscapes."
+    },
+    {
+      "id": "s10",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Compound-Complex (CxP)",
+        "Compound (Cp)",
+        "Complex (Cx)"
+      ],
+      "answerIndex": 1,
+      "explanation": "IC 1: I love hiking • IC 2: it’s also a great way to stay healthy • DC: because it’s relaxing • “and” เชื่อม IC สองตัว → Compound-Complex (CxP)",
+      "quote": "I love hiking because it’s relaxing, and it’s also a great way to stay healthy."
+    },
+    {
+      "id": "s11",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Simple (S)",
+        "Complex (Cx)",
+        "Compound (Cp)"
+      ],
+      "answerIndex": 1,
+      "explanation": "ประธาน + กริยาหลักชุดเดียว: Everyone waited • “for the concert to start” เป็นวลี ไม่ใช่ clause ที่มีประธาน+กริยาแท้ → Simple (S)",
+      "quote": "Everyone waited patiently for the concert to start."
+    },
+    {
+      "id": "s12",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 3,
+      "explanation": "DC: Since he got his new job • IC 1: he has been very busy • IC 2: he still makes time for his family • “but” เชื่อม IC สองตัว → Compound-Complex (CxP)",
+      "quote": "Since he got his new job, he has been very busy, but he still makes time for his family."
+    },
+    {
+      "id": "s13",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound (Cp)",
+        "Compound-Complex (CxP)",
+        "Complex (Cx)",
+        "Simple (S)"
+      ],
+      "answerIndex": 2,
+      "explanation": "IC: The cat hid under the table • DC: while the dog barked outside → IC 1 + DC 1 = Complex (Cx)",
+      "quote": "The cat hid under the table while the dog barked outside."
+    },
+    {
+      "id": "s14",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Complex (Cx)",
+        "Simple (S)",
+        "Compound (Cp)"
+      ],
+      "answerIndex": 3,
+      "explanation": "IC 1: He didn’t study for the test • IC 2: he managed to pass • “yet” เป็น FANBOYS = แต่ → Compound (Cp)",
+      "quote": "He didn’t study for the test, yet he managed to pass."
+    },
+    {
+      "id": "s15",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound-Complex (CxP)",
+        "Simple (S)",
+        "Compound (Cp)"
+      ],
+      "answerIndex": 3,
+      "explanation": "IC 1: She loves math • IC 2: her sister enjoys art • “and” เป็น FANBOYS → Compound (Cp)",
+      "quote": "She loves math, and her sister enjoys art."
+    },
+    {
+      "id": "s16",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 3,
+      "explanation": "DC 1: Although I wanted to stay longer • DC 2: because the weather was getting worse • IC 1: I left • IC 2: I had an early morning • “and” เชื่อม IC สองตัว → Compound-Complex (CxP)",
+      "quote": "Although I wanted to stay longer, I left because the weather was getting worse, and I had an early morning."
+    },
+    {
+      "id": "s17",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)"
+      ],
+      "answerIndex": 3,
+      "explanation": "ประธาน + กริยาหลักชุดเดียว: Our teacher gave → Simple (S)",
+      "quote": "Our teacher gave us a challenging assignment."
+    },
+    {
+      "id": "s18",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Simple (S)",
+        "Complex (Cx)",
+        "Compound (Cp)"
+      ],
+      "answerIndex": 2,
+      "explanation": "DC: If you complete your work early • IC: you can leave class a bit sooner → IC 1 + DC 1 = Complex (Cx)",
+      "quote": "If you complete your work early, you can leave class a bit sooner."
+    },
+    {
+      "id": "s19",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Compound (Cp)",
+        "Compound-Complex (CxP)",
+        "Complex (Cx)"
+      ],
+      "answerIndex": 1,
+      "explanation": "IC 1: The cake looked delicious • IC 2: we decided to try it • “so” เป็น FANBOYS = ดังนั้น → Compound (Cp) ระวัง: so ในที่นี้เชื่อม IC สองตัว ไม่ได้ทำให้เป็น Complex",
+      "quote": "The cake looked delicious, so we decided to try it."
+    },
+    {
+      "id": "s20",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Compound (Cp)",
+        "Complex (Cx)",
+        "Simple (S)"
+      ],
+      "answerIndex": 1,
+      "explanation": "IC 1: She studied hard for the exam • IC 2: she felt more confident • “and” เชื่อม IC สองตัว • “after reviewing all her notes” เป็นวลี (ไม่มีประธาน+กริยาแท้) ไม่นับเป็น DC → Compound (Cp) ไม่ใช่ Compound-Complex",
+      "quote": "She studied hard for the exam, and after reviewing all her notes, she felt more confident."
+    },
+    {
+      "id": "s21",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Compound (Cp)",
+        "Complex (Cx)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 2,
+      "explanation": "DC: Because the bridge was closed • IC: we had to take a longer route to school → IC 1 + DC 1 = Complex (Cx)",
+      "quote": "Because the bridge was closed, we had to take a longer route to school."
+    },
+    {
+      "id": "s22",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Compound (Cp)",
+        "Complex (Cx)",
+        "Simple (S)"
+      ],
+      "answerIndex": 1,
+      "explanation": "IC 1: My sister baked a cake • IC 2: I decorated the table for the party • “and” เป็น FANBOYS → Compound (Cp)",
+      "quote": "My sister baked a cake, and I decorated the table for the party."
+    },
+    {
+      "id": "s23",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Compound (Cp)",
+        "Complex (Cx)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 0,
+      "explanation": "ประธาน + กริยาหลักชุดเดียว: The little boy laughed → Simple (S)",
+      "quote": "The little boy laughed loudly at the clown’s funny tricks."
+    },
+    {
+      "id": "s24",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)"
+      ],
+      "answerIndex": 0,
+      "explanation": "DC: When the lights suddenly went out • IC 1: everyone in the room stayed calm • IC 2: the guide quickly found some candles • “and” เชื่อม IC สองตัว → Compound-Complex (CxP)",
+      "quote": "When the lights suddenly went out, everyone in the room stayed calm, and the guide quickly found some candles."
+    },
+    {
+      "id": "s25",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Simple (S)",
+        "Compound (Cp)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 0,
+      "explanation": "IC: The man is a doctor at the city hospital • DC (relative clause): who lives next door ขยายคำว่า The man • มีกริยาแท้ 2 ตัว (lives, is) → Complex (Cx)",
+      "quote": "The man who lives next door is a doctor at the city hospital."
+    },
+    {
+      "id": "s26",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound-Complex (CxP)",
+        "Compound (Cp)",
+        "Simple (S)"
+      ],
+      "answerIndex": 3,
+      "explanation": "มีประธานร่วมกัน (Neither the teacher nor the students) + กริยาหลักชุดเดียว (were satisfied) • “nor” ในที่นี้เชื่อมคำนาม ไม่ได้เชื่อมสองอนุประโยค → Simple (S)",
+      "quote": "Neither the teacher nor the students were satisfied with the new schedule."
+    },
+    {
+      "id": "s27",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Compound-Complex (CxP)",
+        "Simple (S)",
+        "Complex (Cx)",
+        "Compound (Cp)"
+      ],
+      "answerIndex": 3,
+      "explanation": "IC 1: The research team worked all night • IC 2: the deadline was the next morning • “for” เป็น FANBOYS แปลว่า เพราะ/เนื่องจาก → Compound (Cp) ไม่ใช่ Complex",
+      "quote": "The research team worked all night, for the deadline was the next morning."
+    },
+    {
+      "id": "s28",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 3,
+      "explanation": "DC: If you want to improve your writing • IC 1: you should read more • IC 2: you should practice a short paragraph every day • “and” เชื่อม IC สองตัว → Compound-Complex (CxP)",
+      "quote": "If you want to improve your writing, you should read more, and you should practice a short paragraph every day."
+    },
+    {
+      "id": "s29",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Compound-Complex (CxP)",
+        "Compound (Cp)",
+        "Complex (Cx)"
+      ],
+      "answerIndex": 3,
+      "explanation": "DC: After the meeting ended • IC: the manager returned to her office → IC 1 + DC 1 = Complex (Cx)",
+      "quote": "After the meeting ended, the manager returned to her office."
+    },
+    {
+      "id": "s30",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 0,
+      "explanation": "IC: The children played in the park • DC: until the sun went down → IC 1 + DC 1 = Complex (Cx)",
+      "quote": "The children played in the park until the sun went down."
+    },
+    {
+      "id": "s31",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 0,
+      "explanation": "ประธาน 1 ตัว (The famous actor) + กริยาหลัก 2 ตัวที่ใช้ประธานร่วมกัน (smiled, waved) = compound predicate ยังเป็น Clause เดียว → Simple (S) ไม่ใช่ Compound",
+      "quote": "The famous actor smiled and waved at the crowd."
+    },
+    {
+      "id": "s32",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Simple (S)",
+        "Compound (Cp)",
+        "Complex (Cx)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 1,
+      "explanation": "IC 1: The storm destroyed several houses • IC 2: no one in the village was hurt • “yet” เป็น FANBOYS = แต่ → Compound (Cp)",
+      "quote": "The storm destroyed several houses, yet no one in the village was hurt."
+    },
+    {
+      "id": "s33",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound (Cp)",
+        "Simple (S)",
+        "Compound-Complex (CxP)"
+      ],
+      "answerIndex": 2,
+      "explanation": "ไม่มี DC: “Running late” เป็นวลีขยายประธาน Sarah • มี IC เดียว: Sarah grabbed her bag and rushed to the station → Simple (S)",
+      "quote": "Running late, Sarah grabbed her bag and rushed to the station."
+    },
+    {
+      "id": "s34",
+      "topic": "sentences",
+      "subtopic": "Sentence Types",
+      "format": "mcq",
+      "prompt": "Choose the correct sentence type for the sentence below.",
+      "choices": [
+        "Complex (Cx)",
+        "Compound-Complex (CxP)",
+        "Simple (S)",
+        "Compound (Cp)"
+      ],
+      "answerIndex": 0,
+      "explanation": "IC: The book was both interesting and useful • DC (relative clause): that you lent me ขยายคำว่า The book → Complex (Cx)",
+      "quote": "The book that you lent me was both interesting and useful."
+    },
+    {
+      "id": "c01",
+      "topic": "connectors",
+      "subtopic": "Connectors · Although",
+      "format": "mcq",
+      "prompt": "________ it was raining heavily, the students continued their football practice.",
+      "choices": [
+        "Otherwise",
+        "So",
+        "Because",
+        "Although"
+      ],
+      "answerIndex": 3,
+      "explanation": "Although = แม้ว่า ใช้แสดงความขัดแย้ง: ฝนตกหนัก แต่นักเรียนยังซ้อมต่อ • Because = เพราะ (สาเหตุ) • So = ดังนั้น (ผล) • Otherwise = มิฉะนั้น"
+    },
+    {
+      "id": "c02",
+      "topic": "connectors",
+      "subtopic": "Connectors · Although",
+      "format": "mcq",
+      "prompt": "________ he had studied for weeks, he still felt nervous before the exam.",
+      "choices": [
+        "Although",
+        "So",
+        "Otherwise",
+        "Because"
+      ],
+      "answerIndex": 0,
+      "explanation": "ความสัมพันธ์ขัดแย้ง: เรียนมาหลายสัปดาห์แต่ยังประหม่า → Although"
+    },
+    {
+      "id": "c03",
+      "topic": "connectors",
+      "subtopic": "Connectors · Although",
+      "format": "mcq",
+      "prompt": "Which sentence uses “although” correctly?",
+      "choices": [
+        "Although she was tired, and she finished her homework.",
+        "Although she was tired, so she finished her homework.",
+        "Although she was tired, she finished her homework.",
+        "Although she was tired, but she finished her homework."
+      ],
+      "answerIndex": 2,
+      "explanation": "Although นำหน้า Dependent Clause แล้วตามด้วย Independent Clause ได้เลย ไม่ต้องใส่ but / so / and ซ้ำอีก • ถูก: Although she was tired, she finished her homework."
+    },
+    {
+      "id": "c04",
+      "topic": "connectors",
+      "subtopic": "Connectors · Although",
+      "format": "mcq",
+      "prompt": "________ the movie received poor reviews, it became very popular among teenagers.",
+      "choices": [
+        "Although",
+        "So",
+        "Otherwise",
+        "Because"
+      ],
+      "answerIndex": 0,
+      "explanation": "รีวิวไม่ดีแต่กลับได้รับความนิยม = ความขัดแย้ง → Although"
+    },
+    {
+      "id": "c05",
+      "topic": "connectors",
+      "subtopic": "Connectors · Although",
+      "format": "mcq",
+      "prompt": "Which sentence has the closest meaning to “Even though the task was difficult, we completed it on time”?",
+      "choices": [
+        "Because the task was difficult, we completed it on time.",
+        "We completed the task on time because it was difficult.",
+        "The task was difficult, but we completed it on time.",
+        "The task was difficult, so we completed it on time."
+      ],
+      "answerIndex": 2,
+      "explanation": "Even though = แม้ว่า ให้ความหมายขัดแย้งแบบเดียวกับ but • so / because ใช้แสดงผลหรือเหตุผล ไม่ได้คงความหมายเดิม"
+    },
+    {
+      "id": "c06",
+      "topic": "connectors",
+      "subtopic": "Connectors · so",
+      "format": "mcq",
+      "prompt": "It was getting dark, ________ we decided to go home.",
+      "choices": [
+        "although",
+        "otherwise",
+        "so",
+        "because"
+      ],
+      "answerIndex": 2,
+      "explanation": "ท้องฟ้ากำลังมืด → ผลคือกลับบ้าน ใช้ so = ดังนั้น/จึง"
+    },
+    {
+      "id": "c07",
+      "topic": "connectors",
+      "subtopic": "Connectors · so",
+      "format": "mcq",
+      "prompt": "The restaurant was full, ________ we ordered food online instead.",
+      "choices": [
+        "so",
+        "otherwise",
+        "although",
+        "because"
+      ],
+      "answerIndex": 0,
+      "explanation": "ร้านเต็ม → จึงสั่งอาหารออนไลน์แทน เป็นความสัมพันธ์แบบเหตุ→ผล ใช้ so"
+    },
+    {
+      "id": "c08",
+      "topic": "connectors",
+      "subtopic": "Connectors · so",
+      "format": "mcq",
+      "prompt": "She forgot her umbrella, ________ she got wet on the way home.",
+      "choices": [
+        "so",
+        "although",
+        "because",
+        "otherwise"
+      ],
+      "answerIndex": 0,
+      "explanation": "ลืมร่ม → จึงเปียก เป็นผลลัพธ์ ใช้ so"
+    },
+    {
+      "id": "c09",
+      "topic": "connectors",
+      "subtopic": "Connectors · so",
+      "format": "mcq",
+      "prompt": "The test was easier than I expected, ________ I finished it in thirty minutes.",
+      "choices": [
+        "although",
+        "because",
+        "so",
+        "otherwise"
+      ],
+      "answerIndex": 2,
+      "explanation": "ข้อสอบง่ายกว่าที่คิด → จึงทำเสร็จใน 30 นาที ใช้ so"
+    },
+    {
+      "id": "c10",
+      "topic": "connectors",
+      "subtopic": "Connectors · so",
+      "format": "mcq",
+      "prompt": "Which sentence is INCORRECT?",
+      "choices": [
+        "She was sick, so she stayed home.",
+        "It was late, so we took a taxi home.",
+        "Because she was sick, so she stayed home.",
+        "Because she was sick, she stayed home."
+      ],
+      "answerIndex": 2,
+      "explanation": "ห้ามใช้ because กับ so ในประโยคเดียวกัน • เลือกอย่างใดอย่างหนึ่ง: Because she was sick, she stayed home. หรือ She was sick, so she stayed home."
+    },
+    {
+      "id": "c11",
+      "topic": "connectors",
+      "subtopic": "Connectors · because",
+      "format": "mcq",
+      "prompt": "She stayed home ________ she was feeling ill.",
+      "choices": [
+        "otherwise",
+        "so",
+        "because",
+        "although"
+      ],
+      "answerIndex": 2,
+      "explanation": "ตามด้วยสาเหตุ (รู้สึกไม่สบาย) → because = เพราะ"
+    },
+    {
+      "id": "c12",
+      "topic": "connectors",
+      "subtopic": "Connectors · because",
+      "format": "mcq",
+      "prompt": "________ the bridge was under repair, we had to take a detour.",
+      "choices": [
+        "Because",
+        "Although",
+        "So",
+        "Otherwise"
+      ],
+      "answerIndex": 0,
+      "explanation": "สะพานซ่อมอยู่ → เป็นสาเหตุที่ต้องอ้อม → Because (หน้า Dependent Clause ตามด้วย comma)"
+    },
+    {
+      "id": "c13",
+      "topic": "connectors",
+      "subtopic": "Connectors · because",
+      "format": "mcq",
+      "prompt": "Which sentence correctly explains the reason for the canceled flight?",
+      "choices": [
+        "The flight was canceled because the weather was terrible.",
+        "The flight was canceled, so the weather was terrible.",
+        "The weather was terrible; otherwise, the flight was canceled.",
+        "Although the weather was terrible, the flight was canceled."
+      ],
+      "answerIndex": 0,
+      "explanation": "because ตามด้วยสาเหตุ: เที่ยวบินถูกยกเลิกเพราะอากาศแย่มาก • ตัวเลือกที่ใช้ so สลับเหตุกับผล • although แสดงความขัดแย้ง • otherwise = มิฉะนั้น"
+    },
+    {
+      "id": "c14",
+      "topic": "connectors",
+      "subtopic": "Connectors · because",
+      "format": "mcq",
+      "prompt": "He was late for work ________ his car broke down on the highway.",
+      "choices": [
+        "although",
+        "because",
+        "so",
+        "otherwise"
+      ],
+      "answerIndex": 1,
+      "explanation": "รถเสียเป็นสาเหตุที่มาสาย → because"
+    },
+    {
+      "id": "c15",
+      "topic": "connectors",
+      "subtopic": "Connectors · because",
+      "format": "mcq",
+      "prompt": "Which sentence uses “because” correctly?",
+      "choices": [
+        "He went to bed early because of he was tired.",
+        "Because he was tired, he went to bed early.",
+        "Because he was tired, but he went to bed early.",
+        "Because he was tired, so he went to bed early."
+      ],
+      "answerIndex": 1,
+      "explanation": "because + ประธาน + กริยา (clause) • ห้ามใส่ so / but ซ้ำหลัง because clause • “because of” ต้องตามด้วยคำนาม เช่น because of his tiredness ไม่ใช่ตามด้วย clause"
+    },
+    {
+      "id": "c16",
+      "topic": "connectors",
+      "subtopic": "Connectors · otherwise",
+      "format": "mcq",
+      "prompt": "You should write down the address; ________, you may forget it.",
+      "choices": [
+        "although",
+        "because",
+        "otherwise",
+        "so"
+      ],
+      "answerIndex": 2,
+      "explanation": "otherwise = มิฉะนั้น: ถ้าไม่จดที่อยู่ อาจลืมได้"
+    },
+    {
+      "id": "c17",
+      "topic": "connectors",
+      "subtopic": "Connectors · otherwise",
+      "format": "mcq",
+      "prompt": "Hurry up! We have to leave now; ________, we will miss the bus.",
+      "choices": [
+        "because",
+        "although",
+        "otherwise",
+        "so"
+      ],
+      "answerIndex": 2,
+      "explanation": "รีบหน่อย! ถ้าไม่ออกตอนนี้ (มิฉะนั้น) จะพลาดรถเมล์ → otherwise"
+    },
+    {
+      "id": "c18",
+      "topic": "connectors",
+      "subtopic": "Connectors · otherwise",
+      "format": "mcq",
+      "prompt": "Bring a jacket with you; ________, you might feel cold at night.",
+      "choices": [
+        "because",
+        "otherwise",
+        "although",
+        "so"
+      ],
+      "answerIndex": 1,
+      "explanation": "เอาเสื้อคลุมไปด้วย; มิฉะนั้นอาจหนาวตอนกลางคืน → otherwise"
+    },
+    {
+      "id": "c19",
+      "topic": "connectors",
+      "subtopic": "Connectors · otherwise",
+      "format": "mcq",
+      "prompt": "Which sentence correctly uses “otherwise”?",
+      "choices": [
+        "Although you study a little every day, otherwise you will have too much to review before the exam.",
+        "Study a little every day; otherwise, you will have too much to review before the exam.",
+        "Study a little every day, so otherwise you will have too much to review before the exam.",
+        "Because you study a little every day; otherwise, you will have too much to review before the exam."
+      ],
+      "answerIndex": 1,
+      "explanation": "otherwise = มิฉะนั้น/ไม่อย่างนั้น ใช้ตามหลังเครื่องหมาย ; หรือ . • อย่าใช้ so / although / because ซ้อนกับ otherwise จนความหมายขัดกัน"
+    },
+    {
+      "id": "c20",
+      "topic": "connectors",
+      "subtopic": "Connectors · otherwise",
+      "format": "mcq",
+      "prompt": "Take the medicine after dinner; ________, it may upset your stomach.",
+      "choices": [
+        "so",
+        "otherwise",
+        "because",
+        "although"
+      ],
+      "answerIndex": 1,
+      "explanation": "ทานยาหลังอาหาร; มิฉะนั้นอาจระคายกระเพาะ → otherwise"
+    },
+    {
+      "id": "c21",
+      "topic": "connectors",
+      "subtopic": "Connectors · ผสม",
+      "format": "mcq",
+      "prompt": "________ the hotel was expensive, it was fully booked during the holiday.",
+      "choices": [
+        "Otherwise",
+        "Although",
+        "Because",
+        "So"
+      ],
+      "answerIndex": 1,
+      "explanation": "โรงแรมแพงแต่กลับเต็ม = ขัดแย้ง → Although"
+    },
+    {
+      "id": "c22",
+      "topic": "connectors",
+      "subtopic": "Connectors · ผสม",
+      "format": "mcq",
+      "prompt": "Write the time of the meeting in your calendar; ________, you might forget it.",
+      "choices": [
+        "because",
+        "so",
+        "otherwise",
+        "although"
+      ],
+      "answerIndex": 2,
+      "explanation": "จดเวลาไว้; มิฉะนั้นอาจลืม → otherwise"
+    },
+    {
+      "id": "c23",
+      "topic": "connectors",
+      "subtopic": "Connectors · ผสม",
+      "format": "mcq",
+      "prompt": "The teacher spoke slowly, ________ everyone understood the instructions.",
+      "choices": [
+        "otherwise",
+        "because",
+        "so",
+        "although"
+      ],
+      "answerIndex": 2,
+      "explanation": "ครูพูดช้า → ผลคือทุกคนเข้าใจ → so"
+    },
+    {
+      "id": "c24",
+      "topic": "connectors",
+      "subtopic": "Connectors · ผสม",
+      "format": "mcq",
+      "prompt": "We stayed inside ________ the heat outside was dangerous.",
+      "choices": [
+        "so",
+        "because",
+        "otherwise",
+        "although"
+      ],
+      "answerIndex": 1,
+      "explanation": "ข้างนอกอากาศร้อนอันตรายเป็นสาเหตุที่อยู่ข้างใน → because"
+    },
+    {
+      "id": "r01",
+      "topic": "reading",
+      "subtopic": "Reading · A Second Chance",
+      "format": "mcq",
+      "prompt": "What is the main idea of the passage?",
+      "choices": [
+        "Libraries should not allow young people to join reading clubs.",
+        "Teenagers who paint graffiti should always be sent to court.",
+        "Community justice programs aim to make young offenders understand the harm they caused and repair it.",
+        "Restorative justice is too soft for every kind of crime."
+      ],
+      "answerIndex": 2,
+      "explanation": "ทั้งเรื่องเล่าประสบการณ์ของ Maya และอธิบายเป้าหมายของ restorative justice ว่าให้ผู้กระทำผิดเข้าใจความเสียหายและชดเชย/แก้ไข • ตัวเลือกอื่นเป็นรายละเอียดหรือความเห็นของฝ่ายค้านเพียงด้านเดียว",
+      "passageId": "r1"
+    },
+    {
+      "id": "r02",
+      "topic": "reading",
+      "subtopic": "Reading · A Second Chance",
+      "format": "mcq",
+      "prompt": "What did Maya have to do at her first meeting?",
+      "choices": [
+        "She had to listen to the librarian describe the cost and effort of cleaning the wall.",
+        "She had to speak to a judge in court.",
+        "She had to pay a large fine immediately.",
+        "She had to paint the entire library building by herself."
+      ],
+      "answerIndex": 0,
+      "explanation": "เนื้อเรื่องระบุว่า Maya ต้องฟังบรรณารักษ์อธิบายเวลาและเงินที่ห้องสมุดใช้ในการทำความสะอาดผนัง ก่อนขอโทษและตกลงช่วยทาสีผนัง",
+      "passageId": "r1"
+    },
+    {
+      "id": "r03",
+      "topic": "reading",
+      "subtopic": "Reading · A Second Chance",
+      "format": "mcq",
+      "prompt": "The word “offenders” in the passage is closest in meaning to ________.",
+      "choices": [
+        "people who have committed a crime",
+        "people who work as volunteers",
+        "people who have been hurt by a crime",
+        "people who clean public buildings"
+      ],
+      "answerIndex": 0,
+      "explanation": "young offenders ในบริบทนี้หมายถึงเยาวชนที่กระทำความผิด (ไม่ใช่ผู้เสียหายหรืออาสาสมัคร)",
+      "passageId": "r1"
+    },
+    {
+      "id": "r04",
+      "topic": "reading",
+      "subtopic": "Reading · A Second Chance",
+      "format": "mcq",
+      "prompt": "What can be inferred about Maya’s attitude toward the program?",
+      "choices": [
+        "She changed from thinking it was an easy punishment to understanding its real purpose.",
+        "She wanted to be sent to a police station instead.",
+        "She refused to apologize to the librarian.",
+        "She believed it was a waste of time from the beginning."
+      ],
+      "answerIndex": 0,
+      "explanation": "Maya บอกว่าแรกคิดว่าเป็นเพียงบทลงโทษที่เบากว่า แต่เมื่อเห็นสีหน้าบรรณารักษ์ก็ตระหนักว่าการกระทำของเธอส่งผลจริงต่อผู้อื่น",
+      "passageId": "r1"
+    },
+    {
+      "id": "r05",
+      "topic": "reading",
+      "subtopic": "Reading · A Second Chance",
+      "format": "mcq",
+      "prompt": "Which statement would the author most likely agree with?",
+      "choices": [
+        "Restorative justice should replace all courts, including those for serious crimes.",
+        "Critics are right that teenagers should never apologize to their victims.",
+        "Graffiti is not a crime and should not have consequences.",
+        "Restorative justice may work well for minor offenses, though not everyone trusts it for serious ones."
+      ],
+      "answerIndex": 3,
+      "explanation": "ตอนท้ายระบุว่าผู้เชี่ยวชาญส่วนใหญ่เห็นว่าดีสำหรับความผิดเล็กน้อย และผู้คัดค้านกังวลว่าเบาเกินไปสำหรับอาชญากรรมร้ายแรง",
+      "passageId": "r1"
+    },
+    {
+      "id": "r06",
+      "topic": "reading",
+      "subtopic": "Reading · The Price of a Click",
+      "format": "mcq",
+      "prompt": "What is the main purpose of the passage?",
+      "choices": [
+        "To persuade readers to stop shopping online.",
+        "To advertise a new computer program for online stores.",
+        "To show that all online reviews are written by real customers.",
+        "To explain how fake online reviews are detected and how shoppers can protect themselves."
+      ],
+      "answerIndex": 3,
+      "explanation": "บทอ่านอธิบายปัญหา fake reviews วิธีที่เว็บใช้ตรวจสอบ และนิสัยที่ผู้ซื้อควรทำเพื่อป้องกันตัวเอง",
+      "passageId": "r2"
+    },
+    {
+      "id": "r07",
+      "topic": "reading",
+      "subtopic": "Reading · The Price of a Click",
+      "format": "mcq",
+      "prompt": "According to the passage, what do fake reviews often look like?",
+      "choices": [
+        "They are always written in poor grammar.",
+        "They are only posted by verified buyers.",
+        "They never mention details about the product.",
+        "They seem enthusiastic and contain realistic-sounding details."
+      ],
+      "answerIndex": 3,
+      "explanation": "เนื้อเรื่องบอกว่า fake reviews มักฟังดูกระตือรือร้นและมีรายละเอียดที่ดูเหมือนจริง จึงสังเกตได้ยาก",
+      "passageId": "r2"
+    },
+    {
+      "id": "r08",
+      "topic": "reading",
+      "subtopic": "Reading · The Price of a Click",
+      "format": "mcq",
+      "prompt": "The word “suspicious” in the passage is closest in meaning to ________.",
+      "choices": [
+        "easy to understand",
+        "extremely cheap",
+        "written by experts",
+        "likely to be false or dishonest"
+      ],
+      "answerIndex": 3,
+      "explanation": "suspicious reviews = รีวิวที่น่าสงสัย/อาจเป็นของปลอม ในบริบทนี้คือรีวิวที่อาจไม่ใช่ของลูกค้าจริง",
+      "passageId": "r2"
+    },
+    {
+      "id": "r09",
+      "topic": "reading",
+      "subtopic": "Reading · The Price of a Click",
+      "format": "mcq",
+      "prompt": "Why does the author mention “dozens of five-star reviews posted on the same day”?",
+      "choices": [
+        "To prove that popular products are always excellent.",
+        "To show that verified purchases are not important.",
+        "To explain why shoppers should buy products on sale.",
+        "To give an example of a pattern that computer programs look for."
+      ],
+      "answerIndex": 3,
+      "explanation": "ผู้เขียนยกตัวอย่าง “รีวิว 5 ดาวหลายสิบรายการในวันเดียวกัน” เพื่ออธิบายรูปแบบที่โปรแกรมตรวจจับรีวิวที่น่าสงสัยค้นหา",
+      "passageId": "r2"
+    },
+    {
+      "id": "r10",
+      "topic": "reading",
+      "subtopic": "Reading · The Price of a Click",
+      "format": "mcq",
+      "prompt": "What does the author suggest shoppers do?",
+      "choices": [
+        "Only buy products that have five-star ratings.",
+        "Compare information from several reviews and websites.",
+        "Never read reviews written by verified buyers.",
+        "Read a single glowing review carefully before buying."
+      ],
+      "answerIndex": 1,
+      "explanation": "ตอนท้ายแนะนำให้เปรียบเทียบราคา ตรวจสอบนโยบายคืนสินค้า และอ่านรีวิวจากมากกว่าหนึ่งเว็บไซต์ รวมถึงดูความคิดเห็นที่หลากหลายไม่ใช่รีวิวเดียว",
+      "passageId": "r2"
+    },
+    {
+      "id": "r11",
+      "topic": "reading",
+      "subtopic": "Reading · The City That Banned Cars",
+      "format": "mcq",
+      "prompt": "What is the main idea of the passage?",
+      "choices": [
+        "Shop owners in Pontevedra were right to oppose the car ban.",
+        "Public transport is the only way to reduce air pollution.",
+        "Pontevedra’s car-free center has brought environmental and economic benefits, though other cities may need different solutions.",
+        "All cities should immediately ban cars from their centers."
+      ],
+      "answerIndex": 2,
+      "explanation": "บทอ่านเล่าผลลัพธ์ด้านสิ่งแวดล้อมและยอดขายที่เพิ่มขึ้นของ Pontevedra พร้อมระบุว่าเมืองอื่นอาจลอกแบบไม่ได้ง่าย ๆ เพราะขนาดและสภาพอากาศต่างกัน",
+      "passageId": "r3"
+    },
+    {
+      "id": "r12",
+      "topic": "reading",
+      "subtopic": "Reading · The City That Banned Cars",
+      "format": "mcq",
+      "prompt": "Why were many shop owners angry at first?",
+      "choices": [
+        "They thought they would lose customers if people could not park near their shops.",
+        "The city increased taxes on local businesses.",
+        "They wanted to build parking areas on the edge of the center.",
+        "They were not allowed to use the new bus services."
+      ],
+      "answerIndex": 0,
+      "explanation": "เนื้อเรื่องระบุว่าเจ้าของร้านกลัวว่าลูกค้าจะไม่มา ถ้าจอดรถหน้าของไม่ได้",
+      "passageId": "r3"
+    },
+    {
+      "id": "r13",
+      "topic": "reading",
+      "subtopic": "Reading · The City That Banned Cars",
+      "format": "mcq",
+      "prompt": "According to the passage, what happened to local sales after the change?",
+      "choices": [
+        "They increased because pedestrians stopped more often and spent more time in the area.",
+        "They stayed exactly the same for twenty-four years.",
+        "They rose only in shops that sold cars.",
+        "They fell sharply because customers could not drive to the shops."
+      ],
+      "answerIndex": 0,
+      "explanation": "เนื้อเรื่องบอกว่ายอดขายในร้านท้องถิ่นเพิ่มขึ้น เพราะผู้คนเดินช้าลง แวะบ่อยขึ้น และใช้เวลาในพื้นที่มากขึ้น",
+      "passageId": "r3"
+    },
+    {
+      "id": "r14",
+      "topic": "reading",
+      "subtopic": "Reading · The City That Banned Cars",
+      "format": "mcq",
+      "prompt": "The word “mild” in the passage is closest in meaning to ________.",
+      "choices": [
+        "extremely wet and stormy",
+        "very short",
+        "expensive but comfortable",
+        "not too hot or too cold"
+      ],
+      "answerIndex": 3,
+      "explanation": "mild climate = อากาศไม่ร้อนหรือหนาวเกินไป ทำให้เดินสบายได้เกือบทั้งปี",
+      "passageId": "r3"
+    },
+    {
+      "id": "r15",
+      "topic": "reading",
+      "subtopic": "Reading · The City That Banned Cars",
+      "format": "mcq",
+      "prompt": "What does the author say is necessary before a large city can restrict cars?",
+      "choices": [
+        "A small historic center with old buildings.",
+        "A mild climate all year round.",
+        "Excellent public transport.",
+        "Free parking spaces in every street."
+      ],
+      "answerIndex": 2,
+      "explanation": "บทอ่านระบุว่าในเมืองที่พื้นที่กว้างกว่ามาก ระบบขนส่งสาธารณะต้องดีมากก่อนจึงจะจำกัดรถได้",
+      "passageId": "r3"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "v-core-01",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Injection",
+      "short": "การฉีด",
+      "meaning": "การฉีด (เช่น การฉีดยาหรือสารพิษ)",
+      "pos": "คำนาม (n.)",
+      "note": "เกี่ยวข้องกับเข็มหรือการนำของเหลวเข้าสู่ร่างกาย",
+      "hint": "n. • เกี่ยวกับเข็มหรือการนำของเหลวเข้าสู่ร่างกาย"
+    },
+    {
+      "id": "v-core-02",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Pragmatic",
+      "short": "เน้นการปฏิบัติจริง",
+      "meaning": "ที่เน้นการปฏิบัติจริง, ที่ยึดหลักความเป็นจริง",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "ตรงข้ามกับการคิดแบบอุดมคติที่ทำจริงไม่ได้",
+      "hint": "adj. • ตรงข้ามกับแนวคิดเชิงอุดมคติ"
+    },
+    {
+      "id": "v-core-03",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Politically",
+      "short": "ในทางการเมือง",
+      "meaning": "ในทางการเมือง",
+      "pos": "คำวิเศษณ์ (adv.)",
+      "note": "มาจากคำว่า Politics",
+      "hint": "adv. • มาจากคำว่า Politics"
+    },
+    {
+      "id": "v-core-04",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Execution",
+      "short": "การประหารชีวิต",
+      "meaning": "การประหารชีวิต, การดำเนินการ",
+      "pos": "คำนาม (n.)",
+      "note": "ในบริบทกฎหมายมักหมายถึงโทษสูงสุด",
+      "hint": "n. • ในบริบทกฎหมายหมายถึงโทษสูงสุด"
+    },
+    {
+      "id": "v-core-05",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Rehabilitation",
+      "short": "การฟื้นฟู/บำบัดความประพฤติ",
+      "meaning": "การฟื้นฟูสมรรถภาพ, การบำบัดและปรับปรุงความประพฤติ",
+      "pos": "คำนาม (n.)",
+      "note": "กระบวนการทำให้นักโทษหรือผู้ป่วยกลับคืนสู่สภาพปกติ",
+      "hint": "n. • กระบวนการทำให้นักโทษกลับคืนสู่สภาพปกติ"
+    },
+    {
+      "id": "v-core-06",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Philosophical",
+      "short": "เกี่ยวกับปรัชญา",
+      "meaning": "เกี่ยวกับปรัชญา, เชิงปรัชญา",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "มาจากคำว่า Philosophy",
+      "hint": "adj. • มาจากคำว่า Philosophy"
+    },
+    {
+      "id": "v-core-07",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Whereby",
+      "short": "โดยวิธีที่",
+      "meaning": "โดยวิธีที่, ซึ่งโดยสิ่งนั้น",
+      "pos": "คำวิเศษณ์/คำสันธาน (adv./conj.)",
+      "note": "ใช้เชื่อมประโยคเพื่อบอกวิธีการ",
+      "hint": "adv./conj. • ใช้บอกว่าสิ่งนั้นทำงานโดยวิธีใด"
+    },
+    {
+      "id": "v-core-08",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Monetary",
+      "short": "เกี่ยวกับเงินตรา",
+      "meaning": "เกี่ยวกับเงินตรา, ทางการเงิน",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "เกี่ยวข้องกับ Money",
+      "hint": "adj. • เกี่ยวกับเงินตราหรือการเงิน"
+    },
+    {
+      "id": "v-core-09",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Gravity",
+      "short": "ความรุนแรง (ของความผิด)",
+      "meaning": "ความรุนแรง (ของสถานการณ์/ความผิด), แรงโน้มถ่วง",
+      "pos": "คำนาม (n.)",
+      "note": "ในบริบทกฎหมายหมายถึงความร้ายแรงของอาชญากรรม",
+      "hint": "n. • ในบริบทกฎหมาย = ความร้ายแรงของอาชญากรรม"
+    },
+    {
+      "id": "v-core-10",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Locally",
+      "short": "ในท้องถิ่น",
+      "meaning": "ในท้องถิ่น, เฉพาะพื้นที่",
+      "pos": "คำวิเศษณ์ (adv.)",
+      "note": "มาจากคำว่า Local",
+      "hint": "adv. • มาจากคำว่า Local"
+    },
+    {
+      "id": "v-core-11",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Skip",
+      "short": "หลบหนี/ข้ามไป",
+      "meaning": "หลบหนี (เช่น หนีประกัน), ข้ามไป",
+      "pos": "คำกริยา (v.)",
+      "note": "ในทางกฎหมายใช้ในสำนวน Skip bail (หนีประกัน)",
+      "hint": "v. • มักเจอในสำนวน skip bail"
+    },
+    {
+      "id": "v-core-12",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Nominal",
+      "short": "เพียงเล็กน้อย",
+      "meaning": "เพียงเล็กน้อย (เช่น ค่าธรรมเนียม), ในนามเท่านั้น",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "มักใช้กับจำนวนเงินที่น้อยมากเมื่อเทียบกับมูลค่าจริง",
+      "hint": "adj. • มักใช้กับจำนวนเงินที่น้อยมาก"
+    },
+    {
+      "id": "v-core-13",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Constitution",
+      "short": "รัฐธรรมนูญ",
+      "meaning": "รัฐธรรมนูญ, กฎหมายสูงสุดของประเทศ",
+      "pos": "คำนาม (n.)",
+      "note": "กฎหมายหลักที่ใช้ปกครองประเทศ",
+      "hint": "n. • กฎหมายสูงสุดของประเทศ"
+    },
+    {
+      "id": "v-core-14",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Character",
+      "short": "อุปนิสัย/คุณธรรม",
+      "meaning": "อุปนิสัย, คุณธรรมประจำตัว, ตัวละคร",
+      "pos": "คำนาม (n.)",
+      "note": "ลักษณะนิสัยและคุณค่าภายในตัวบุคคล",
+      "hint": "n. • ลักษณะนิสัยและคุณค่าภายในตัวบุคคล"
+    },
+    {
+      "id": "v-core-15",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Slave",
+      "short": "ทาส",
+      "meaning": "ทาส",
+      "pos": "คำนาม (n.)",
+      "note": "บุคคลที่ตกเป็นสมบัติและต้องทำงานรับใช้ผู้อื่นโดยไม่มีอิสระ",
+      "hint": "n. • บุคคลที่ไม่มีอิสระและต้องทำงานรับใช้ผู้อื่น"
+    },
+    {
+      "id": "v-core-16",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Republic",
+      "short": "สาธารณรัฐ",
+      "meaning": "สาธารณรัฐ",
+      "pos": "คำนาม (n.)",
+      "note": "รูปแบบการปกครองที่ไม่มีกษัตริย์เป็นประมุข (ประมุขมาจากการเลือกตั้ง)",
+      "hint": "n. • ปกครองโดยไม่มีกษัตริย์เป็นประมุข"
+    },
+    {
+      "id": "v-core-17",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Physical",
+      "short": "ทางร่างกาย/กายภาพ",
+      "meaning": "ทางร่างกาย, ทางกายภาพ",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "เกี่ยวกับร่างกายที่มองเห็นหรือสัมผัสได้",
+      "hint": "adj. • เกี่ยวกับร่างกายที่มองเห็นหรือสัมผัสได้"
+    },
+    {
+      "id": "v-core-18",
+      "deck": "core",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท",
+      "front": "Discrimination",
+      "short": "การเลือกปฏิบัติ",
+      "meaning": "การเลือกปฏิบัติ, การแบ่งแยกกีดกัน",
+      "pos": "คำนาม (n.)",
+      "note": "การปฏิบัติอย่างไม่เป็นธรรมเพราะความแตกต่างทางเชื้อชาติ เพศ หรือศาสนา",
+      "hint": "n. • ปฏิบัติอย่างไม่เป็นธรรมเพราะความแตกต่าง"
+    },
+    {
+      "id": "v-extra-01",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "First-degree",
+      "short": "ขั้นร้ายแรงที่สุด",
+      "meaning": "ขั้นร้ายแรงที่สุด (เช่น คดีฆาตกรรมโดยไตร่ตรองไว้ก่อน)",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "ใช้ระบุระดับความรุนแรงสูงสุดของอาชญากรรม",
+      "hint": "adj. • ระดับความรุนแรงสูงสุดของอาชญากรรม"
+    },
+    {
+      "id": "v-extra-02",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Betray",
+      "short": "ทรยศ/หักหลัง",
+      "meaning": "ทรยศ, หักหลัง",
+      "pos": "คำกริยา (v.)",
+      "note": "การกระทำที่ทำลายความไว้วางใจของผู้อื่นหรือประเทศชาติ",
+      "hint": "v. • ทำลายความไว้วางใจของผู้อื่นหรือชาติ"
+    },
+    {
+      "id": "v-extra-03",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Routinely",
+      "short": "เป็นประจำ",
+      "meaning": "เป็นประจำ, อย่างสม่ำเสมอตามกิจวัตร",
+      "pos": "คำวิเศษณ์ (adv.)",
+      "note": "มาจากคำว่า Routine",
+      "hint": "adv. • มาจากคำว่า Routine"
+    },
+    {
+      "id": "v-extra-04",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Counterfeiter",
+      "short": "นักปลอมแปลง",
+      "meaning": "นักปลอมแปลง (เช่น ปลอมแปลงธนบัตรหรือเอกสาร)",
+      "pos": "คำนาม (n.)",
+      "note": "ผู้ที่ทำของปลอมขึ้นมาเลียนแบบของจริง",
+      "hint": "n. • คนที่ทำของปลอมเลียนแบบของจริง"
+    },
+    {
+      "id": "v-extra-05",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Deterrent",
+      "short": "สิ่งยับยั้ง/ป้องปราม",
+      "meaning": "สิ่งที่ใช้ยับยั้งหรือป้องปราม (ไม่ให้ทำผิด)",
+      "pos": "คำนาม (n.)",
+      "note": "บทลงโทษที่ทำให้คนกลัวจนไม่กล้ากระทำผิด",
+      "hint": "n. • สิ่งที่ทำให้คนกลัวจนไม่กล้าทำผิด"
+    },
+    {
+      "id": "v-extra-06",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Viable",
+      "short": "เป็นไปได้/ทำได้จริง",
+      "meaning": "ที่เป็นไปได้, ที่สามารถนำไปปฏิบัติได้จริง",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "ทางเลือกหรือแผนการที่สามารถอยู่รอดและทำได้จริง",
+      "hint": "adj. • แผนหรือทางเลือกที่ทำได้จริง"
+    },
+    {
+      "id": "v-extra-07",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Conservative",
+      "short": "อนุรักษนิยม",
+      "meaning": "อนุรักษนิยม, หัวเก่า",
+      "pos": "คำคุณศัพท์/คำนาม (adj./n.)",
+      "note": "ผู้ที่ยึดถือขนบธรรมเนียมเดิม ไม่ชอบการเปลี่ยนแปลง",
+      "hint": "adj./n. • ยึดขนบเดิม ไม่ชอบการเปลี่ยนแปลง"
+    },
+    {
+      "id": "v-extra-08",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Verify",
+      "short": "ตรวจสอบยืนยัน",
+      "meaning": "ตรวจสอบยืนยันความถูกต้อง",
+      "pos": "คำกริยา (v.)",
+      "note": "การเช็กให้แน่ใจว่าเป็นความจริง",
+      "hint": "v. • เช็กให้แน่ใจว่าเป็นความจริง"
+    },
+    {
+      "id": "v-extra-09",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Death row",
+      "short": "แดนประหาร",
+      "meaning": "แดนประหาร",
+      "pos": "คำนาม (n.)",
+      "note": "ส่วนของเรือนจำที่ขังนักโทษรอการประหาร",
+      "hint": "n. • ส่วนของเรือนจำที่ขังนักโทษรอการประหาร"
+    },
+    {
+      "id": "v-extra-10",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Abolish",
+      "short": "ยกเลิก/ล้มล้าง",
+      "meaning": "ยกเลิก, ล้มล้าง (กฎหมายหรือระบบ)",
+      "pos": "คำกริยา (v.)",
+      "note": "การทำให้กฎหมายหรือประเพณีสิ้นสุดลงอย่างเป็นทางการ",
+      "hint": "v. • ทำให้กฎหมายหรือระบบสิ้นสุดอย่างเป็นทางการ"
+    },
+    {
+      "id": "v-extra-11",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Appeal",
+      "short": "ยื่นอุทธรณ์",
+      "meaning": "ยื่นอุทธรณ์, ร้องขอความเห็นใจ",
+      "pos": "คำกริยา/คำนาม (v./n.)",
+      "note": "การขอให้ศาลสูงพิจารณาทบทวนคำตัดสินใหม่",
+      "hint": "v./n. • ขอให้ศาลสูงทบทวนคำตัดสิน"
+    },
+    {
+      "id": "v-extra-12",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Flee",
+      "short": "หลบหนี",
+      "meaning": "หลบหนี (จากอันตรายหรือการจับกุม)",
+      "pos": "คำกริยา (v.)",
+      "note": "รีบหนีออกไปอย่างรวดเร็ว",
+      "hint": "v. • รีบหนีออกไปอย่างรวดเร็ว"
+    },
+    {
+      "id": "v-extra-13",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Fugitive",
+      "short": "ผู้หลบหนีคดี",
+      "meaning": "ผู้หลบหนีคดี, นักโทษหนีคุก",
+      "pos": "คำนาม (n.)",
+      "note": "คนที่กำลังหนีการจับกุมของตำรวจ",
+      "hint": "n. • คนที่กำลังหนีการจับกุมของตำรวจ"
+    },
+    {
+      "id": "v-extra-14",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Capture",
+      "short": "จับกุม/ยึดครอง",
+      "meaning": "จับกุม, ยึดครอง",
+      "pos": "คำกริยา (v.)",
+      "note": "การตามจับตัวผู้หลบหนีได้สำเร็จ",
+      "hint": "v. • ตามจับตัวผู้หลบหนีได้สำเร็จ"
+    },
+    {
+      "id": "v-extra-15",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Arrest",
+      "short": "จับกุม (ตามกฎหมาย)",
+      "meaning": "จับกุม (ตามกฎหมาย)",
+      "pos": "คำกริยา/คำนาม (v./n.)",
+      "note": "การควบคุมตัวผู้ต้องสงสัยโดยเจ้าหน้าที่ตำรวจ",
+      "hint": "v./n. • ควบคุมตัวผู้ต้องสงสัยโดยตำรวจ"
+    },
+    {
+      "id": "v-extra-16",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Charge",
+      "short": "ตั้งข้อหา/เรียกเก็บเงิน",
+      "meaning": "ตั้งข้อหา, เรียกเก็บเงิน",
+      "pos": "คำกริยา/คำนาม (v./n.)",
+      "note": "ในทางกฎหมายหมายถึงการแจ้งข้อกล่าวหาอย่างเป็นทางการ",
+      "hint": "v./n. • แจ้งข้อกล่าวหาอย่างเป็นทางการ"
+    },
+    {
+      "id": "v-extra-17",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Temporarily",
+      "short": "ชั่วคราว",
+      "meaning": "ชั่วคราว",
+      "pos": "คำวิเศษณ์ (adv.)",
+      "note": "มาจากคำว่า Temporary (ไม่ถาวร)",
+      "hint": "adv. • มาจากคำว่า Temporary (ไม่ถาวร)"
+    },
+    {
+      "id": "v-extra-18",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Fee",
+      "short": "ค่าธรรมเนียม",
+      "meaning": "ค่าธรรมเนียม, ค่าบริการ",
+      "pos": "คำนาม (n.)",
+      "note": "เงินที่จ่ายเพื่อแลกกับบริการหรือสิทธิทางกฎหมาย",
+      "hint": "n. • เงินที่จ่ายเพื่อแลกกับบริการหรือสิทธิ"
+    },
+    {
+      "id": "v-extra-19",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Operate",
+      "short": "ดำเนินการ/ใช้งาน",
+      "meaning": "ดำเนินการ, ปฏิบัติการ, ใช้งาน",
+      "pos": "คำกริยา (v.)",
+      "note": "การทำให้ระบบหรือองค์กรทำงาน",
+      "hint": "v. • ทำให้ระบบหรือองค์กรทำงาน"
+    },
+    {
+      "id": "v-extra-20",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Negro",
+      "short": "คำเรียกคนผิวดำในอดีต",
+      "meaning": "คำเรียกคนผิวดำในบริบทประวัติศาสตร์",
+      "pos": "คำนาม (n.)",
+      "note": "คำเรียกคนเชื้อสายแอฟริกันในอดีต (ต้นฉบับสะกดว่า Nagro) • ปัจจุบันไม่ใช้เป็นคำเรียกทั่วไป",
+      "hint": "n. • คำเรียกในประวัติศาสตร์ สะกดในต้นฉบับว่า Nagro"
+    },
+    {
+      "id": "v-extra-21",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Segregation",
+      "short": "การแบ่งแยกเชื้อชาติ/สีผิว",
+      "meaning": "การแบ่งแยกเชื้อชาติหรือสีผิว",
+      "pos": "คำนาม (n.)",
+      "note": "นโยบายแยกคนต่างสีผิวออกจากกันในที่สาธารณะและโรงเรียน",
+      "hint": "n. • แยกคนต่างสีผิวออกจากกันในที่สาธารณะ"
+    },
+    {
+      "id": "v-extra-22",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Blow off steam",
+      "short": "ระบายอารมณ์/คลายเครียด",
+      "meaning": "ระบายอารมณ์, ผ่อนคลายความเครียด",
+      "pos": "สำนวน (idiom)",
+      "note": "การทำกิจกรรมเพื่อปลดปล่อยความโกรธหรือความกดดัน",
+      "hint": "idiom • ทำกิจกรรมเพื่อปลดปล่อยความเครียด"
+    },
+    {
+      "id": "v-extra-23",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Rude awakening",
+      "short": "ตื่นรู้สู่ความจริงอันโหดร้าย",
+      "meaning": "การตื่นรู้สู่ความจริงอันโหดร้าย, ความผิดหวังอย่างแรงเมื่อรู้ความจริง",
+      "pos": "สำนวน/คำนาม (idiom/n.)",
+      "note": "ความตกใจเมื่อพบว่าสถานการณ์จริงเลวร้ายกว่าที่คิด",
+      "hint": "idiom • ความจริงเลวร้ายกว่าที่คิดไว้มาก"
+    },
+    {
+      "id": "v-extra-24",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Ghetto",
+      "short": "ย่านเสื่อมโทรม/ที่รวมกลุ่มด้อยโอกาส",
+      "meaning": "ย่านเสื่อมโทรมหรือย่านที่ชนกลุ่มน้อยถูกบังคับให้อยู่อาศัย",
+      "pos": "คำนาม (n.)",
+      "note": "พื้นที่แออัดในเมืองที่กลุ่มคนด้อยโอกาสอาศัยอยู่รวมกัน",
+      "hint": "n. • พื้นที่แออัดที่กลุ่มคนด้อยโอกาสอาศัยรวมกัน"
+    },
+    {
+      "id": "v-extra-25",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Creed",
+      "short": "ลัทธิ/หลักศรัทธา",
+      "meaning": "ลัทธิ, ความเชื่อ, หลักศรัทธา",
+      "pos": "คำนาม (n.)",
+      "note": "ชุดความเชื่อทางศาสนาหรือหลักการดำเนินชีวิต",
+      "hint": "n. • ชุดความเชื่อทางศาสนาหรือหลักในการดำเนินชีวิต"
+    },
+    {
+      "id": "v-extra-26",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Pilgrim",
+      "short": "ผู้แสวงบุญ",
+      "meaning": "ผู้แสวงบุญ, ผู้เดินทางเพื่อศาสนา",
+      "pos": "คำนาม (n.)",
+      "note": "ผู้เดินทางไปยังสถานที่ศักดิ์สิทธิ์ หรือผู้ตั้งถิ่นฐานยุคแรกในอเมริกา",
+      "hint": "n. • ผู้เดินทางไปยังสถานที่ศักดิ์สิทธิ์"
+    },
+    {
+      "id": "v-extra-27",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Peak",
+      "short": "จุดสูงสุด/ยอดเขา",
+      "meaning": "จุดสูงสุด, ยอดเขา",
+      "pos": "คำนาม (n.)",
+      "note": "ระดับที่สูงที่สุดของสิ่งใดสิ่งหนึ่ง",
+      "hint": "n. • ระดับที่สูงที่สุดของสิ่งใดสิ่งหนึ่ง"
+    },
+    {
+      "id": "v-extra-28",
+      "deck": "extra",
+      "group": "vocab",
+      "category": "คำศัพท์ประจำบท (เพิ่มเติม)",
+      "front": "Spiritual",
+      "short": "ทางจิตวิญญาณ",
+      "meaning": "ทางจิตวิญญาณ, เกี่ยวกับจิตใจและศาสนา",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "มาจากคำว่า Spirit (ไม่ใช่ทางวัตถุหรือร่างกาย)",
+      "hint": "adj. • เกี่ยวกับจิตใจและศาสนา"
+    },
+    {
+      "id": "v-story-01",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Penalty",
+      "short": "บทลงโทษ",
+      "meaning": "บทลงโทษ, โทษทัณฑ์",
+      "pos": "คำนาม (n.)",
+      "note": "",
+      "hint": "คำนาม (n.) • ขึ้นต้นด้วย “P”"
+    },
+    {
+      "id": "v-story-02",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Treason",
+      "short": "การกบฏ/ทรยศต่อชาติ",
+      "meaning": "การกบฏ, การทรยศต่อชาติ",
+      "pos": "คำนาม (n.)",
+      "note": "",
+      "hint": "คำนาม (n.) • ขึ้นต้นด้วย “T”"
+    },
+    {
+      "id": "v-story-03",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Rape",
+      "short": "การข่มขืนกระทำชำเรา",
+      "meaning": "การข่มขืนกระทำชำเรา",
+      "pos": "คำนาม/คำกริยา (n./v.)",
+      "note": "",
+      "hint": "คำนาม/คำกริยา (n./v.) • ขึ้นต้นด้วย “R”"
+    },
+    {
+      "id": "v-story-04",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Guilty",
+      "short": "มีความผิด",
+      "meaning": "มีความผิด (ตามคำตัดสิน)",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "",
+      "hint": "คำคุณศัพท์ (adj.) • ขึ้นต้นด้วย “G”"
+    },
+    {
+      "id": "v-story-05",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Burglars",
+      "short": "โจรย่องเบา/ขโมยงัดบ้าน",
+      "meaning": "โจรย่องเบา, ขโมยงัดแงะบ้าน",
+      "pos": "คำนามพหูพจน์ (n.)",
+      "note": "",
+      "hint": "คำนามพหูพจน์ (n.) • ขึ้นต้นด้วย “B”"
+    },
+    {
+      "id": "v-story-06",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Economic",
+      "short": "เกี่ยวกับเศรษฐกิจ",
+      "meaning": "เกี่ยวกับเศรษฐกิจ",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "",
+      "hint": "คำคุณศัพท์ (adj.) • ขึ้นต้นด้วย “E”"
+    },
+    {
+      "id": "v-story-07",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Executed",
+      "short": "ถูกประหารชีวิต",
+      "meaning": "ถูกประหารชีวิต",
+      "pos": "คำกริยาช่อง 2/3 (v.)",
+      "note": "",
+      "hint": "คำกริยาช่อง 2/3 (v.) • ขึ้นต้นด้วย “E”"
+    },
+    {
+      "id": "v-story-08",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Affordable",
+      "short": "ราคาจับต้องได้",
+      "meaning": "ที่มีราคาพอจ่ายไหว, ไม่แพงเกินไป",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "สะกดมาตรฐานคือ affordable (ในต้นฉบับมีรูป Affordabal)",
+      "hint": "คำคุณศัพท์ (adj.) • ขึ้นต้นด้วย “A”"
+    },
+    {
+      "id": "v-story-09",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Convicted",
+      "short": "ถูกตัดสินว่ามีความผิด",
+      "meaning": "ถูกตัดสินว่ามีความผิด",
+      "pos": "คำคุณศัพท์/คำกริยา (adj./v.)",
+      "note": "",
+      "hint": "คำคุณศัพท์/คำกริยา (adj./v.) • ขึ้นต้นด้วย “C”"
+    },
+    {
+      "id": "v-story-10",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Considered",
+      "short": "ถูกพิจารณา/ถือว่าเป็น",
+      "meaning": "ถูกพิจารณา, ถือว่าเป็น",
+      "pos": "คำกริยาช่อง 2/3 (v.)",
+      "note": "",
+      "hint": "คำกริยาช่อง 2/3 (v.) • ขึ้นต้นด้วย “C”"
+    },
+    {
+      "id": "v-story-11",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Opponents",
+      "short": "ฝ่ายตรงข้าม/ผู้คัดค้าน",
+      "meaning": "ฝ่ายตรงข้าม, ผู้คัดค้าน",
+      "pos": "คำนามพหูพจน์ (n.)",
+      "note": "",
+      "hint": "คำนามพหูพจน์ (n.) • ขึ้นต้นด้วย “O”"
+    },
+    {
+      "id": "v-story-12",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Virginia",
+      "short": "รัฐเวอร์จิเนีย (สหรัฐฯ)",
+      "meaning": "รัฐเวอร์จิเนีย (ในสหรัฐอเมริกา)",
+      "pos": "คำนามเฉพาะ (proper n.)",
+      "note": "",
+      "hint": "คำนามเฉพาะ (proper n.) • ขึ้นต้นด้วย “V”"
+    },
+    {
+      "id": "v-story-13",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Governor",
+      "short": "ผู้ว่าการรัฐ",
+      "meaning": "ผู้ว่าการรัฐ",
+      "pos": "คำนาม (n.)",
+      "note": "",
+      "hint": "คำนาม (n.) • ขึ้นต้นด้วย “G”"
+    },
+    {
+      "id": "v-story-14",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Described",
+      "short": "อธิบาย/บรรยาย",
+      "meaning": "อธิบาย, บรรยายลักษณะ",
+      "pos": "คำกริยาช่อง 2/3 (v.)",
+      "note": "",
+      "hint": "คำกริยาช่อง 2/3 (v.) • ขึ้นต้นด้วย “D”"
+    },
+    {
+      "id": "v-story-15",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Several",
+      "short": "หลาย/จำนวนหนึ่ง",
+      "meaning": "หลาย, จำนวนหนึ่ง",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "",
+      "hint": "คำคุณศัพท์ (adj.) • ขึ้นต้นด้วย “S”"
+    },
+    {
+      "id": "v-story-16",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Legal",
+      "short": "เกี่ยวกับกฎหมาย/ชอบด้วยกฎหมาย",
+      "meaning": "ถูกต้องตามกฎหมาย, เกี่ยวกับกฎหมาย",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "",
+      "hint": "คำคุณศัพท์ (adj.) • ขึ้นต้นด้วย “L”"
+    },
+    {
+      "id": "v-story-17",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Opinion",
+      "short": "ความคิดเห็น/คำวินิจฉัย",
+      "meaning": "ความคิดเห็น, คำวินิจฉัย",
+      "pos": "คำนาม (n.)",
+      "note": "",
+      "hint": "คำนาม (n.) • ขึ้นต้นด้วย “O”"
+    },
+    {
+      "id": "v-story-18",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Majority",
+      "short": "เสียงส่วนใหญ่",
+      "meaning": "เสียงส่วนใหญ่, คนส่วนใหญ่",
+      "pos": "คำนาม (n.)",
+      "note": "",
+      "hint": "คำนาม (n.) • ขึ้นต้นด้วย “M”"
+    },
+    {
+      "id": "v-story-19",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Preferred",
+      "short": "ชอบ/เลือกมากกว่า",
+      "meaning": "ชอบมากกว่า, เลือกมากกว่า",
+      "pos": "คำกริยาช่อง 2/3 (v.)",
+      "note": "",
+      "hint": "คำกริยาช่อง 2/3 (v.) • ขึ้นต้นด้วย “P”"
+    },
+    {
+      "id": "v-story-20",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Current",
+      "short": "ปัจจุบัน/ที่เป็นอยู่ในขณะนี้",
+      "meaning": "ปัจจุบัน, ที่เป็นอยู่ในขณะนี้",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "",
+      "hint": "คำคุณศัพท์ (adj.) • ขึ้นต้นด้วย “C”"
+    },
+    {
+      "id": "v-story-21",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Wealthier",
+      "short": "ร่ำรวยกว่า",
+      "meaning": "ร่ำรวยกว่า, มั่งคั่งกว่า",
+      "pos": "คำคุณศัพท์ขั้นกว่า (adj.)",
+      "note": "",
+      "hint": "คำคุณศัพท์ขั้นกว่า (adj.) • ขึ้นต้นด้วย “W”"
+    },
+    {
+      "id": "v-story-22",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Tend to",
+      "short": "มีแนวโน้มที่จะ",
+      "meaning": "มีแนวโน้มที่จะ",
+      "pos": "กริยาวลี (v. phrase)",
+      "note": "",
+      "hint": "กริยาวลี (v. phrase) • ขึ้นต้นด้วย “T”"
+    },
+    {
+      "id": "v-story-23",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Entertainment",
+      "short": "ความบันเทิง",
+      "meaning": "ความบันเทิง",
+      "pos": "คำนาม (n.)",
+      "note": "",
+      "hint": "คำนาม (n.) • ขึ้นต้นด้วย “E”"
+    },
+    {
+      "id": "v-story-24",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Accused",
+      "short": "ผู้ถูกกล่าวหา",
+      "meaning": "ผู้ถูกกล่าวหา, กล่าวหา",
+      "pos": "คำนาม/คำกริยา (n./v.)",
+      "note": "",
+      "hint": "คำนาม/คำกริยา (n./v.) • ขึ้นต้นด้วย “A”"
+    },
+    {
+      "id": "v-story-25",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Authorities",
+      "short": "เจ้าหน้าที่ผู้มีอำนาจ",
+      "meaning": "เจ้าหน้าที่ผู้มีอำนาจ, ทางการ",
+      "pos": "คำนามพหูพจน์ (n.)",
+      "note": "",
+      "hint": "คำนามพหูพจน์ (n.) • ขึ้นต้นด้วย “A”"
+    },
+    {
+      "id": "v-story-26",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Bail",
+      "short": "การประกันตัว/เงินประกัน",
+      "meaning": "การประกันตัว, เงินประกัน",
+      "pos": "คำนาม/คำกริยา (n./v.)",
+      "note": "",
+      "hint": "คำนาม/คำกริยา (n./v.) • ขึ้นต้นด้วย “B”"
+    },
+    {
+      "id": "v-story-27",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Depends",
+      "short": "ขึ้นอยู่กับ",
+      "meaning": "ขึ้นอยู่กับ",
+      "pos": "คำกริยา (v.)",
+      "note": "",
+      "hint": "คำกริยา (v.) • ขึ้นต้นด้วย “D”"
+    },
+    {
+      "id": "v-story-28",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Enforcement",
+      "short": "การบังคับใช้กฎหมาย",
+      "meaning": "การบังคับใช้ (กฎหมาย)",
+      "pos": "คำนาม (n.)",
+      "note": "",
+      "hint": "คำนาม (n.) • ขึ้นต้นด้วย “E”"
+    },
+    {
+      "id": "v-story-29",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Jurisdictions",
+      "short": "เขตอำนาจศาล/เขตปกครอง",
+      "meaning": "เขตอำนาจศาล, เขตการปกครอง",
+      "pos": "คำนามพหูพจน์ (n.)",
+      "note": "",
+      "hint": "คำนามพหูพจน์ (n.) • ขึ้นต้นด้วย “J”"
+    },
+    {
+      "id": "v-story-30",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Boundaries",
+      "short": "เขตแดน/ขอบเขต",
+      "meaning": "เขตแดน, ขอบเขต",
+      "pos": "คำนามพหูพจน์ (n.)",
+      "note": "",
+      "hint": "คำนามพหูพจน์ (n.) • ขึ้นต้นด้วย “B”"
+    },
+    {
+      "id": "v-story-31",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Minor",
+      "short": "ผู้เยาว์",
+      "meaning": "ผู้เยาว์ (อายุไม่ถึงเกณฑ์), เล็กน้อย",
+      "pos": "คำนาม/คำคุณศัพท์ (n./adj.)",
+      "note": "",
+      "hint": "คำนาม/คำคุณศัพท์ (n./adj.) • ขึ้นต้นด้วย “M”"
+    },
+    {
+      "id": "v-story-32",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Drugs",
+      "short": "ยาเสพติด/ยารักษาโรค",
+      "meaning": "ยาเสพติด, ยารักษาโรค",
+      "pos": "คำนามพหูพจน์ (n.)",
+      "note": "",
+      "hint": "คำนามพหูพจน์ (n.) • ขึ้นต้นด้วย “D”"
+    },
+    {
+      "id": "v-story-33",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Pay child support",
+      "short": "จ่ายค่าเลี้ยงดูบุตร",
+      "meaning": "จ่ายค่าเลี้ยงดูบุตร",
+      "pos": "วลี (phrase)",
+      "note": "",
+      "hint": "วลี (phrase) • ขึ้นต้นด้วย “P”"
+    },
+    {
+      "id": "v-story-34",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Licenses",
+      "short": "ใบอนุญาต",
+      "meaning": "ใบอนุญาต",
+      "pos": "คำนามพหูพจน์ (n.)",
+      "note": "",
+      "hint": "คำนามพหูพจน์ (n.) • ขึ้นต้นด้วย “L”"
+    },
+    {
+      "id": "v-story-35",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Interestingly",
+      "short": "อย่างน่าสนใจ",
+      "meaning": "อย่างน่าสนใจ",
+      "pos": "คำวิเศษณ์ (adv.)",
+      "note": "",
+      "hint": "คำวิเศษณ์ (adv.) • ขึ้นต้นด้วย “I”"
+    },
+    {
+      "id": "v-story-36",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "States",
+      "short": "รัฐต่างๆ (สหรัฐฯ)",
+      "meaning": "รัฐต่างๆ (ในสหรัฐฯ), กล่าวระบุ",
+      "pos": "คำนาม/คำกริยา (n./v.)",
+      "note": "",
+      "hint": "คำนาม/คำกริยา (n./v.) • ขึ้นต้นด้วย “S”"
+    },
+    {
+      "id": "v-story-37",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Legally",
+      "short": "อย่างถูกต้องตามกฎหมาย",
+      "meaning": "อย่างถูกต้องตามกฎหมาย",
+      "pos": "คำวิเศษณ์ (adv.)",
+      "note": "",
+      "hint": "คำวิเศษณ์ (adv.) • ขึ้นต้นด้วย “L”"
+    },
+    {
+      "id": "v-story-38",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Strict",
+      "short": "เข้มงวด/เคร่งครัด",
+      "meaning": "เข้มงวด, เคร่งครัด",
+      "pos": "คำคุณศัพท์ (adj.)",
+      "note": "",
+      "hint": "คำคุณศัพท์ (adj.) • ขึ้นต้นด้วย “S”"
+    },
+    {
+      "id": "v-story-39",
+      "deck": "story",
+      "group": "vocab",
+      "category": "คำศัพท์จากเนื้อเรื่อง",
+      "front": "Throughout",
+      "short": "ตลอดทั่วทั้ง/ตลอดเวลา",
+      "meaning": "ตลอดทั่วทั้ง, ตลอดเวลา",
+      "pos": "คำบุพบท/คำวิเศษณ์ (prep./adv.)",
+      "note": "",
+      "hint": "คำบุพบท/คำวิเศษณ์ (prep./adv.) • ขึ้นต้นด้วย “T”"
+    },
+    {
+      "id": "w-01",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Simple Sentence",
+      "short": "1 Independent Clause",
+      "meaning": "ประโยคความเดียว: ประธาน + กริยาหลักชุดเดียว (1 Independent Clause) แม้จะมีส่วนขยายหรือกริยาหลายตัวที่ใช้ประธานร่วมกันก็ยังเป็น Simple",
+      "pos": "หลักไวยากรณ์",
+      "note": "เช่น Tom reads books. / The cat sleeps.",
+      "hint": "สูตร 1 IC"
+    },
+    {
+      "id": "w-02",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Compound Sentence",
+      "short": "2+ Independent Clauses",
+      "meaning": "ประโยคความรวม: มี Independent Clause ตั้งแต่ 2 ตัวขึ้นไป เชื่อมด้วย FANBOYS หรือเครื่องหมาย ; โดยแต่ละฝั่งยืนเป็นประโยคได้",
+      "pos": "หลักไวยากรณ์",
+      "note": "เช่น Tom reads, and Mary writes.",
+      "hint": "เชื่อมด้วย FANBOYS หรือ ;"
+    },
+    {
+      "id": "w-03",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Complex Sentence",
+      "short": "1 IC + 1+ Dependent Clause",
+      "meaning": "ประโยคความซ้อน: มี Independent Clause 1 ตัว และ Dependent Clause อย่างน้อย 1 ตัว เชื่อมด้วยคำเชื่อมซับซ้อน เช่น although, because, when, if, while, who",
+      "pos": "หลักไวยากรณ์",
+      "note": "เช่น When Tom reads, he learns.",
+      "hint": "มี DC มาเกาะ IC"
+    },
+    {
+      "id": "w-04",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Compound-Complex Sentence",
+      "short": "2+ IC + 1+ Dependent Clause",
+      "meaning": "ประโยคความรวมผสมความซ้อน: มี Independent Clause อย่างน้อย 2 ตัว และ Dependent Clause อย่างน้อย 1 ตัวในประโยคเดียว",
+      "pos": "หลักไวยากรณ์",
+      "note": "เช่น When Tom reads, he learns, and Mary studies too.",
+      "hint": "มีทั้ง FANBOYS และคำเชื่อมซับซ้อน"
+    },
+    {
+      "id": "w-05",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Independent Clause (IC)",
+      "short": "ยืนเป็นประโยคเดี่ยวได้",
+      "meaning": "กลุ่มคำที่มีประธานและกริยา และสามารถยืนเป็นประโยคเดี่ยวได้โดยไม่ต้องพึ่งส่วนอื่น",
+      "pos": "หลักไวยากรณ์",
+      "note": "เช่น I love chocolate. / The weather is beautiful today.",
+      "hint": "ยืนเดี่ยวได้"
+    },
+    {
+      "id": "w-06",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Dependent Clause (DC)",
+      "short": "ยืนเดี่ยวไม่ได้ ต้องพึ่ง IC",
+      "meaning": "อนุประโยคย่อยที่มีประธานและกริยา แต่ขึ้นต้นด้วยคำเชื่อมซับซ้อนหรือคำสรรพนามเชื่อม จึงยืนเป็นประโยคเดี่ยวไม่ได้",
+      "pos": "หลักไวยากรณ์",
+      "note": "เช่น because it was raining / when she arrives home",
+      "hint": "ขึ้นต้นด้วยคำเชื่อม เช่น because / when / if / although"
+    },
+    {
+      "id": "w-07",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "FANBOYS",
+      "short": "For, And, Nor, But, Or, Yet, So",
+      "meaning": "Coordinating Conjunctions 7 ตัว ใช้เชื่อม Independent Clauses สองตัวให้เท่าเทียมกัน",
+      "pos": "หลักไวยากรณ์",
+      "note": "For = เพราะ, And = และ, Nor = ก็ไม่, But = แต่, Or = หรือ, Yet = แต่, So = ดังนั้น",
+      "hint": "จำ For And Nor But Or Yet So"
+    },
+    {
+      "id": "w-08",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Comma Splice",
+      "short": "ใช้ comma เชื่อม 2 ประโยคผิด",
+      "meaning": "ข้อผิดพลาดจากการใช้เครื่องหมาย comma เชื่อม Independent Clauses สองตัวโดยไม่มีคำเชื่อมหรือ semicolon",
+      "pos": "หลักไวยากรณ์",
+      "note": "ผิด: I like coffee, she likes tea. → ถูก: I like coffee, and she likes tea.",
+      "hint": "comma อย่างเดียวเชื่อม IC ไม่ได้"
+    },
+    {
+      "id": "w-09",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Although",
+      "short": "แม้ว่า / ถึงแม้",
+      "meaning": "ใช้เชื่อม Dependent Clause ที่แสดงความขัดแย้งกับประโยคหลัก: Although + DC, IC",
+      "pos": "หลักไวยากรณ์",
+      "note": "Although it rained, we went out. (แม้ว่าฝนจะตก เราก็ออกไป)",
+      "hint": "สูตร: Although + DC, IC"
+    },
+    {
+      "id": "w-10",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Although ... but",
+      "short": "ห้ามใช้คู่กับ but",
+      "meaning": "ข้อผิดพลาดที่พบบ่อยคือใส่ but ซ้ำหลัง Although ซึ่งไม่ถูกต้องตามหลักไวยากรณ์",
+      "pos": "หลักไวยากรณ์",
+      "note": "ผิด: Although she was tired, but she finished her work. → ถูก: Although she was tired, she finished her work.",
+      "hint": "ตัด but ออกเมื่อมี although"
+    },
+    {
+      "id": "w-11",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "so",
+      "short": "ดังนั้น / จึง (ผลลัพธ์)",
+      "meaning": "ใช้เชื่อมผลลัพธ์ โดยวางอยู่ระหว่าง Independent Clauses สองตัว: IC, so IC (so เป็น FANBOYS)",
+      "pos": "หลักไวยากรณ์",
+      "note": "It was late, so we went home. (ดึกแล้ว ดังนั้นเราจึงกลับบ้าน)",
+      "hint": "สูตร: IC, so + IC"
+    },
+    {
+      "id": "w-12",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "because",
+      "short": "เพราะ / เนื่องจาก (เหตุผล)",
+      "meaning": "ใช้ตามหลัง Independent Clause เพื่อบอกสาเหตุ: IC + because + DC หรือขึ้นต้นประโยคด้วย Because + DC, IC",
+      "pos": "หลักไวยากรณ์",
+      "note": "She stayed home because she was sick. (เธออยู่บ้านเพราะไม่สบาย)",
+      "hint": "สูตร: IC + because + DC"
+    },
+    {
+      "id": "w-13",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "because ... so",
+      "short": "ห้ามใช้คู่กับ so",
+      "meaning": "ข้อผิดพลาดที่พบบ่อยคือใช้ because และ so ในประโยคเดียวกัน ซึ่งถือว่าซ้ำซ้อน",
+      "pos": "หลักไวยากรณ์",
+      "note": "ผิด: Because she was sick, so she stayed home. → ถูก: Because she was sick, she stayed home. หรือ She was sick, so she stayed home.",
+      "hint": "เลือกใช้อย่างใดอย่างหนึ่ง"
+    },
+    {
+      "id": "w-14",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "otherwise",
+      "short": "มิฉะนั้น / ไม่อย่างนั้น",
+      "meaning": "ใช้บอกผลที่จะเกิดขึ้นถ้าไม่ทำสิ่งที่เพิ่งบอกไป: ทำสิ่งนี้; มิฉะนั้นจะเกิดผลไม่ดี",
+      "pos": "หลักไวยากรณ์",
+      "note": "Study now; otherwise, you may fail. (เรียนตอนนี้ มิฉะนั้นอาจสอบตก)",
+      "hint": "สูตร: Clause; otherwise, Clause"
+    },
+    {
+      "id": "w-15",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "otherwise (เครื่องหมาย)",
+      "short": "ใช้ ; หรือ . นำหน้า",
+      "meaning": "otherwise เป็น conjunctive adverb ไม่ใช่ FANBOYS จึงไม่ใช้ comma เชื่อมสองประโยคโดยตรง",
+      "pos": "หลักไวยากรณ์",
+      "note": "ถูก: Hurry up; otherwise, we will be late. / Hurry up. Otherwise, we will be late.",
+      "hint": "ใช้ ; หรือ . ก่อน otherwise"
+    },
+    {
+      "id": "w-16",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Subordinating Conjunctions",
+      "short": "because, when, if, although",
+      "meaning": "คำเชื่อมที่ทำให้อนุประโยคกลายเป็น Dependent Clause เช่น because, when, if, although, since, while, until, after, before",
+      "pos": "หลักไวยากรณ์",
+      "note": "When the rain stops, we will go outside. / Although she was tired, she finished her homework.",
+      "hint": "ทำให้เป็น DC"
+    },
+    {
+      "id": "w-17",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Phrase vs Clause",
+      "short": "Clause ต้องมีประธาน+กริยา",
+      "meaning": "Phrase = กลุ่มคำที่ไม่มีประธานและกริยาครบถ้วน; Clause = กลุ่มคำที่มีประธานและกริยา (อาจเป็น IC หรือ DC ก็ได้)",
+      "pos": "หลักไวยากรณ์",
+      "note": "in the morning = phrase; when she arrives home = clause",
+      "hint": "ดูว่ามีประธาน + กริยาแท้ครบหรือไม่"
+    },
+    {
+      "id": "w-18",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Semicolon (;)",
+      "short": "เชื่อม IC โดยไม่ต้องมี FANBOYS",
+      "meaning": "เครื่องหมาย ; ใช้เชื่อม Independent Clauses สองตัวโดยไม่ต้องใช้คำเชื่อม",
+      "pos": "หลักไวยากรณ์",
+      "note": "I was tired; I still finished my homework.",
+      "hint": "IC ; IC"
+    },
+    {
+      "id": "w-19",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "after reviewing (ในข้อสอบ)",
+      "short": "เป็นวลี ไม่ใช่ Clause",
+      "meaning": "after reviewing all her notes ไม่มีประธานและกริยาแท้ของตัวเอง จึงเป็นวลี ไม่นับเป็น Dependent Clause",
+      "pos": "หลักไวยากรณ์",
+      "note": "She studied hard, and after reviewing all her notes, she felt more confident. = Compound (Cp)",
+      "hint": "ระวังคำว่า reviewing"
+    },
+    {
+      "id": "w-20",
+      "deck": "writing",
+      "group": "writing",
+      "category": "Writing Skill",
+      "front": "Sentence Fragment",
+      "short": "ประโยคไม่สมบูรณ์",
+      "meaning": "กลุ่มคำที่ไม่สมบูรณ์เพราะขาดประธานหรือขาดกริยาหลัก จึงไม่ใช่ประโยคที่สมบูรณ์",
+      "pos": "หลักไวยากรณ์",
+      "note": "ผิด: Is very beautiful. → ถูก: The view is very beautiful.",
+      "hint": "ต้องมีประธาน + กริยา"
+    }
+  ],
+  "matchSets": {
+    "vocab": {
+      "label": "คำศัพท์ทั้งหมด",
+      "items": [
+        {
+          "id": "v-core-01",
+          "left": "Injection",
+          "right": "การฉีด",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-02",
+          "left": "Pragmatic",
+          "right": "เน้นการปฏิบัติจริง",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-03",
+          "left": "Politically",
+          "right": "ในทางการเมือง",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-04",
+          "left": "Execution",
+          "right": "การประหารชีวิต",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-05",
+          "left": "Rehabilitation",
+          "right": "การฟื้นฟู/บำบัดความประพฤติ",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-06",
+          "left": "Philosophical",
+          "right": "เกี่ยวกับปรัชญา",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-07",
+          "left": "Whereby",
+          "right": "โดยวิธีที่",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-08",
+          "left": "Monetary",
+          "right": "เกี่ยวกับเงินตรา",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-09",
+          "left": "Gravity",
+          "right": "ความรุนแรง (ของความผิด)",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-10",
+          "left": "Locally",
+          "right": "ในท้องถิ่น",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-11",
+          "left": "Skip",
+          "right": "หลบหนี/ข้ามไป",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-12",
+          "left": "Nominal",
+          "right": "เพียงเล็กน้อย",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-13",
+          "left": "Constitution",
+          "right": "รัฐธรรมนูญ",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-14",
+          "left": "Character",
+          "right": "อุปนิสัย/คุณธรรม",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-15",
+          "left": "Slave",
+          "right": "ทาส",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-16",
+          "left": "Republic",
+          "right": "สาธารณรัฐ",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-17",
+          "left": "Physical",
+          "right": "ทางร่างกาย/กายภาพ",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-18",
+          "left": "Discrimination",
+          "right": "การเลือกปฏิบัติ",
+          "deck": "core"
+        },
+        {
+          "id": "v-extra-01",
+          "left": "First-degree",
+          "right": "ขั้นร้ายแรงที่สุด",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-02",
+          "left": "Betray",
+          "right": "ทรยศ/หักหลัง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-03",
+          "left": "Routinely",
+          "right": "เป็นประจำ",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-04",
+          "left": "Counterfeiter",
+          "right": "นักปลอมแปลง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-05",
+          "left": "Deterrent",
+          "right": "สิ่งยับยั้ง/ป้องปราม",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-06",
+          "left": "Viable",
+          "right": "เป็นไปได้/ทำได้จริง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-07",
+          "left": "Conservative",
+          "right": "อนุรักษนิยม",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-08",
+          "left": "Verify",
+          "right": "ตรวจสอบยืนยัน",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-09",
+          "left": "Death row",
+          "right": "แดนประหาร",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-10",
+          "left": "Abolish",
+          "right": "ยกเลิก/ล้มล้าง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-11",
+          "left": "Appeal",
+          "right": "ยื่นอุทธรณ์",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-12",
+          "left": "Flee",
+          "right": "หลบหนี",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-13",
+          "left": "Fugitive",
+          "right": "ผู้หลบหนีคดี",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-14",
+          "left": "Capture",
+          "right": "จับกุม/ยึดครอง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-15",
+          "left": "Arrest",
+          "right": "จับกุม (ตามกฎหมาย)",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-16",
+          "left": "Charge",
+          "right": "ตั้งข้อหา/เรียกเก็บเงิน",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-17",
+          "left": "Temporarily",
+          "right": "ชั่วคราว",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-18",
+          "left": "Fee",
+          "right": "ค่าธรรมเนียม",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-19",
+          "left": "Operate",
+          "right": "ดำเนินการ/ใช้งาน",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-20",
+          "left": "Negro",
+          "right": "คำเรียกคนผิวดำในอดีต",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-21",
+          "left": "Segregation",
+          "right": "การแบ่งแยกเชื้อชาติ/สีผิว",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-22",
+          "left": "Blow off steam",
+          "right": "ระบายอารมณ์/คลายเครียด",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-23",
+          "left": "Rude awakening",
+          "right": "ตื่นรู้สู่ความจริงอันโหดร้าย",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-24",
+          "left": "Ghetto",
+          "right": "ย่านเสื่อมโทรม/ที่รวมกลุ่มด้อยโอกาส",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-25",
+          "left": "Creed",
+          "right": "ลัทธิ/หลักศรัทธา",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-26",
+          "left": "Pilgrim",
+          "right": "ผู้แสวงบุญ",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-27",
+          "left": "Peak",
+          "right": "จุดสูงสุด/ยอดเขา",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-28",
+          "left": "Spiritual",
+          "right": "ทางจิตวิญญาณ",
+          "deck": "extra"
+        },
+        {
+          "id": "v-story-01",
+          "left": "Penalty",
+          "right": "บทลงโทษ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-02",
+          "left": "Treason",
+          "right": "การกบฏ/ทรยศต่อชาติ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-03",
+          "left": "Rape",
+          "right": "การข่มขืนกระทำชำเรา",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-04",
+          "left": "Guilty",
+          "right": "มีความผิด",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-05",
+          "left": "Burglars",
+          "right": "โจรย่องเบา/ขโมยงัดบ้าน",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-06",
+          "left": "Economic",
+          "right": "เกี่ยวกับเศรษฐกิจ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-07",
+          "left": "Executed",
+          "right": "ถูกประหารชีวิต",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-08",
+          "left": "Affordable",
+          "right": "ราคาจับต้องได้",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-09",
+          "left": "Convicted",
+          "right": "ถูกตัดสินว่ามีความผิด",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-10",
+          "left": "Considered",
+          "right": "ถูกพิจารณา/ถือว่าเป็น",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-11",
+          "left": "Opponents",
+          "right": "ฝ่ายตรงข้าม/ผู้คัดค้าน",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-12",
+          "left": "Virginia",
+          "right": "รัฐเวอร์จิเนีย (สหรัฐฯ)",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-13",
+          "left": "Governor",
+          "right": "ผู้ว่าการรัฐ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-14",
+          "left": "Described",
+          "right": "อธิบาย/บรรยาย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-15",
+          "left": "Several",
+          "right": "หลาย/จำนวนหนึ่ง",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-16",
+          "left": "Legal",
+          "right": "เกี่ยวกับกฎหมาย/ชอบด้วยกฎหมาย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-17",
+          "left": "Opinion",
+          "right": "ความคิดเห็น/คำวินิจฉัย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-18",
+          "left": "Majority",
+          "right": "เสียงส่วนใหญ่",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-19",
+          "left": "Preferred",
+          "right": "ชอบ/เลือกมากกว่า",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-20",
+          "left": "Current",
+          "right": "ปัจจุบัน/ที่เป็นอยู่ในขณะนี้",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-21",
+          "left": "Wealthier",
+          "right": "ร่ำรวยกว่า",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-22",
+          "left": "Tend to",
+          "right": "มีแนวโน้มที่จะ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-23",
+          "left": "Entertainment",
+          "right": "ความบันเทิง",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-24",
+          "left": "Accused",
+          "right": "ผู้ถูกกล่าวหา",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-25",
+          "left": "Authorities",
+          "right": "เจ้าหน้าที่ผู้มีอำนาจ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-26",
+          "left": "Bail",
+          "right": "การประกันตัว/เงินประกัน",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-27",
+          "left": "Depends",
+          "right": "ขึ้นอยู่กับ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-28",
+          "left": "Enforcement",
+          "right": "การบังคับใช้กฎหมาย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-29",
+          "left": "Jurisdictions",
+          "right": "เขตอำนาจศาล/เขตปกครอง",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-30",
+          "left": "Boundaries",
+          "right": "เขตแดน/ขอบเขต",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-31",
+          "left": "Minor",
+          "right": "ผู้เยาว์",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-32",
+          "left": "Drugs",
+          "right": "ยาเสพติด/ยารักษาโรค",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-33",
+          "left": "Pay child support",
+          "right": "จ่ายค่าเลี้ยงดูบุตร",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-34",
+          "left": "Licenses",
+          "right": "ใบอนุญาต",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-35",
+          "left": "Interestingly",
+          "right": "อย่างน่าสนใจ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-36",
+          "left": "States",
+          "right": "รัฐต่างๆ (สหรัฐฯ)",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-37",
+          "left": "Legally",
+          "right": "อย่างถูกต้องตามกฎหมาย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-38",
+          "left": "Strict",
+          "right": "เข้มงวด/เคร่งครัด",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-39",
+          "left": "Throughout",
+          "right": "ตลอดทั่วทั้ง/ตลอดเวลา",
+          "deck": "story"
+        }
+      ]
+    },
+    "core": {
+      "label": "คำศัพท์ประจำบท",
+      "items": [
+        {
+          "id": "v-core-01",
+          "left": "Injection",
+          "right": "การฉีด",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-02",
+          "left": "Pragmatic",
+          "right": "เน้นการปฏิบัติจริง",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-03",
+          "left": "Politically",
+          "right": "ในทางการเมือง",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-04",
+          "left": "Execution",
+          "right": "การประหารชีวิต",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-05",
+          "left": "Rehabilitation",
+          "right": "การฟื้นฟู/บำบัดความประพฤติ",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-06",
+          "left": "Philosophical",
+          "right": "เกี่ยวกับปรัชญา",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-07",
+          "left": "Whereby",
+          "right": "โดยวิธีที่",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-08",
+          "left": "Monetary",
+          "right": "เกี่ยวกับเงินตรา",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-09",
+          "left": "Gravity",
+          "right": "ความรุนแรง (ของความผิด)",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-10",
+          "left": "Locally",
+          "right": "ในท้องถิ่น",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-11",
+          "left": "Skip",
+          "right": "หลบหนี/ข้ามไป",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-12",
+          "left": "Nominal",
+          "right": "เพียงเล็กน้อย",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-13",
+          "left": "Constitution",
+          "right": "รัฐธรรมนูญ",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-14",
+          "left": "Character",
+          "right": "อุปนิสัย/คุณธรรม",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-15",
+          "left": "Slave",
+          "right": "ทาส",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-16",
+          "left": "Republic",
+          "right": "สาธารณรัฐ",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-17",
+          "left": "Physical",
+          "right": "ทางร่างกาย/กายภาพ",
+          "deck": "core"
+        },
+        {
+          "id": "v-core-18",
+          "left": "Discrimination",
+          "right": "การเลือกปฏิบัติ",
+          "deck": "core"
+        }
+      ]
+    },
+    "extra": {
+      "label": "คำศัพท์เพิ่มเติม",
+      "items": [
+        {
+          "id": "v-extra-01",
+          "left": "First-degree",
+          "right": "ขั้นร้ายแรงที่สุด",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-02",
+          "left": "Betray",
+          "right": "ทรยศ/หักหลัง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-03",
+          "left": "Routinely",
+          "right": "เป็นประจำ",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-04",
+          "left": "Counterfeiter",
+          "right": "นักปลอมแปลง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-05",
+          "left": "Deterrent",
+          "right": "สิ่งยับยั้ง/ป้องปราม",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-06",
+          "left": "Viable",
+          "right": "เป็นไปได้/ทำได้จริง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-07",
+          "left": "Conservative",
+          "right": "อนุรักษนิยม",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-08",
+          "left": "Verify",
+          "right": "ตรวจสอบยืนยัน",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-09",
+          "left": "Death row",
+          "right": "แดนประหาร",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-10",
+          "left": "Abolish",
+          "right": "ยกเลิก/ล้มล้าง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-11",
+          "left": "Appeal",
+          "right": "ยื่นอุทธรณ์",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-12",
+          "left": "Flee",
+          "right": "หลบหนี",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-13",
+          "left": "Fugitive",
+          "right": "ผู้หลบหนีคดี",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-14",
+          "left": "Capture",
+          "right": "จับกุม/ยึดครอง",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-15",
+          "left": "Arrest",
+          "right": "จับกุม (ตามกฎหมาย)",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-16",
+          "left": "Charge",
+          "right": "ตั้งข้อหา/เรียกเก็บเงิน",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-17",
+          "left": "Temporarily",
+          "right": "ชั่วคราว",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-18",
+          "left": "Fee",
+          "right": "ค่าธรรมเนียม",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-19",
+          "left": "Operate",
+          "right": "ดำเนินการ/ใช้งาน",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-20",
+          "left": "Negro",
+          "right": "คำเรียกคนผิวดำในอดีต",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-21",
+          "left": "Segregation",
+          "right": "การแบ่งแยกเชื้อชาติ/สีผิว",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-22",
+          "left": "Blow off steam",
+          "right": "ระบายอารมณ์/คลายเครียด",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-23",
+          "left": "Rude awakening",
+          "right": "ตื่นรู้สู่ความจริงอันโหดร้าย",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-24",
+          "left": "Ghetto",
+          "right": "ย่านเสื่อมโทรม/ที่รวมกลุ่มด้อยโอกาส",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-25",
+          "left": "Creed",
+          "right": "ลัทธิ/หลักศรัทธา",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-26",
+          "left": "Pilgrim",
+          "right": "ผู้แสวงบุญ",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-27",
+          "left": "Peak",
+          "right": "จุดสูงสุด/ยอดเขา",
+          "deck": "extra"
+        },
+        {
+          "id": "v-extra-28",
+          "left": "Spiritual",
+          "right": "ทางจิตวิญญาณ",
+          "deck": "extra"
+        }
+      ]
+    },
+    "story": {
+      "label": "คำศัพท์จากเนื้อเรื่อง",
+      "items": [
+        {
+          "id": "v-story-01",
+          "left": "Penalty",
+          "right": "บทลงโทษ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-02",
+          "left": "Treason",
+          "right": "การกบฏ/ทรยศต่อชาติ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-03",
+          "left": "Rape",
+          "right": "การข่มขืนกระทำชำเรา",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-04",
+          "left": "Guilty",
+          "right": "มีความผิด",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-05",
+          "left": "Burglars",
+          "right": "โจรย่องเบา/ขโมยงัดบ้าน",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-06",
+          "left": "Economic",
+          "right": "เกี่ยวกับเศรษฐกิจ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-07",
+          "left": "Executed",
+          "right": "ถูกประหารชีวิต",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-08",
+          "left": "Affordable",
+          "right": "ราคาจับต้องได้",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-09",
+          "left": "Convicted",
+          "right": "ถูกตัดสินว่ามีความผิด",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-10",
+          "left": "Considered",
+          "right": "ถูกพิจารณา/ถือว่าเป็น",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-11",
+          "left": "Opponents",
+          "right": "ฝ่ายตรงข้าม/ผู้คัดค้าน",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-12",
+          "left": "Virginia",
+          "right": "รัฐเวอร์จิเนีย (สหรัฐฯ)",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-13",
+          "left": "Governor",
+          "right": "ผู้ว่าการรัฐ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-14",
+          "left": "Described",
+          "right": "อธิบาย/บรรยาย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-15",
+          "left": "Several",
+          "right": "หลาย/จำนวนหนึ่ง",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-16",
+          "left": "Legal",
+          "right": "เกี่ยวกับกฎหมาย/ชอบด้วยกฎหมาย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-17",
+          "left": "Opinion",
+          "right": "ความคิดเห็น/คำวินิจฉัย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-18",
+          "left": "Majority",
+          "right": "เสียงส่วนใหญ่",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-19",
+          "left": "Preferred",
+          "right": "ชอบ/เลือกมากกว่า",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-20",
+          "left": "Current",
+          "right": "ปัจจุบัน/ที่เป็นอยู่ในขณะนี้",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-21",
+          "left": "Wealthier",
+          "right": "ร่ำรวยกว่า",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-22",
+          "left": "Tend to",
+          "right": "มีแนวโน้มที่จะ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-23",
+          "left": "Entertainment",
+          "right": "ความบันเทิง",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-24",
+          "left": "Accused",
+          "right": "ผู้ถูกกล่าวหา",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-25",
+          "left": "Authorities",
+          "right": "เจ้าหน้าที่ผู้มีอำนาจ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-26",
+          "left": "Bail",
+          "right": "การประกันตัว/เงินประกัน",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-27",
+          "left": "Depends",
+          "right": "ขึ้นอยู่กับ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-28",
+          "left": "Enforcement",
+          "right": "การบังคับใช้กฎหมาย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-29",
+          "left": "Jurisdictions",
+          "right": "เขตอำนาจศาล/เขตปกครอง",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-30",
+          "left": "Boundaries",
+          "right": "เขตแดน/ขอบเขต",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-31",
+          "left": "Minor",
+          "right": "ผู้เยาว์",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-32",
+          "left": "Drugs",
+          "right": "ยาเสพติด/ยารักษาโรค",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-33",
+          "left": "Pay child support",
+          "right": "จ่ายค่าเลี้ยงดูบุตร",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-34",
+          "left": "Licenses",
+          "right": "ใบอนุญาต",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-35",
+          "left": "Interestingly",
+          "right": "อย่างน่าสนใจ",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-36",
+          "left": "States",
+          "right": "รัฐต่างๆ (สหรัฐฯ)",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-37",
+          "left": "Legally",
+          "right": "อย่างถูกต้องตามกฎหมาย",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-38",
+          "left": "Strict",
+          "right": "เข้มงวด/เคร่งครัด",
+          "deck": "story"
+        },
+        {
+          "id": "v-story-39",
+          "left": "Throughout",
+          "right": "ตลอดทั่วทั้ง/ตลอดเวลา",
+          "deck": "story"
+        }
+      ]
+    },
+    "writing": {
+      "label": "Writing",
+      "items": [
+        {
+          "id": "w-01",
+          "left": "Simple Sentence",
+          "right": "1 Independent Clause",
+          "deck": "writing"
+        },
+        {
+          "id": "w-02",
+          "left": "Compound Sentence",
+          "right": "2+ Independent Clauses",
+          "deck": "writing"
+        },
+        {
+          "id": "w-03",
+          "left": "Complex Sentence",
+          "right": "1 IC + 1+ Dependent Clause",
+          "deck": "writing"
+        },
+        {
+          "id": "w-04",
+          "left": "Compound-Complex Sentence",
+          "right": "2+ IC + 1+ Dependent Clause",
+          "deck": "writing"
+        },
+        {
+          "id": "w-05",
+          "left": "Independent Clause (IC)",
+          "right": "ยืนเป็นประโยคเดี่ยวได้",
+          "deck": "writing"
+        },
+        {
+          "id": "w-06",
+          "left": "Dependent Clause (DC)",
+          "right": "ยืนเดี่ยวไม่ได้ ต้องพึ่ง IC",
+          "deck": "writing"
+        },
+        {
+          "id": "w-07",
+          "left": "FANBOYS",
+          "right": "For, And, Nor, But, Or, Yet, So",
+          "deck": "writing"
+        },
+        {
+          "id": "w-08",
+          "left": "Comma Splice",
+          "right": "ใช้ comma เชื่อม 2 ประโยคผิด",
+          "deck": "writing"
+        },
+        {
+          "id": "w-09",
+          "left": "Although",
+          "right": "แม้ว่า / ถึงแม้",
+          "deck": "writing"
+        },
+        {
+          "id": "w-10",
+          "left": "Although ... but",
+          "right": "ห้ามใช้คู่กับ but",
+          "deck": "writing"
+        },
+        {
+          "id": "w-11",
+          "left": "so",
+          "right": "ดังนั้น / จึง (ผลลัพธ์)",
+          "deck": "writing"
+        },
+        {
+          "id": "w-12",
+          "left": "because",
+          "right": "เพราะ / เนื่องจาก (เหตุผล)",
+          "deck": "writing"
+        },
+        {
+          "id": "w-13",
+          "left": "because ... so",
+          "right": "ห้ามใช้คู่กับ so",
+          "deck": "writing"
+        },
+        {
+          "id": "w-14",
+          "left": "otherwise",
+          "right": "มิฉะนั้น / ไม่อย่างนั้น",
+          "deck": "writing"
+        },
+        {
+          "id": "w-15",
+          "left": "otherwise (เครื่องหมาย)",
+          "right": "ใช้ ; หรือ . นำหน้า",
+          "deck": "writing"
+        },
+        {
+          "id": "w-16",
+          "left": "Subordinating Conjunctions",
+          "right": "because, when, if, although",
+          "deck": "writing"
+        },
+        {
+          "id": "w-17",
+          "left": "Phrase vs Clause",
+          "right": "Clause ต้องมีประธาน+กริยา",
+          "deck": "writing"
+        },
+        {
+          "id": "w-18",
+          "left": "Semicolon (;)",
+          "right": "เชื่อม IC โดยไม่ต้องมี FANBOYS",
+          "deck": "writing"
+        },
+        {
+          "id": "w-19",
+          "left": "after reviewing (ในข้อสอบ)",
+          "right": "เป็นวลี ไม่ใช่ Clause",
+          "deck": "writing"
+        },
+        {
+          "id": "w-20",
+          "left": "Sentence Fragment",
+          "right": "ประโยคไม่สมบูรณ์",
+          "deck": "writing"
+        }
+      ]
+    }
+  }
+}
