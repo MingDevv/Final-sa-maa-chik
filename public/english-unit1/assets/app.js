@@ -67,21 +67,544 @@
     window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
 
-  function speak(text) {
-    if (!('speechSynthesis' in window)) {
-      toast('เบราว์เซอร์นี้ไม่รองรับการออกเสียงคำศัพท์');
+  /* ------------------------------------------------------------
+     Read aloud — one shared voice player for the whole page
+     ------------------------------------------------------------ */
+  const ICON_SPEAK = '<svg class="ic-speak" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  const ICON_STOP = '<svg class="ic-stop" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/></svg>';
+  const SPEECH_RATES = [0.75, 1, 1.25, 1.5];
+  const speechSupported = typeof window.speechSynthesis !== 'undefined' && window.speechSynthesis !== null && typeof window.SpeechSynthesisUtterance === 'function';
+  const synth = speechSupported ? window.speechSynthesis : null;
+
+  const player = {
+    supported: speechSupported,
+    voices: [],
+    enVoice: null, thVoice: null, enBackup: null, thBackup: null,
+    token: 0, key: '', title: '', segments: [], idx: 0,
+    rate: 1, paused: false, done: false, playing: false,
+    started: 0, errors: 0, startedCount: 0, warnedThai: false,
+    currentUtt: null, keepAlive: null, doneTimer: null,
+    highlightEl: null, highlightSelector: null,
+  };
+
+  try {
+    const savedRate = Number(window.localStorage.getItem('english-unit1-rate'));
+    if (SPEECH_RATES.includes(savedRate)) player.rate = savedRate;
+  } catch (err) { /* storage can be blocked */ }
+
+  const NOVELTY_VOICE = /bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|bahh|bad news|good news|albert|fred|junior|ralph|hysterical|deranged/i;
+
+  function voiceScore(v, prefix) {
+    const name = String(v.name || '').toLowerCase();
+    const lang = String(v.lang || '').replace('_', '-').toLowerCase();
+    let score = 0;
+    if (NOVELTY_VOICE.test(name)) score -= 200;
+    if (/natural|neural/.test(name)) score += 80;
+    if (/premium|enhanced/.test(name)) score += 55;
+    if (/google/.test(name)) score += 50;
+    if (/siri/.test(name)) score += 45;
+    if (/online/.test(name)) score += 25;
+    if (prefix === 'en') {
+      if (/\b(samantha|alex|allison|ava|serena|daniel|karen|moira|tessa|libby|sonia|ryan|guy|aria|jenny|zira|david|mark)\b/.test(name)) score += 38;
+      if (lang === 'en-us') score += 9;
+      else if (lang === 'en-gb') score += 6;
+      else if (lang === 'en-au' || lang === 'en-ca') score += 4;
+      else score -= 3;
+    } else {
+      if (/kanya|premwadee|narisa|achara|niwat/.test(name)) score += 40;
+      if (lang === 'th-th') score += 9;
+    }
+    if (v.localService !== false) score += 3;
+    if (v.default) score += 2;
+    return score;
+  }
+
+  function loadVoices() {
+    if (!speechSupported) return;
+    let list = [];
+    try { list = synth.getVoices() || []; } catch (err) { list = []; }
+    if (!list.length) return;
+    player.voices = list;
+    const pick = (prefix) => {
+      const cands = list.filter((v) => String(v.lang || '').replace('_', '-').toLowerCase().startsWith(`${prefix}-`));
+      const ranked = cands.slice().sort((a, b) => voiceScore(b, prefix) - voiceScore(a, prefix));
+      return { best: ranked[0] || null, local: ranked.find((v) => v.localService !== false) || null };
+    };
+    const en = pick('en');
+    const th = pick('th');
+    player.enVoice = en.best && voiceScore(en.best, 'en') > 0 ? en.best : null;
+    player.thVoice = th.best && voiceScore(th.best, 'th') > 0 ? th.best : null;
+    player.enBackup = en.local && en.local !== player.enVoice && voiceScore(en.local, 'en') > 0 ? en.local : null;
+    player.thBackup = th.local && th.local !== player.thVoice && voiceScore(th.local, 'th') > 0 ? th.local : null;
+  }
+
+  function initSpeech() {
+    if (!speechSupported) return;
+    loadVoices();
+    if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', loadVoices);
+    else synth.onvoiceschanged = loadVoices;
+    setTimeout(loadVoices, 250);
+    setTimeout(loadVoices, 1000);
+    window.addEventListener('pagehide', () => { try { synth.cancel(); } catch (err) { /* ignore */ } });
+  }
+
+  function detectSpeechLang(text) {
+    const thai = (String(text).match(/[\u0E00-\u0E7F]/g) || []).length;
+    const latin = (String(text).match(/[A-Za-z]/g) || []).length;
+    if (thai > 0 && latin === 0) return 'th';
+    if (thai >= 2 && thai >= latin * 0.15) return 'th';
+    return 'en';
+  }
+
+  function speechable(text, lang) {
+    let t = String(text == null ? '' : text);
+    t = t.replace(/_{3,}/g, ' blank ');
+    t = t.replace(/(\d)\s*[–—-]\s*(\d)/g, lang === 'th' ? '$1 ถึง $2' : '$1 to $2');
+    t = t.replace(/[•●▪]/g, '. ').replace(/·/g, ', ').replace(/[—–]/g, ', ');
+    t = t.replace(/→|=>/g, ' to ');
+    t = t.replace(/÷/g, lang === 'th' ? ' หาร ' : ' divided by ');
+    t = t.replace(/×/g, lang === 'th' ? ' คูณ ' : ' times ');
+    t = t.replace(/%/g, lang === 'th' ? ' เปอร์เซ็นต์ ' : ' percent ');
+    t = t.replace(/(ข้อ|คะแนน)\s*\/\s*ฉบับ/g, '$1 ต่อ ฉบับ');
+    t = t.replace(/\s*\/\s*/g, lang === 'th' ? ' หรือ ' : ' or ');
+    t = t.replace(/\+/g, lang === 'th' ? ' บวก ' : ' plus ');
+    t = t.replace(/&/g, ' and ');
+    t = t.replace(/=/g, lang === 'th' ? ' เท่ากับ ' : ' equals ');
+    t = t.replace(/[<>]/g, ' ');
+    t = t.replace(/\s+/g, ' ').trim();
+    t = t.replace(/\s+([,.;:!?])/g, '$1').replace(/([,;:])(?=\S)/g, '$1 ');
+    t = t.replace(/^[-–—,.;:]+\s*/, '');
+    return /[A-Za-z0-9\u0E00-\u0E7F]/.test(t) ? t : '';
+  }
+
+  function splitSpeechText(text, lang) {
+    const limit = lang === 'th' ? 140 : 170;
+    let pieces;
+    if (lang === 'en') {
+      // protect decimals such as 1.5 from the sentence splitter
+      const guarded = text.replace(/(\d)\.(\d)/g, '$1\u0001$2');
+      pieces = (guarded.match(/[^.!?]+(?:[.!?]+["')\]]*|$)/g) || [guarded])
+        .map((s) => s.replace(/\u0001/g, '.').trim())
+        .filter(Boolean);
+    } else {
+      pieces = [text];
+    }
+    const out = [];
+    pieces.forEach((piece) => {
+      let rest = piece;
+      while (rest.length > limit) {
+        const win = rest.slice(0, limit + 1);
+        let cut = -1;
+        const patterns = lang === 'en' ? [/[.!?]["')\]]?\s+/g, /[,;:]\s+/g, /\s+/g] : [/[,;]\s*/g, /\s+/g];
+        for (const re of patterns) {
+          let m;
+          let last = -1;
+          while ((m = re.exec(win))) {
+            if (m.index + m[0].length > limit * 0.35) last = m.index + m[0].length;
+          }
+          if (last > 0) { cut = last; break; }
+        }
+        if (cut <= 0) cut = limit;
+        const head = rest.slice(0, cut).trim();
+        if (head) out.push(head);
+        rest = rest.slice(cut).trim();
+      }
+      if (rest) out.push(rest);
+    });
+    const merged = [];
+    out.forEach((piece) => {
+      const prev = merged[merged.length - 1];
+      if (prev && (prev + ' ' + piece).length <= limit && (prev.length < 32 || piece.length < 24)) {
+        merged[merged.length - 1] = `${prev} ${piece}`;
+      } else {
+        merged.push(piece);
+      }
+    });
+    return merged;
+  }
+
+  function textToSegments(raw, opts = {}) {
+    const segments = [];
+    String(raw == null ? '' : raw).split(/\n+/).forEach((line) => {
+      const cleanLine = line.replace(/\s+/g, ' ').trim();
+      if (!cleanLine) return;
+      const lang = opts.lang || detectSpeechLang(cleanLine);
+      const spoken = speechable(cleanLine, lang);
+      if (!spoken) return;
+      splitSpeechText(spoken, lang).forEach((chunk) => {
+        segments.push({ text: chunk, lang, hl: opts.hl || null, slow: !!opts.slow });
+      });
+    });
+    return segments;
+  }
+
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'BUTTON', 'SVG', 'IMG', 'INPUT', 'SELECT', 'TEXTAREA', 'AUDIO', 'VIDEO', 'CANVAS', 'IFRAME', 'HR']);
+  const BLOCK_TAGS = new Set(['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'LI', 'DT', 'DD', 'BLOCKQUOTE', 'SUMMARY', 'FIGCAPTION', 'PRE', 'CAPTION']);
+
+  // Turn a rendered element into readable text blocks without buttons, images or navigation cards.
+  function extractSpokenBlocks(root, skipSelector) {
+    const out = [];
+    if (!root) return out;
+    const skipSel = skipSelector || '.no-read, .no-print';
+    const pushText = (raw) => {
+      String(raw == null ? '' : raw).split(/\n+/).forEach((line) => {
+        const t = line.replace(/\s+/g, ' ').trim();
+        if (t) out.push(t);
+      });
+    };
+    const visit = (el) => {
+      if (!el || el.nodeType !== 1) return;
+      if (SKIP_TAGS.has(el.tagName)) return;
+      if (el.hidden || el.getAttribute('aria-hidden') === 'true') return;
+      let skip = false;
+      try { skip = el.matches(skipSel); } catch (err) { skip = false; }
+      if (skip) return;
+      if (el.tagName === 'TR') {
+        Array.from(el.children).forEach((cell) => {
+          if (cell.tagName === 'TD' || cell.tagName === 'TH') pushText(cell.innerText != null ? cell.innerText : cell.textContent);
+        });
+        return;
+      }
+      if (el.matches && el.matches('.stat-badge')) {
+        // Flex layout puts each child on its own line in innerText; read the badge as one phrase instead.
+        pushText(Array.from(el.children).map((child) => String(child.innerText != null ? child.innerText : child.textContent).trim()).filter(Boolean).join(' '));
+        return;
+      }
+      if (BLOCK_TAGS.has(el.tagName) || !el.children.length) {
+        pushText(el.innerText != null ? el.innerText : el.textContent);
+        return;
+      }
+      let buf = '';
+      const flush = () => { if (buf.trim()) { pushText(buf); buf = ''; } };
+      Array.from(el.childNodes).forEach((child) => {
+        if (child.nodeType === 3) { buf += ` ${child.nodeValue}`; return; }
+        if (child.nodeType !== 1) return;
+        flush();
+        visit(child);
+      });
+      flush();
+    };
+    Array.from(root.children).forEach(visit);
+    return out;
+  }
+
+  function isActiveReadKey(key) {
+    return !!key && player.key === key && player.segments.length > 0 && !player.done;
+  }
+
+  function syncReadButtons() {
+    $$('[data-read-key]').forEach((btn) => {
+      const on = isActiveReadKey(btn.dataset.readKey);
+      btn.classList.toggle('is-reading', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const label = btn.querySelector('.read-label');
+      if (label) {
+        if (!btn.dataset.ariaIdle) btn.dataset.ariaIdle = btn.getAttribute('aria-label') || '';
+        if (btn.dataset.ariaIdle) btn.setAttribute('aria-label', on ? (btn.dataset.ariaStop || 'หยุดอ่าน') : btn.dataset.ariaIdle);
+        if (!btn.dataset.labelStart && !label.dataset.idle) label.dataset.idle = label.textContent;
+        const idle = btn.dataset.labelStart || label.dataset.idle || '';
+        label.textContent = on ? (btn.dataset.labelStop || 'หยุดอ่าน') : idle;
+      }
+      if (btn.classList.contains('fc-audio') || btn.classList.contains('mini-audio')) {
+        btn.setAttribute('aria-label', `${on ? 'หยุดออกเสียง' : 'ออกเสียง'} ${btn.dataset.speakName || ''}`.trim());
+      }
+    });
+  }
+
+  function updateReaderBar() {
+    const bar = $('#readerBar');
+    if (!bar) return;
+    const total = player.segments.length;
+    if (!player.key || !total) {
+      bar.hidden = true;
+      document.body.classList.remove('has-reader-bar');
+      syncReadButtons();
       return;
     }
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      u.rate = 0.9;
-      u.onerror = () => toast('ออกเสียงไม่สำเร็จ ลองกดใหม่อีกครั้ง');
-      window.speechSynthesis.speak(u);
-    } catch (err) {
-      toast('ออกเสียงไม่สำเร็จ ลองกดใหม่อีกครั้ง');
+    bar.hidden = false;
+    document.body.classList.add('has-reader-bar');
+    bar.classList.toggle('is-paused', player.paused);
+    bar.classList.toggle('is-done', player.done);
+    const titleEl = $('#readerTitle');
+    const snippetEl = $('#readerSnippet');
+    if (titleEl) titleEl.textContent = player.title || 'กำลังอ่าน';
+    const seg = player.segments[Math.min(player.idx, total - 1)];
+    const snippet = player.done
+      ? 'อ่านจบแล้ว'
+      : player.paused
+        ? `พักไว้ที่ ${player.idx + 1}/${total} · ${seg ? seg.text : ''}`
+        : (seg ? seg.text : 'กำลังเตรียมเสียง…');
+    if (snippetEl) { snippetEl.textContent = snippet; snippetEl.title = snippet; }
+    const cur = player.done ? total : Math.min(total, player.idx + 1);
+    const fill = $('#readerProgressBar');
+    if (fill) fill.style.width = `${total ? (cur / total) * 100 : 0}%`;
+    const prog = $('#readerProgress');
+    if (prog) {
+      prog.setAttribute('aria-valuemax', String(total));
+      prog.setAttribute('aria-valuenow', String(cur));
     }
+    const toggle = $('#readerToggle');
+    if (toggle) {
+      toggle.disabled = !!player.done;
+      toggle.setAttribute('aria-label', player.paused ? 'อ่านต่อ' : 'พักการอ่าน');
+      toggle.title = player.paused ? 'อ่านต่อ' : 'พักการอ่าน';
+    }
+    const rate = $('#readerRate');
+    if (rate) {
+      rate.textContent = `${player.rate}×`;
+      rate.setAttribute('aria-label', `ความเร็วเสียง ${player.rate} เท่า`);
+    }
+    syncReadButtons();
+  }
+
+  function clearHighlight() {
+    $$('.is-speaking').forEach((el) => el.classList.remove('is-speaking'));
+    player.highlightEl = null;
+    player.highlightSelector = null;
+  }
+
+  function followHighlight(el) {
+    if (!el) return;
+    if (el.matches && el.matches('.passage-text p')) {
+      const box = el.closest('.passage-text');
+      if (!box) return;
+      const boxRect = box.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const target = Math.max(0, box.scrollTop + (elRect.top - boxRect.top) - 10);
+      if (Math.abs(target - box.scrollTop) > 6) box.scrollTo({ top: target, behavior: reduceMotion() ? 'auto' : 'smooth' });
+      return;
+    }
+    if (el.tagName === 'TR') {
+      const r = el.getBoundingClientRect();
+      const topLimit = window.innerWidth <= 1020 ? 156 : 90;
+      const bottomLimit = window.innerHeight - 128;
+      if (r.top < topLimit || r.bottom > bottomLimit) el.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
+  }
+
+  function applyHighlight(selector) {
+    if (!selector) {
+      if (player.highlightEl) clearHighlight();
+      return;
+    }
+    if (player.highlightSelector === selector && player.highlightEl && document.contains(player.highlightEl)) return;
+    clearHighlight();
+    let el = null;
+    try { el = document.querySelector(selector); } catch (err) { el = null; }
+    if (!el) return;
+    el.classList.add('is-speaking');
+    player.highlightEl = el;
+    player.highlightSelector = selector;
+    followHighlight(el);
+  }
+
+  function stopKeepAlive() {
+    if (player.keepAlive) {
+      clearInterval(player.keepAlive);
+      player.keepAlive = null;
+    }
+  }
+
+  // Chrome can silently stop long utterances after ~15 seconds; a gentle resume keeps it awake.
+  function startKeepAlive() {
+    stopKeepAlive();
+    player.keepAlive = setInterval(() => {
+      if (!player.playing || player.paused || !synth) return;
+      try { synth.resume(); } catch (err) { /* ignore */ }
+    }, 7000);
+  }
+
+  function hideReader() {
+    stopKeepAlive();
+    player.key = '';
+    player.title = '';
+    player.segments = [];
+    player.idx = 0;
+    player.playing = false;
+    player.paused = false;
+    player.done = false;
+    player.currentUtt = null;
+    player.started = 0;
+    player.errors = 0;
+    player.startedCount = 0;
+    clearHighlight();
+    updateReaderBar();
+  }
+
+  function stopSpeech() {
+    if (player.doneTimer) {
+      clearTimeout(player.doneTimer);
+      player.doneTimer = null;
+    }
+    player.token++;
+    stopKeepAlive();
+    try { if (synth) synth.cancel(); } catch (err) { /* ignore */ }
+    hideReader();
+  }
+
+  function finishSpeech(token) {
+    if (token !== player.token) return;
+    stopKeepAlive();
+    clearHighlight();
+    player.playing = false;
+    player.paused = false;
+    if (player.startedCount === 0) {
+      toast('อ่านออกเสียงไม่สำเร็จ เครื่องนี้อาจยังไม่มีเสียงอ่าน ลองกดปุ่มอ่านอีกครั้ง');
+      hideReader();
+      return;
+    }
+    player.done = true;
+    updateReaderBar();
+    if (player.doneTimer) clearTimeout(player.doneTimer);
+    player.doneTimer = setTimeout(() => {
+      if (token !== player.token) return;
+      hideReader();
+    }, 1400);
+  }
+
+  function failSpeech(token, message) {
+    if (token !== player.token) return;
+    toast(message || 'อ่านออกเสียงไม่สำเร็จ ลองกดปุ่มอ่านอีกครั้ง');
+    stopSpeech();
+  }
+
+  function speakNext(token) {
+    if (token !== player.token) return;
+    if (player.idx >= player.segments.length) { finishSpeech(token); return; }
+    const seg = player.segments[player.idx];
+    if (!seg) { player.idx++; speakNext(token); return; }
+    const u = new SpeechSynthesisUtterance(seg.text);
+    const wantLang = seg.lang === 'th' ? 'th' : 'en';
+    const voice = wantLang === 'th' ? player.thVoice : player.enVoice;
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang || (wantLang === 'th' ? 'th-TH' : 'en-US');
+    } else {
+      u.lang = wantLang === 'th' ? 'th-TH' : 'en-US';
+    }
+    u.rate = Math.min(2, Math.max(0.5, player.rate * (seg.slow ? 0.85 : 1)));
+    u.pitch = 1;
+    u.volume = 1;
+    player.currentUtt = u; // keep a reference so Chrome does not garbage-collect the utterance
+    player.started = 0;
+    u.onstart = () => {
+      if (token !== player.token) return;
+      player.started = 1;
+      player.startedCount++;
+      player.errors = 0;
+      if (!player.paused) player.playing = true;
+      applyHighlight(seg.hl);
+      updateReaderBar();
+    };
+    u.onend = () => {
+      if (token !== player.token || player.currentUtt !== u) return;
+      player.idx++;
+      speakNext(token);
+    };
+    u.onerror = (ev) => {
+      if (token !== player.token || player.currentUtt !== u) return;
+      const err = ev && ev.error ? ev.error : '';
+      if (err === 'interrupted' || err === 'canceled') { stopSpeech(); return; }
+      player.errors++;
+      player.paused = false;
+      // Network voices can fail offline: retry the same sentence once with a local voice.
+      if (err !== 'language-unavailable' && err !== 'voice-unavailable' && voice && voice.localService === false) {
+        const backup = wantLang === 'th' ? player.thBackup : player.enBackup;
+        if (backup) {
+          if (wantLang === 'th') player.thVoice = backup; else player.enVoice = backup;
+          setTimeout(() => { if (token === player.token) speakNext(token); }, 60);
+          return;
+        }
+      }
+      if (wantLang === 'th' && !player.warnedThai && (err === 'language-unavailable' || err === 'voice-unavailable' || err === 'synthesis-failed')) {
+        player.warnedThai = true;
+        toast('เครื่องนี้ยังไม่มีเสียงภาษาไทย ระบบจะข้ามข้อความภาษาไทยและอ่านเฉพาะภาษาอังกฤษให้ฟัง');
+      }
+      if (player.started === 0 && player.errors >= 4) {
+        failSpeech(token, 'อ่านออกเสียงไม่สำเร็จ เครื่องนี้อาจยังไม่มีเสียงอ่านภาษาอังกฤษ');
+        return;
+      }
+      player.idx++;
+      setTimeout(() => { if (token === player.token) speakNext(token); }, 60);
+    };
+    try {
+      if (player.paused) synth.resume();
+      synth.speak(u);
+    } catch (err) {
+      failSpeech(token, 'อ่านออกเสียงไม่สำเร็จ ลองกดปุ่มอ่านอีกครั้ง');
+      return;
+    }
+    // Watchdog: if a browser silently drops the first speak() right after interrupting old speech, nudge it once.
+    if (player.watchdogFirst && player.idx === 0) {
+      setTimeout(() => {
+        if (token !== player.token || player.currentUtt !== u || player.started || player.paused) return;
+        if (synth.speaking || synth.pending) return;
+        player.watchdogFirst = false;
+        try { synth.speak(u); } catch (err) { /* ignore */ }
+      }, 650);
+    }
+    startKeepAlive();
+    updateReaderBar();
+  }
+
+  function requestSpeech(title, segments, opts = {}) {
+    if (!speechSupported) {
+      toast('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง ลองเปิดใน Safari หรือ Chrome');
+      return;
+    }
+    const clean = (segments || []).filter((s) => s && s.text && s.text.trim());
+    if (!clean.length) { toast('ไม่มีข้อความให้อ่านในส่วนนี้'); return; }
+    loadVoices();
+    if (player.doneTimer) { clearTimeout(player.doneTimer); player.doneTimer = null; }
+    const hadActiveSpeech = !!(synth.speaking || synth.pending);
+    player.token++;
+    stopKeepAlive();
+    try { synth.cancel(); } catch (err) { /* ignore */ }
+    const token = ++player.token;
+    player.key = opts.key || '';
+    player.title = title || 'กำลังอ่าน';
+    player.segments = clean;
+    player.idx = 0;
+    player.watchdogFirst = hadActiveSpeech;
+    player.paused = false;
+    player.done = false;
+    player.playing = false;
+    player.started = 0;
+    player.errors = 0;
+    player.startedCount = 0;
+    player.highlightEl = null;
+    player.highlightSelector = null;
+    clearHighlight();
+    updateReaderBar();
+    speakNext(token);
+  }
+
+  function toggleReader() {
+    if (!synth || !player.segments.length || player.done) return;
+    if (player.paused) {
+      player.paused = false;
+      try { synth.resume(); } catch (err) { /* ignore */ }
+      updateReaderBar();
+      return;
+    }
+    player.paused = true;
+    const token = player.token;
+    try { synth.pause(); } catch (err) { /* ignore */ }
+    updateReaderBar();
+    // Some browsers ignore pause() when it arrives before the utterance has actually started.
+    setTimeout(() => {
+      if (token === player.token && player.paused && synth.speaking && !synth.paused) {
+        try { synth.pause(); } catch (err) { /* ignore */ }
+      }
+    }, 180);
+  }
+
+  function cycleRate() {
+    const i = SPEECH_RATES.indexOf(player.rate);
+    player.rate = SPEECH_RATES[(i + 1) % SPEECH_RATES.length];
+    try { window.localStorage.setItem('english-unit1-rate', String(player.rate)); } catch (err) { /* ignore */ }
+    updateReaderBar();
+    toast(`ความเร็วเสียง ${player.rate}× ใช้ตั้งแต่ช่วงถัดไป`);
   }
 
   /* ------------------------------------------------------------
@@ -93,6 +616,7 @@
     if (!TABS.includes(tab)) tab = 'summary';
     const prev = state.tab;
     if (prev === 'match' && tab !== 'match') pauseMatchTicking();
+    if (prev !== tab) stopSpeech();
     state.tab = tab;
     $$('.tab').forEach((b) => {
       const on = b.dataset.tab === tab;
@@ -135,11 +659,25 @@
         <div class="section-head">
           <span class="section-no">${pad2(i + 1)}</span>
           <h2>${esc(s.title)}</h2>
+          <button type="button" class="read-btn section-read no-print" data-read-section="${esc(s.id)}" data-read-key="section:${esc(s.id)}" data-label-start="อ่านท่อนนี้" data-label-stop="หยุดอ่าน" aria-label="อ่านสรุปท่อน ${esc(s.title)} ให้ฟัง" aria-pressed="false">${ICON_SPEAK}${ICON_STOP}<span class="read-label">อ่านท่อนนี้</span></button>
         </div>
         ${fillCounts(s.html)}
       </article>`).join('');
     renderGlossary();
     updateSummaryNav();
+  }
+
+  function readSummarySection(id) {
+    const key = `section:${id}`;
+    if (isActiveReadKey(key)) { stopSpeech(); return; }
+    const sec = document.getElementById(`sum-${id}`);
+    if (!sec) return;
+    const blocks = extractSpokenBlocks(sec, '.glossary-box, .original-sheet, .quick-grid, .no-print, .no-read, .sr-only, .callout-icon, .step-n, .section-no');
+    const segs = [];
+    blocks.forEach((block) => segs.push(...textToSegments(block)));
+    if (!segs.length) { toast('ไม่มีข้อความให้อ่านในท่อนนี้'); return; }
+    const heading = sec.querySelector('h2');
+    requestSpeech(heading ? heading.textContent.trim() : 'สรุป', segs, { key });
   }
 
   const GLOSSARY_GROUPS = [
@@ -156,7 +694,11 @@
       const cards = vocab.filter((c) => c.deck === deck);
       return cards.map((c) => {
         const search = norm([c.front, c.meaning, c.pos, c.note, c.short].join(' '));
-        return `<tr data-search="${esc(search)}"><td class="word" lang="en">${esc(c.front)}</td><td class="pos">${esc(c.pos)}</td><td>${esc(c.meaning)}${c.note ? `<span class="note">${esc(c.note)}</span>` : ''}</td></tr>`;
+        return `<tr id="gl-${esc(c.id)}" data-card-id="${esc(c.id)}" data-search="${esc(search)}">
+          <td class="word" lang="en"><span class="word-text">${esc(c.front)}</span><button type="button" class="mini-audio no-print" data-read-word="${esc(c.front)}" data-card-id="${esc(c.id)}" data-read-key="word:${esc(c.id)}" data-speak-name="${esc(c.front)}" aria-label="ออกเสียง ${esc(c.front)}" title="ออกเสียงคำนี้" aria-pressed="false">${ICON_SPEAK}${ICON_STOP}</button></td>
+          <td class="pos">${esc(c.pos)}</td>
+          <td>${esc(c.meaning)}${c.note ? `<span class="note">${esc(c.note)}</span>` : ''}</td>
+        </tr>`;
       }).join('');
     };
     holder.className = 'glossary-box';
@@ -166,6 +708,7 @@
         <div class="glossary-search">
           <input id="glossarySearch" type="search" placeholder="ค้นหาคำอังกฤษหรือความหมายไทย…" aria-label="ค้นหาคำศัพท์" autocomplete="off" spellcheck="false">
         </div>
+        <button type="button" class="read-btn sm glossary-read no-print" data-glossary-read data-read-key="glossary" data-label-start="ฟังคำที่แสดง" data-label-stop="หยุดอ่าน" aria-label="อ่านออกเสียงคำศัพท์และความหมายทุกคำที่แสดงอยู่" aria-pressed="false">${ICON_SPEAK}${ICON_STOP}<span class="read-label">ฟังคำที่แสดง</span></button>
         <span class="glossary-count" id="glossaryCount">แสดง 85 จาก 85 คำ</span>
       </div>
       ${GLOSSARY_GROUPS.map((g) => {
@@ -185,9 +728,34 @@
     input.addEventListener('input', filterGlossary);
   }
 
+  function readVocabWord(word, cardId) {
+    const key = `word:${cardId}`;
+    if (isActiveReadKey(key)) { stopSpeech(); return; }
+    const segs = textToSegments(word, { lang: 'en', slow: true, hl: `#gl-${cardId}` });
+    requestSpeech(`คำศัพท์ · ${word}`, segs, { key });
+  }
+
+  function readGlossaryList() {
+    if (isActiveReadKey('glossary')) { stopSpeech(); return; }
+    const segs = [];
+    let visibleCount = 0;
+    $$('.glossary-table tbody tr').forEach((tr) => {
+      if (tr.hidden) return;
+      const card = state.cardById.get(tr.dataset.cardId);
+      if (!card) return;
+      visibleCount++;
+      const hl = `#gl-${card.id}`;
+      segs.push(...textToSegments(card.front, { lang: 'en', slow: true, hl }));
+      segs.push(...textToSegments(card.short || card.meaning, { hl }));
+    });
+    if (!segs.length) { toast('ไม่พบคำศัพท์ที่แสดงอยู่ให้อ่าน'); return; }
+    requestSpeech(`คลังคำศัพท์ที่แสดง ${visibleCount} คำ`, segs, { key: 'glossary' });
+  }
+
   function filterGlossary() {
     const input = $('#glossarySearch');
     if (!input) return;
+    if (isActiveReadKey('glossary')) stopSpeech();
     const needle = norm(input.value);
     const rows = $$('.glossary-table tbody tr');
     let shown = 0;
@@ -263,7 +831,26 @@
     return state.cardById.get(c.order[c.idx]);
   }
 
+  function readCardFront(card) {
+    const key = `card:${card.id}:front`;
+    if (isActiveReadKey(key)) { stopSpeech(); return; }
+    const segs = textToSegments(card.front, { slow: card.group === 'vocab', hl: '#fcCard' });
+    requestSpeech(`การ์ด · ${card.front}`, segs, { key });
+  }
+
+  function readCardBack(card) {
+    const key = `card:${card.id}:back`;
+    if (isActiveReadKey(key)) { stopSpeech(); return; }
+    const segs = [];
+    segs.push(...textToSegments(card.front, { slow: card.group === 'vocab', hl: '#fcCard' }));
+    segs.push(...textToSegments(card.meaning, { hl: '#fcCard' }));
+    if (card.note) segs.push(...textToSegments(card.note, { hl: '#fcCard' }));
+    if (!segs.length) { toast('ไม่พบข้อความบนการ์ดใบนี้'); return; }
+    requestSpeech(`การ์ด · ${card.front}`, segs, { key });
+  }
+
   function renderFlashcard() {
+    stopSpeech();
     const c = state.cards;
     const card = currentCard();
     const total = c.order.length;
@@ -282,27 +869,23 @@
 
     const wordLen = card.front.length;
     const sizeClass = wordLen > 21 ? ' long' : wordLen > 13 ? ' mid' : '';
-    const canSpeak = card.group === 'vocab' && card.id !== 'v-extra-20';
-    const audio = canSpeak
-      ? `<button type="button" class="fc-audio" aria-label="ออกเสียง ${esc(card.front)}" title="ออกเสียงคำนี้">
-           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-         </button>`
-      : '';
+    const audio = `<button type="button" class="fc-audio" data-fc-read="front" data-read-key="card:${esc(card.id)}:front" data-speak-name="${esc(card.front)}" aria-label="ออกเสียง ${esc(card.front)}" aria-pressed="false" title="ออกเสียงคำนี้">${ICON_SPEAK}${ICON_STOP}</button>`;
     const hintSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M20 4v5h-5"/></svg>`;
     $('#flashcardStage').innerHTML = `
       ${audio}
       <div class="fc-scene">
         <div class="fc-card${c.flipped ? ' is-flipped' : ''}" id="fcCard" data-group="${esc(card.group)}" tabindex="0" role="group" aria-label="แฟลชการ์ด ${esc(card.front)} — แตะหรือกด Space เพื่อพลิก">
-          <div class="fc-face fc-front" aria-hidden="${c.flipped ? 'true' : 'false'}">
+          <div class="fc-face fc-front" aria-hidden="${c.flipped ? 'true' : 'false'}"${c.flipped ? ' inert' : ''}>
             <span class="fc-cat">${esc(card.category)}</span>
             <div class="fc-word${sizeClass}" lang="en">${esc(card.front)}</div>
             <div class="fc-tap">${hintSvg} แตะที่การ์ดเพื่อดูคำแปล</div>
           </div>
-          <div class="fc-face fc-back" aria-hidden="${c.flipped ? 'false' : 'true'}">
+          <div class="fc-face fc-back" aria-hidden="${c.flipped ? 'false' : 'true'}"${c.flipped ? '' : ' inert'}>
             <span class="fc-cat">${esc(card.category)}</span>
             <div class="fc-back-word" lang="en">${esc(card.front)}</div>
             <div class="fc-meaning">${esc(card.meaning)}</div>
             <div class="fc-pos">${esc(card.pos)}</div>
+            <button type="button" class="read-btn sm fc-back-audio no-print" data-fc-read="back" data-read-key="card:${esc(card.id)}:back" data-label-start="อ่านคำอธิบาย" data-label-stop="หยุดอ่าน" aria-label="อ่านการ์ด ${esc(card.front)} และคำอธิบายให้ฟัง" aria-pressed="false">${ICON_SPEAK}${ICON_STOP}<span class="read-label">อ่านคำอธิบาย</span></button>
             ${card.note ? `<p class="fc-note">${esc(card.note)}</p>` : ''}
             <div class="fc-tap back">${hintSvg} แตะเพื่อพลิกกลับด้านหน้า</div>
           </div>
@@ -318,8 +901,14 @@
     cardEl.classList.toggle('is-flipped', state.cards.flipped);
     const front = $('.fc-front', cardEl);
     const back = $('.fc-back', cardEl);
-    if (front) front.setAttribute('aria-hidden', state.cards.flipped ? 'true' : 'false');
-    if (back) back.setAttribute('aria-hidden', state.cards.flipped ? 'false' : 'true');
+    if (front) {
+      front.setAttribute('aria-hidden', state.cards.flipped ? 'true' : 'false');
+      front.inert = state.cards.flipped;
+    }
+    if (back) {
+      back.setAttribute('aria-hidden', state.cards.flipped ? 'false' : 'true');
+      back.inert = !state.cards.flipped;
+    }
     $('#cardFlip').textContent = state.cards.flipped ? 'พลิกกลับ' : 'พลิกการ์ด';
   }
 
@@ -379,6 +968,7 @@
   }
 
   function renderQuiz() {
+    stopSpeech();
     const q = state.quiz;
     const root = $('#quizRoot');
     if (q.phase === 'playing') root.innerHTML = renderQuizPlay();
@@ -433,7 +1023,7 @@
         <div><b>${esc(view.title)}</b><span>${esc(view.detail)}</span></div>
         <button type="button" class="btn primary" data-action="start-quiz">เริ่มทำข้อสอบ →</button>
       </div>
-      <p class="setup-hint">สุ่มข้อและสลับตัวเลือกใหม่ทุกครั้ง · มีสรุปคะแนนและหัวข้อที่ควรทบทวน · คีย์ลัด <kbd>1</kbd>–<kbd>4</kbd> เลือกคำตอบ, <kbd>Enter</kbd> ไปข้อถัดไป</p>
+      <p class="setup-hint">สุ่มข้อและสลับตัวเลือกใหม่ทุกครั้ง · มีสรุปคะแนนและหัวข้อที่ควรทบทวน · ระหว่างทำข้อสอบกดปุ่มอ่านให้ฟังเพื่อฟังบทอ่าน โจทย์ และเฉลยได้ · คีย์ลัด <kbd>1</kbd>–<kbd>4</kbd> เลือกคำตอบ, <kbd>Enter</kbd> ไปข้อถัดไป</p>
     </div>`;
   }
 
@@ -525,11 +1115,17 @@
       <details class="passage-box" id="passageDetails"${qz.passageOpen ? ' open' : ''}>
         <summary>
           <span class="p-badge">Unseen Reading</span>
-          <b lang="en">${esc(passage.title)}</b>
+          <b lang="en" id="passageTitle">${esc(passage.title)}</b>
           <span class="p-thai">${esc(passage.thaiTitle)}</span>
           <span class="p-toggle">แตะเพื่อย่อ/ขยายบทอ่าน</span>
         </summary>
-        <div class="passage-text">${passage.text.split('\n\n').map((p) => `<p lang="en">${esc(p)}</p>`).join('')}</div>
+        <div class="passage-text">
+          <div class="passage-tools no-print">
+            <button type="button" class="read-btn sm" data-action="read-passage" data-read-key="passage:${esc(passage.id)}" data-label-start="อ่านบทอ่านให้ฟัง" data-label-stop="หยุดอ่าน" aria-label="อ่านบทอ่าน ${esc(passage.title)} ให้ฟัง" aria-pressed="false">${ICON_SPEAK}${ICON_STOP}<span class="read-label">อ่านบทอ่านให้ฟัง</span></button>
+            <span class="passage-audio-note">เสียงอ่านภาษาอังกฤษ · กดพัก หยุด หรือเปลี่ยนความเร็วได้ที่แถบล่าง</span>
+          </div>
+          ${passage.text.split('\n\n').map((p, i) => `<p lang="en" data-p="${i}">${esc(p)}</p>`).join('')}
+        </div>
       </details>` : '';
 
     const choicesHtml = current.choices.map((choice, i) => {
@@ -551,7 +1147,10 @@
     if (qz.answered) {
       const isGood = qz.answers[qz.idx] && qz.answers[qz.idx].correct;
       explainHtml = `<div class="explain-box ${isGood ? 'is-good' : 'is-bad'}" role="status">
-        <div class="explain-head"><span>${isGood ? '✓ ถูกต้อง' : '✗ ยังไม่ถูก'}</span><span>·</span><span>เฉลย: <span class="ans" lang="en">${esc(current.choices[correctIndex].text)}</span></span></div>
+        <div class="explain-head">
+          <span>${isGood ? '✓ ถูกต้อง' : '✗ ยังไม่ถูก'}</span><span>·</span><span>เฉลย: <span class="ans" lang="en">${esc(current.choices[correctIndex].text)}</span></span>
+          <button type="button" class="read-btn xs explain-read no-print" data-action="read-explain" data-read-key="explain:${esc(q.id)}:${qz.idx}" data-label-start="อ่านเฉลย" data-label-stop="หยุดอ่าน" aria-label="อ่านเฉลยข้อนี้ให้ฟัง" aria-pressed="false">${ICON_SPEAK}${ICON_STOP}<span class="read-label">อ่านเฉลย</span></button>
+        </div>
         <div>${esc(q.explanation)}</div>
       </div>`;
     }
@@ -574,9 +1173,10 @@
         <div class="q-badges">
           <span class="q-badge ${topicBadgeClass(q.topic)}">${esc(topic.th)}</span>
           <span class="q-sub">${esc(q.subtopic)}</span>
+          <button type="button" class="read-btn sm q-read-btn no-print" data-action="read-question" data-read-key="question:${esc(q.id)}:${qz.idx}" data-label-start="อ่านโจทย์ให้ฟัง" data-label-stop="หยุดอ่าน" aria-label="อ่านคำถามและตัวเลือกข้อนี้ให้ฟัง" aria-pressed="false">${ICON_SPEAK}${ICON_STOP}<span class="read-label">อ่านโจทย์ให้ฟัง</span></button>
         </div>
-        <div class="q-prompt"${isVocab ? ' lang="en"' : ''}>${formatPrompt(q.prompt)}</div>
-        ${q.quote ? `<blockquote class="q-quote" lang="en">${esc(q.quote)}</blockquote>` : ''}
+        <div class="q-prompt" id="qPrompt"${isVocab ? ' lang="en"' : ''}>${formatPrompt(q.prompt)}</div>
+        ${q.quote ? `<blockquote class="q-quote" id="qQuote" lang="en">${esc(q.quote)}</blockquote>` : ''}
         <div class="choice-list" role="group" aria-label="ตัวเลือก">${choicesHtml}</div>
         ${explainHtml}
         <div class="quiz-actions">
@@ -585,6 +1185,80 @@
         </div>
       </div>
     </div>`;
+  }
+
+  function readPassage() {
+    const qz = state.quiz;
+    const current = qz.runtime[qz.idx];
+    const pid = current && current.q.passageId;
+    if (!pid) { toast('ข้อนี้ไม่มีบทอ่านให้ฟัง'); return; }
+    const key = `passage:${pid}`;
+    if (isActiveReadKey(key)) { stopSpeech(); return; }
+    const passage = state.passageById.get(pid);
+    if (!passage) return;
+    const details = $('#passageDetails');
+    if (details && !details.open) { details.open = true; qz.passageOpen = true; }
+    const segs = [];
+    segs.push(...textToSegments(passage.title, { lang: 'en', hl: '#passageTitle' }));
+    passage.text.split('\n\n').forEach((para, i) => {
+      segs.push(...textToSegments(para, { lang: 'en', hl: `#passageDetails .passage-text p[data-p="${i}"]` }));
+    });
+    requestSpeech(`บทอ่าน · ${passage.title}`, segs, { key });
+  }
+
+  function readQuestion() {
+    const qz = state.quiz;
+    if (qz.phase !== 'playing') return;
+    const current = qz.runtime[qz.idx];
+    if (!current) return;
+    const q = current.q;
+    const key = `question:${q.id}:${qz.idx}`;
+    if (isActiveReadKey(key)) { stopSpeech(); return; }
+    const letters = ['A', 'B', 'C', 'D'];
+    const segs = [];
+    segs.push(...textToSegments(q.prompt, { hl: '#qPrompt' }));
+    if (q.quote) segs.push(...textToSegments(q.quote, { hl: '#qQuote' }));
+    current.choices.forEach((choice, i) => {
+      segs.push(...textToSegments(`${letters[i]}. ${choice.text}`, { hl: `.choice[data-index="${i}"]` }));
+    });
+    if (!segs.length) { toast('ไม่มีข้อความให้อ่านในข้อนี้'); return; }
+    requestSpeech(`โจทย์ข้อ ${qz.idx + 1}`, segs, { key });
+  }
+
+  function readExplanation() {
+    const qz = state.quiz;
+    const current = qz.runtime[qz.idx];
+    if (!current || !qz.answered) return;
+    const q = current.q;
+    const key = `explain:${q.id}:${qz.idx}`;
+    if (isActiveReadKey(key)) { stopSpeech(); return; }
+    const correct = current.choices.find((c) => c.isCorrect);
+    const segs = [];
+    segs.push(...textToSegments('คำตอบที่ถูกคือ', { lang: 'th' }));
+    if (correct) segs.push(...textToSegments(correct.text, { lang: 'en', hl: '.explain-box .ans' }));
+    if (q.quote) segs.push(...textToSegments(q.quote, { hl: '#qQuote' }));
+    if (q.explanation) segs.push(...textToSegments(q.explanation));
+    requestSpeech(`เฉลยข้อ ${qz.idx + 1}`, segs, { key });
+  }
+
+  function readReviewItem(idx) {
+    const qz = state.quiz;
+    const current = qz.runtime[idx];
+    const ans = qz.answers[idx];
+    if (!current || !ans) return;
+    const key = `review:${idx}`;
+    if (isActiveReadKey(key)) { stopSpeech(); return; }
+    const q = current.q;
+    const itemEl = document.querySelector(`.review-item[data-review="${idx}"]`);
+    if (itemEl && !itemEl.open) itemEl.open = true;
+    const segs = [];
+    segs.push(...textToSegments(q.prompt));
+    if (q.quote) segs.push(...textToSegments(q.quote));
+    segs.push(...textToSegments('คำตอบที่ถูกคือ', { lang: 'th' }));
+    const correct = current.choices[ans.correctIndex];
+    if (correct) segs.push(...textToSegments(correct.text, { lang: 'en' }));
+    if (q.explanation) segs.push(...textToSegments(q.explanation));
+    requestSpeech(`ทบทวนข้อ ${idx + 1}`, segs, { key });
   }
 
   function chooseAnswer(index) {
@@ -686,7 +1360,7 @@
     const reviewHtml = wrong.length
       ? `<div class="review-list">${wrong.map(({ r, i, a }) => {
           const q = r.q;
-          return `<details class="review-item">
+          return `<details class="review-item" data-review="${i}">
             <summary>
               <span class="review-meta">ข้อ ${i + 1} · ${esc(q.subtopic)}</span>
               <span class="review-q"${q.topic === 'vocab' ? ' lang="en"' : ''}>${formatPrompt(q.prompt)}</span>
@@ -696,6 +1370,7 @@
               </span>
             </summary>
             <div class="review-body">
+              <button type="button" class="read-btn xs review-read no-print" data-action="read-review" data-idx="${i}" data-read-key="review:${i}" data-label-start="อ่านเฉลยข้อนี้" data-label-stop="หยุดอ่าน" aria-label="อ่านโจทย์และเฉลยข้อ ${i + 1} ให้ฟัง" aria-pressed="false">${ICON_SPEAK}${ICON_STOP}<span class="read-label">อ่านเฉลยข้อนี้</span></button>
               ${q.quote ? `<div class="r-quote" lang="en">${esc(q.quote)}</div>` : ''}
               <div class="r-exp">${esc(q.explanation)}</div>
             </div>
@@ -959,6 +1634,20 @@
       }
     });
 
+    // shared reader bar
+    $('#readerToggle').addEventListener('click', (e) => { toggleReader(); e.currentTarget.blur(); });
+    $('#readerStop').addEventListener('click', (e) => { stopSpeech(); e.currentTarget.blur(); });
+    $('#readerRate').addEventListener('click', (e) => { cycleRate(); e.currentTarget.blur(); });
+
+    // summary read-aloud + glossary
+    $('#summaryRoot').addEventListener('click', (e) => {
+      const secBtn = e.target.closest('[data-read-section]');
+      if (secBtn) { readSummarySection(secBtn.dataset.readSection); return; }
+      const wordBtn = e.target.closest('[data-read-word]');
+      if (wordBtn) { readVocabWord(wordBtn.dataset.readWord, wordBtn.dataset.cardId); return; }
+      if (e.target.closest('[data-glossary-read]')) readGlossaryList();
+    });
+
     // summary nav + print
     $('#summaryNav').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-sum-target]');
@@ -994,10 +1683,13 @@
       btn.blur();
     });
     $('#flashcardStage').addEventListener('click', (e) => {
-      const audio = e.target.closest('.fc-audio');
-      if (audio) {
+      const audioBtn = e.target.closest('[data-fc-read]');
+      if (audioBtn) {
         const card = currentCard();
-        if (card) speak(card.front);
+        if (card) {
+          if (audioBtn.dataset.fcRead === 'back') readCardBack(card);
+          else readCardFront(card);
+        }
         return;
       }
       if (e.target.closest('#fcCard')) toggleFlip();
@@ -1052,6 +1744,14 @@
         startQuiz(config);
       } else if (action === 'choose-choice') {
         chooseAnswer(Number(btn.dataset.index));
+      } else if (action === 'read-passage') {
+        readPassage();
+      } else if (action === 'read-question') {
+        readQuestion();
+      } else if (action === 'read-explain') {
+        readExplanation();
+      } else if (action === 'read-review') {
+        readReviewItem(Number(btn.dataset.idx));
       } else if (action === 'next-question') {
         nextQuestion();
       } else if (action === 'exit-quiz') {
@@ -1068,7 +1768,20 @@
       }
     });
     quizRoot.addEventListener('toggle', (e) => {
-      if (e.target && e.target.id === 'passageDetails') state.quiz.passageOpen = e.target.open;
+      const target = e.target;
+      if (!target) return;
+      if (target.id === 'passageDetails') {
+        state.quiz.passageOpen = target.open;
+        if (!target.open) {
+          const current = state.quiz.runtime[state.quiz.idx];
+          const pid = current && current.q.passageId;
+          if (pid && isActiveReadKey(`passage:${pid}`)) stopSpeech();
+        }
+      }
+      if (target.classList && target.classList.contains('review-item') && !target.open) {
+        const idx = target.dataset.review;
+        if (idx != null && isActiveReadKey(`review:${idx}`)) stopSpeech();
+      }
     }, true);
 
     // matching
@@ -1161,6 +1874,8 @@
       const h = (location.hash || '').replace('#', '');
       if (TABS.includes(h)) initialTab = h;
     } catch (err) { /* ignore */ }
+
+    initSpeech();
 
     // initial flashcard deck
     setCardFilter('vocab', { render: false });

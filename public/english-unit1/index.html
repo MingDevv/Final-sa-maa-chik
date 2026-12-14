@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/english-unit1/">
-<title>Unit Test 1 · English — สรุป ข้อสอบ แฟลชการ์ด เกมจับคู่</title>
-<meta name="description" content="ติว Unit Test 1 ภาษาอังกฤษ: Vocabulary Text Completion, Sentence Types, Connectors และ Unseen Reading พร้อมข้อสอบ 117 ข้อ แฟลชการ์ด 105 ใบ และเกมจับคู่">
+<title>Unit Test 1 · English — สรุป ข้อสอบ แฟลชการ์ด เกมจับคู่ อ่านออกเสียงได้</title>
+<meta name="description" content="ติว Unit Test 1 ภาษาอังกฤษ: Vocabulary Text Completion, Sentence Types, Connectors และ Unseen Reading พร้อมข้อสอบ 117 ข้อ แฟลชการ์ด 105 ใบ เกมจับคู่ และปุ่มอ่านออกเสียงบทอ่าน โจทย์ คำศัพท์ และเฉลย">
 <meta property="og:title" content="Unit Test 1 · English — สรุป ข้อสอบ แฟลชการ์ด เกมจับคู่">
-<meta property="og:description" content="ติว Unit Test 1: Vocabulary 20 ข้อ · Writing 15 ข้อ · Unseen Reading 5 ข้อ พร้อมเฉลยและคำอธิบายครบทุกข้อ">
+<meta property="og:description" content="ติว Unit Test 1: Vocabulary 20 ข้อ · Writing 15 ข้อ · Unseen Reading 5 ข้อ พร้อมเฉลย คำอธิบาย และอ่านออกเสียงได้ครบทุกส่วน">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://final-crms6.vercel.app/english-unit1/assets/blueprint.png">
 <meta name="twitter:card" content="summary">
@@ -190,6 +190,27 @@
     <span>แหล่งเนื้อหา: แผ่นแนวข้อสอบครู · ชีท Sentences บทที่ 3 · คำศัพท์ U6+U7 Reading 1</span>
   </div>
 </footer>
+
+<div id="readerBar" class="reader-bar no-print" role="region" aria-label="เครื่องเล่นเสียงอ่านออกเสียง" hidden>
+  <span class="reader-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </span>
+  <div class="reader-text">
+    <b id="readerTitle" class="reader-title">กำลังอ่าน</b>
+    <span id="readerSnippet" class="reader-snippet"></span>
+  </div>
+  <div class="reader-controls">
+    <button type="button" id="readerRate" class="reader-btn" aria-label="ความเร็วเสียง ปกติ" title="เปลี่ยนความเร็วเสียง">1×</button>
+    <button type="button" id="readerToggle" class="reader-btn primary" aria-label="พักการอ่าน" title="พักการอ่าน">
+      <svg class="ic-pause" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.3"/></svg>
+      <svg class="ic-play" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+    <button type="button" id="readerStop" class="reader-btn" aria-label="หยุดอ่าน" title="หยุดอ่าน">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+    </button>
+  </div>
+  <div id="readerProgress" class="reader-progress" role="progressbar" aria-label="ความคืบหน้าการอ่าน" aria-valuemin="1" aria-valuemax="1" aria-valuenow="0"><span id="readerProgressBar"></span></div>
+</div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="assets/app.js" defer></script>
