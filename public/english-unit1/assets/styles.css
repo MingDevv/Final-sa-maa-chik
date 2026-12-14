@@ -713,6 +713,7 @@ body.has-reader-bar .footer{padding-bottom:112px}
 .reader-progress{position:absolute;left:16px;right:16px;bottom:6px;height:3px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
 .reader-progress span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f5c451,#fff0b8);transition:width .25s ease}
 .reader-bar.is-done .reader-snippet{color:#f6d26e}
+.reader-bar.is-stalled .reader-snippet{color:#ffd7a1}
 
 /* ---------- responsive ---------- */
 @media (max-width:1020px){

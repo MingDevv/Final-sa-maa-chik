@@ -76,14 +76,18 @@
   const speechSupported = typeof window.speechSynthesis !== 'undefined' && window.speechSynthesis !== null && typeof window.SpeechSynthesisUtterance === 'function';
   const synth = speechSupported ? window.speechSynthesis : null;
 
+  const IS_IOS = /iP(hone|ad|od)/.test(navigator.platform || '')
+    || (/Mac/.test(navigator.platform || '') && typeof document !== 'undefined' && 'ontouchend' in document);
+
   const player = {
     supported: speechSupported,
     voices: [],
     enVoice: null, thVoice: null, enBackup: null, thBackup: null,
-    token: 0, key: '', title: '', segments: [], idx: 0,
+    token: 0, key: '', title: '', segments: [], queue: [], idx: 0,
     rate: 1, paused: false, done: false, playing: false,
-    started: 0, errors: 0, startedCount: 0, warnedThai: false,
-    currentUtt: null, keepAlive: null, doneTimer: null,
+    anyStarted: false, stalled: false, watchdogFirst: false,
+    errors: 0, startedCount: 0, warnedThai: false,
+    keepAlive: null, doneTimer: null, startGuard: null, stallTimer: null,
     highlightEl: null, highlightSelector: null,
   };
 
@@ -146,6 +150,10 @@
     setTimeout(loadVoices, 250);
     setTimeout(loadVoices, 1000);
     window.addEventListener('pagehide', () => { try { synth.cancel(); } catch (err) { /* ignore */ } });
+    // iOS Safari breaks speech after the page is hidden; reset the player so the next tap starts fresh.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && IS_IOS && player.key && !player.done) stopSpeech();
+    });
   }
 
   function detectSpeechLang(text) {
@@ -325,15 +333,16 @@
     document.body.classList.add('has-reader-bar');
     bar.classList.toggle('is-paused', player.paused);
     bar.classList.toggle('is-done', player.done);
+    bar.classList.toggle('is-stalled', player.stalled);
     const titleEl = $('#readerTitle');
     const snippetEl = $('#readerSnippet');
     if (titleEl) titleEl.textContent = player.title || 'กำลังอ่าน';
     const seg = player.segments[Math.min(player.idx, total - 1)];
-    const snippet = player.done
-      ? 'อ่านจบแล้ว'
-      : player.paused
-        ? `พักไว้ที่ ${player.idx + 1}/${total} · ${seg ? seg.text : ''}`
-        : (seg ? seg.text : 'กำลังเตรียมเสียง…');
+    let snippet;
+    if (player.done) snippet = 'อ่านจบแล้ว';
+    else if (player.paused) snippet = `พักไว้ที่ ${player.idx + 1}/${total} · ${seg ? seg.text : ''}`;
+    else if (player.stalled) snippet = 'ยังไม่มีเสียง: เช็กปุ่มปิดเสียงและระดับเสียง แล้วกดปุ่มอ่านอีกครั้ง';
+    else snippet = seg ? seg.text : 'กำลังเตรียมเสียง…';
     if (snippetEl) { snippetEl.textContent = snippet; snippetEl.title = snippet; }
     const cur = player.done ? total : Math.min(total, player.idx + 1);
     const fill = $('#readerProgressBar');
@@ -398,6 +407,11 @@
     followHighlight(el);
   }
 
+  function clearStartGuard() {
+    if (player.startGuard) { clearTimeout(player.startGuard); player.startGuard = null; }
+    if (player.stallTimer) { clearTimeout(player.stallTimer); player.stallTimer = null; }
+  }
+
   function stopKeepAlive() {
     if (player.keepAlive) {
       clearInterval(player.keepAlive);
@@ -405,7 +419,7 @@
     }
   }
 
-  // Chrome can silently stop long utterances after ~15 seconds; a gentle resume keeps it awake.
+  // Chrome can silently stop long speech after ~15 seconds; a gentle resume keeps it awake.
   function startKeepAlive() {
     stopKeepAlive();
     player.keepAlive = setInterval(() => {
@@ -414,17 +428,37 @@
     }, 7000);
   }
 
+  // If no utterance has started after a moment, show a clear hint instead of a silently stuck bar.
+  function scheduleStartGuard(token) {
+    clearStartGuard();
+    player.startGuard = setTimeout(() => {
+      player.startGuard = null;
+      if (token !== player.token || player.anyStarted || player.done) return;
+      try { if (synth.paused) synth.resume(); } catch (err) { /* ignore */ }
+      player.stallTimer = setTimeout(() => {
+        player.stallTimer = null;
+        if (token !== player.token || player.anyStarted || player.done || player.paused) return;
+        player.stalled = true;
+        updateReaderBar();
+        toast('ยังไม่มีเสียงออก: เช็กปุ่มปิดเสียงหรือระดับเสียงบนมือถือ แล้วกดปุ่มอ่านอีกครั้ง');
+      }, 1200);
+    }, 800);
+  }
+
   function hideReader() {
+    clearStartGuard();
     stopKeepAlive();
     player.key = '';
     player.title = '';
     player.segments = [];
+    player.queue = [];
     player.idx = 0;
     player.playing = false;
     player.paused = false;
     player.done = false;
-    player.currentUtt = null;
-    player.started = 0;
+    player.anyStarted = false;
+    player.stalled = false;
+    player.watchdogFirst = false;
     player.errors = 0;
     player.startedCount = 0;
     clearHighlight();
@@ -436,24 +470,35 @@
       clearTimeout(player.doneTimer);
       player.doneTimer = null;
     }
+    clearStartGuard();
     player.token++;
     stopKeepAlive();
-    try { if (synth) synth.cancel(); } catch (err) { /* ignore */ }
+    // Only touch cancel() when there is something to stop; on iOS Safari stray cancel() calls can silence the next speak().
+    const hadWork = !!(player.key || player.segments.length || player.queue.length
+      || (synth && (synth.speaking || synth.pending || synth.paused)));
+    player.queue = [];
+    if (hadWork) {
+      try { synth.cancel(); } catch (err) { /* ignore */ }
+    }
     hideReader();
   }
 
   function finishSpeech(token) {
     if (token !== player.token) return;
+    clearStartGuard();
     stopKeepAlive();
     clearHighlight();
+    player.queue = [];
     player.playing = false;
     player.paused = false;
+    player.stalled = false;
     if (player.startedCount === 0) {
       toast('อ่านออกเสียงไม่สำเร็จ เครื่องนี้อาจยังไม่มีเสียงอ่าน ลองกดปุ่มอ่านอีกครั้ง');
       hideReader();
       return;
     }
     player.done = true;
+    player.idx = Math.max(0, player.segments.length - 1);
     updateReaderBar();
     if (player.doneTimer) clearTimeout(player.doneTimer);
     player.doneTimer = setTimeout(() => {
@@ -468,82 +513,120 @@
     stopSpeech();
   }
 
-  function speakNext(token) {
-    if (token !== player.token) return;
-    if (player.idx >= player.segments.length) { finishSpeech(token); return; }
-    const seg = player.segments[player.idx];
-    if (!seg) { player.idx++; speakNext(token); return; }
-    const u = new SpeechSynthesisUtterance(seg.text);
-    const wantLang = seg.lang === 'th' ? 'th' : 'en';
-    const voice = wantLang === 'th' ? player.thVoice : player.enVoice;
-    if (voice) {
-      u.voice = voice;
-      u.lang = voice.lang || (wantLang === 'th' ? 'th-TH' : 'en-US');
-    } else {
-      u.lang = wantLang === 'th' ? 'th-TH' : 'en-US';
-    }
-    u.rate = Math.min(2, Math.max(0.5, player.rate * (seg.slow ? 0.85 : 1)));
-    u.pitch = 1;
-    u.volume = 1;
-    player.currentUtt = u; // keep a reference so Chrome does not garbage-collect the utterance
-    player.started = 0;
-    u.onstart = () => {
+  // Called when a voice cannot be used: clear the old queue and retry the same sentence with the new voice settings.
+  function requeueFrom(token, startIdx, delay) {
+    setTimeout(() => {
       if (token !== player.token) return;
-      player.started = 1;
-      player.startedCount++;
-      player.errors = 0;
-      if (!player.paused) player.playing = true;
-      applyHighlight(seg.hl);
-      updateReaderBar();
-    };
-    u.onend = () => {
-      if (token !== player.token || player.currentUtt !== u) return;
-      player.idx++;
-      speakNext(token);
-    };
-    u.onerror = (ev) => {
-      if (token !== player.token || player.currentUtt !== u) return;
-      const err = ev && ev.error ? ev.error : '';
-      if (err === 'interrupted' || err === 'canceled') { stopSpeech(); return; }
-      player.errors++;
+      if (player.doneTimer) { clearTimeout(player.doneTimer); player.doneTimer = null; }
+      clearStartGuard();
+      stopKeepAlive();
+      player.token++;
+      const newToken = player.token;
+      player.queue = [];
+      try { synth.cancel(); } catch (err) { /* ignore */ }
+      try { if (synth.paused) synth.resume(); } catch (err) { /* ignore */ }
       player.paused = false;
-      // Network voices can fail offline: retry the same sentence once with a local voice.
-      if (err !== 'language-unavailable' && err !== 'voice-unavailable' && voice && voice.localService === false) {
-        const backup = wantLang === 'th' ? player.thBackup : player.enBackup;
-        if (backup) {
-          if (wantLang === 'th') player.thVoice = backup; else player.enVoice = backup;
-          setTimeout(() => { if (token === player.token) speakNext(token); }, 60);
-          return;
-        }
-      }
-      if (wantLang === 'th' && !player.warnedThai && (err === 'language-unavailable' || err === 'voice-unavailable' || err === 'synthesis-failed')) {
-        player.warnedThai = true;
-        toast('เครื่องนี้ยังไม่มีเสียงภาษาไทย ระบบจะข้ามข้อความภาษาไทยและอ่านเฉพาะภาษาอังกฤษให้ฟัง');
-      }
-      if (player.started === 0 && player.errors >= 4) {
-        failSpeech(token, 'อ่านออกเสียงไม่สำเร็จ เครื่องนี้อาจยังไม่มีเสียงอ่านภาษาอังกฤษ');
-        return;
-      }
-      player.idx++;
-      setTimeout(() => { if (token === player.token) speakNext(token); }, 60);
-    };
-    try {
-      if (player.paused) synth.resume();
-      synth.speak(u);
-    } catch (err) {
+      player.playing = false;
+      player.done = false;
+      player.stalled = false;
+      player.anyStarted = false;
+      player.watchdogFirst = false;
+      player.errors = 0;
+      player.idx = Math.max(0, Math.min(startIdx, player.segments.length - 1));
+      updateReaderBar();
+      speakBatch(newToken, player.idx);
+    }, delay);
+  }
+
+  // Queue the entire reading synchronously. iOS Safari only authorises speak() inside the tap, so queueing
+  // everything at once keeps the rest of the passage playing without relying on later callbacks.
+  function speakBatch(token, startIdx) {
+    if (token !== player.token) return;
+    if (!synth || typeof synth.speak !== 'function') {
       failSpeech(token, 'อ่านออกเสียงไม่สำเร็จ ลองกดปุ่มอ่านอีกครั้ง');
       return;
     }
-    // Watchdog: if a browser silently drops the first speak() right after interrupting old speech, nudge it once.
-    if (player.watchdogFirst && player.idx === 0) {
+    const segs = player.segments;
+    player.queue = [];
+    for (let i = startIdx; i < segs.length; i++) {
+      const seg = segs[i];
+      const u = new SpeechSynthesisUtterance(seg.text);
+      const wantLang = seg.lang === 'th' ? 'th' : 'en';
+      const voice = wantLang === 'th' ? player.thVoice : player.enVoice;
+      if (voice) {
+        u.voice = voice;
+        u.lang = voice.lang || (wantLang === 'th' ? 'th-TH' : 'en-US');
+      } else {
+        u.lang = wantLang === 'th' ? 'th-TH' : 'en-US';
+      }
+      u.rate = Math.min(2, Math.max(0.5, player.rate * (seg.slow ? 0.85 : 1)));
+      u.pitch = 1;
+      u.volume = 1;
+      u.onstart = () => {
+        if (token !== player.token) return;
+        player.anyStarted = true;
+        player.startedCount++;
+        player.errors = 0;
+        player.idx = i;
+        player.stalled = false;
+        clearStartGuard();
+        if (player.paused) {
+          try { synth.pause(); } catch (err) { /* ignore */ }
+        } else {
+          player.playing = true;
+        }
+        applyHighlight(seg.hl);
+        updateReaderBar();
+      };
+      u.onend = () => {
+        if (token !== player.token) return;
+        if (i >= segs.length - 1) { finishSpeech(token); return; }
+        if (player.idx <= i) { player.idx = i + 1; updateReaderBar(); }
+      };
+      u.onerror = (ev) => {
+        if (token !== player.token) return;
+        const err = ev && ev.error ? ev.error : '';
+        // Our own cancel() bumps the token before calling it, so anything left here is a real error or a pause.
+        if (err === 'interrupted' || err === 'canceled') return;
+        player.errors++;
+        const backup = wantLang === 'th' ? player.thBackup : player.enBackup;
+        if (voice && voice.localService === false && (err === 'network' || err === 'synthesis-failed') && backup) {
+          // Network voice failed (often offline): retry the same sentence with an on-device voice.
+          if (wantLang === 'th') player.thVoice = backup; else player.enVoice = backup;
+          requeueFrom(token, i, 90);
+          return;
+        }
+        if (voice && (err === 'voice-unavailable' || err === 'language-unavailable')) {
+          // The forced voice is not installed: retry with a backup voice, or let the system pick by language only.
+          if (wantLang === 'th') player.thVoice = (player.thBackup && player.thBackup !== voice) ? player.thBackup : null;
+          else player.enVoice = (player.enBackup && player.enBackup !== voice) ? player.enBackup : null;
+          requeueFrom(token, i, 90);
+          return;
+        }
+        if (wantLang === 'th' && !player.warnedThai && (err === 'language-unavailable' || err === 'voice-unavailable' || err === 'synthesis-failed')) {
+          player.warnedThai = true;
+          toast('เครื่องนี้ยังไม่มีเสียงภาษาไทย ระบบจะข้ามข้อความภาษาไทยและอ่านเฉพาะภาษาอังกฤษให้ฟัง');
+        }
+        if (i >= segs.length - 1) finishSpeech(token);
+      };
+      player.queue.push(u);
+      try {
+        synth.speak(u);
+      } catch (err) {
+        player.errors++;
+        if (i >= segs.length - 1) { failSpeech(token, 'อ่านออกเสียงไม่สำเร็จ ลองกดปุ่มอ่านอีกครั้ง'); return; }
+      }
+    }
+    if (player.watchdogFirst) {
+      player.watchdogFirst = false;
       setTimeout(() => {
-        if (token !== player.token || player.currentUtt !== u || player.started || player.paused) return;
+        if (token !== player.token || player.anyStarted || player.paused || player.done) return;
         if (synth.speaking || synth.pending) return;
-        player.watchdogFirst = false;
-        try { synth.speak(u); } catch (err) { /* ignore */ }
+        if (player.queue[0]) { try { synth.speak(player.queue[0]); } catch (err) { /* ignore */ } }
       }, 650);
     }
     startKeepAlive();
+    scheduleStartGuard(token);
     updateReaderBar();
   }
 
@@ -556,27 +639,76 @@
     if (!clean.length) { toast('ไม่มีข้อความให้อ่านในส่วนนี้'); return; }
     loadVoices();
     if (player.doneTimer) { clearTimeout(player.doneTimer); player.doneTimer = null; }
-    const hadActiveSpeech = !!(synth.speaking || synth.pending);
-    player.token++;
+    clearStartGuard();
     stopKeepAlive();
-    try { synth.cancel(); } catch (err) { /* ignore */ }
+    const hadActiveSpeech = !!(synth.speaking || synth.pending || synth.paused)
+      || (player.key !== '' && player.segments.length > 0 && !player.done);
+    // Do not call cancel() when nothing is playing: on iOS Safari it can swallow the first spoken utterance.
+    if (hadActiveSpeech) {
+      player.token++;
+      player.queue = [];
+      try { synth.cancel(); } catch (err) { /* ignore */ }
+      try { if (synth.paused) synth.resume(); } catch (err) { /* ignore */ }
+    } else if (synth.paused) {
+      try { synth.resume(); } catch (err) { /* ignore */ }
+    }
     const token = ++player.token;
     player.key = opts.key || '';
     player.title = title || 'กำลังอ่าน';
     player.segments = clean;
     player.idx = 0;
-    player.watchdogFirst = hadActiveSpeech;
     player.paused = false;
     player.done = false;
     player.playing = false;
-    player.started = 0;
+    player.anyStarted = false;
+    player.stalled = false;
     player.errors = 0;
     player.startedCount = 0;
+    player.watchdogFirst = hadActiveSpeech;
     player.highlightEl = null;
     player.highlightSelector = null;
     clearHighlight();
     updateReaderBar();
-    speakNext(token);
+    if (hadActiveSpeech && !IS_IOS) {
+      // Chrome can drop the first utterance when speak() follows cancel() in the same tick; a short pause avoids that.
+      setTimeout(() => {
+        if (token !== player.token || player.done) return;
+        speakBatch(token, 0);
+        if (player.paused) { try { synth.pause(); } catch (err) { /* ignore */ } }
+      }, 70);
+    } else {
+      // iOS Safari needs the first speak() inside the tap that started it.
+      speakBatch(token, 0);
+    }
+  }
+
+  function restartSpeechAtCurrentPosition() {
+    if (!synth || !player.segments.length || player.done) return;
+    const startIdx = Math.max(0, Math.min(player.idx, player.segments.length - 1));
+    clearStartGuard();
+    player.token++;
+    const token = player.token;
+    player.queue = [];
+    try { synth.cancel(); } catch (err) { /* ignore */ }
+    try { if (synth.paused) synth.resume(); } catch (err) { /* ignore */ }
+    player.playing = false;
+    player.anyStarted = false;
+    player.stalled = false;
+    player.watchdogFirst = true;
+    player.highlightEl = null;
+    player.highlightSelector = null;
+    clearHighlight();
+    updateReaderBar();
+    if (IS_IOS) {
+      speakBatch(token, startIdx);
+      if (player.paused) { try { synth.pause(); } catch (err) { /* ignore */ } }
+    } else {
+      setTimeout(() => {
+        if (token !== player.token) return;
+        speakBatch(token, startIdx);
+        if (player.paused) { try { synth.pause(); } catch (err) { /* ignore */ } }
+      }, 70);
+    }
   }
 
   function toggleReader() {
@@ -603,8 +735,15 @@
     const i = SPEECH_RATES.indexOf(player.rate);
     player.rate = SPEECH_RATES[(i + 1) % SPEECH_RATES.length];
     try { window.localStorage.setItem('english-unit1-rate', String(player.rate)); } catch (err) { /* ignore */ }
-    updateReaderBar();
-    toast(`ความเร็วเสียง ${player.rate}× ใช้ตั้งแต่ช่วงถัดไป`);
+    const active = player.key !== '' && player.segments.length > 0 && !player.done;
+    if (active) {
+      // Apply the new speed right away by restarting the current sentence at the new rate.
+      restartSpeechAtCurrentPosition();
+      toast(`ความเร็วเสียง ${player.rate}×`);
+    } else {
+      updateReaderBar();
+      toast(`ความเร็วเสียง ${player.rate}× ใช้กับการอ่านครั้งถัดไป`);
+    }
   }
 
   /* ------------------------------------------------------------
